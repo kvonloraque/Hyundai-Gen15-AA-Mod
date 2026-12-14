@@ -27,6 +27,9 @@ Open the system info screen in the radio's settings.
 1. Install `PrzekaznikAA_0.7.apk` (in the ZIP and on the stick). Google has switched Android Auto off on Android 10 and older.
 2. Open the app and press its first button: Android Auto's settings open.
 3. Tap **Version** several times to enable developer mode, then menu ⋮ → **Start head unit server**. Repeat this last step after every phone restart.
+4. Turn off battery saving for two apps: **AA Relay** (the app you just installed) and **Android Auto**. Otherwise the phone may close them while driving, especially with the screen off. Usually: Settings → Apps → the app → **Battery** → **Unrestricted**. Names differ between phones:
+   - **Xiaomi, Redmi, POCO:** also turn on **Autostart** for AA Relay.
+   - **Samsung:** make sure the app is not on a sleeping apps list (Settings → Battery → Background usage limits).
 
 <a id="windows-ce"></a>
 ## 4. Go to Windows CE on the radio

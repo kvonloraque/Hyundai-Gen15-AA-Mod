@@ -44,6 +44,9 @@ Na Androidzie 10 i starszym Google wyłączyło Android Auto: telefon pokaże �
 2. Otwórz aplikację **Przekaźnik AA** i naciśnij pierwszy przycisk. Otworzą się ustawienia Android Auto.
 3. Na dole stuknij kilka razy w **Wersja**, aż włączy się tryb programisty.
 4. Menu ⋮ → **Włącz serwer radioodtwarzacza** (w innych wersjach: „Uruchom serwer jednostki głównej”, „Start head unit server”). **Po każdym restarcie telefonu trzeba to powtórzyć.**
+5. Wyłącz oszczędzanie baterii dla dwóch aplikacji: **Przekaźnik AA** i **Android Auto**. Inaczej telefon może je zamknąć w czasie jazdy, zwłaszcza przy zgaszonym ekranie. Zwykle: Ustawienia → Aplikacje → wybrana aplikacja → **Bateria** → **Bez ograniczeń**. Nazwy zależą od telefonu:
+   - **Xiaomi, Redmi, POCO:** włącz też **Autostart** dla Przekaźnika AA.
+   - **Samsung:** sprawdź, czy aplikacji nie ma na liście uśpionych (Ustawienia → Bateria → Limity użycia w tle).
 
 <a id="windows-ce"></a>
 ## 4. Wejdź do Windows CE w radiu
@@ -108,7 +111,7 @@ Gdy Android Auto już działa, możesz zmienić tła i kolory fabrycznych ekran�
 - **Długo „Lacze...”:** włącz w Android Auto serwer radioodtwarzacza (punkt 3.4). Jeśli jest włączony, zatrzymaj go i włącz ponownie, bo potrafi się zawiesić.
 - **Nie słychać muzyki:** wybierz źródło muzyka Bluetooth.
 - **Obraz stoi, radio nie reaguje:** zrestartuj radio jak w punkcie 5.4.
-- **Telefon rozłącza się po zgaszeniu ekranu:** wyłącz oszczędzanie baterii dla Przekaźnika AA.
+- **Telefon rozłącza się po zgaszeniu ekranu:** wyłącz oszczędzanie baterii dla Przekaźnika AA i Android Auto (punkt 3.5).
 - **`This is NOT a GEN15 radio with firmware 8.2.6`:** masz inne radio lub wersję. Niczego nie zmieniono. Wyślij `NavInstall-report.txt` w zgłoszeniu.
 - **`Nie znaleziono dekodera obrazu w radiu`:** w radiu nie ma pliku, który zostawia oficjalna aktualizacja. Zrób aktualizację programem Navigation Updater, a potem uruchom instalator jeszcze raz. Niczego nie trzeba rozpakowywać.
 - **`Przygotuj.bat` nie widzi pobranego pliku:** sprawdź, czy przeglądarka zapisała `Cryptor.cpp` w folderze Pobrane, albo użyj przycisku „Mam już plik, wskażę go”.
