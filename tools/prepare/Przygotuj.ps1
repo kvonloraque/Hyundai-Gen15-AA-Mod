@@ -122,6 +122,8 @@ try {
     $aa = Join-Path $dst $folder[0].Name
     [IO.File]::WriteAllBytes((Join-Path $aa 'hu_cert.der'), $hu.cert); [IO.File]::WriteAllBytes((Join-Path $aa 'hu_key.der'), $hu.key)
 
+    if ($Language -ne 'pl') { [IO.File]::WriteAllText((Join-Path $dst 'ENGLISH.txt'), 'The programs on the radio speak English while this file is here.') }
+
     foreach ($f in Get-ChildItem -LiteralPath $files -Recurse -File) {
         $c = $f.FullName.Replace($files, $dst); if ((Get-Sum $f.FullName) -ne (Get-Sum $c)) { Stop-Here (T "Błąd zapisu na pendrive: $c" "Write error on the stick: $c") }
     }

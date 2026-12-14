@@ -29,7 +29,7 @@ import java.util.concurrent.LinkedBlockingQueue;
  * (HLNK deliveries via a queue, so the USB reader never blocks on TCP).
  */
 public class RelayService extends Service {
-    static volatile String status = "nieaktywny";
+    static volatile String status = T.t("nieaktywny", "not active");
     private static volatile Hlnk link;
 
     private ParcelFileDescriptor pfd;
@@ -52,9 +52,9 @@ public class RelayService extends Service {
         foreground();
         UsbAccessory a = intent == null ? null : intent.getParcelableExtra(UsbManager.EXTRA_ACCESSORY);
         if (a == null) { if (!running) stopSelf(); return START_NOT_STICKY; }
-        if (running) { Log.add("Przekaznik juz dziala"); return START_NOT_STICKY; }
+        if (running) { Log.add(T.t("Przekaznik juz dziala", "The relay is already running")); return START_NOT_STICKY; }
         pfd = ((UsbManager) getSystemService(USB_SERVICE)).openAccessory(a);
-        if (pfd == null) { status = "nie udalo sie otworzyc akcesorium USB"; Log.add(status); stopSelf(); return START_NOT_STICKY; }
+        if (pfd == null) { status = T.t("nie udalo sie otworzyc akcesorium USB", "could not open the USB accessory"); Log.add(status); stopSelf(); return START_NOT_STICKY; }
         usbOut = new FileOutputStream(pfd.getFileDescriptor());
         running = true;
         wake = ((PowerManager) getSystemService(POWER_SERVICE)).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "HyundaiRelay:link");
@@ -65,14 +65,14 @@ public class RelayService extends Service {
             public boolean pending() { return usbWriting || !toUsb.isEmpty(); }
             public void deliver(byte[] b, int off, int len) { byte[] c = new byte[len]; System.arraycopy(b, off, c, 0, len); (filesMode ? toFiles : toTcp).add(c); }
             public void session(boolean up, long nonce, int mode) {
-                if (up && mode == Hlnk.MODE_FILES) { closeTcp("radio wysyla raporty"); filesMode = true; toFiles.add(START); }
+                if (up && mode == Hlnk.MODE_FILES) { closeTcp(T.t("radio wysyla raporty", "the radio sends reports")); filesMode = true; toFiles.add(START); }
                 else if (up) { filesMode = false; openTcp(nonce); }
                 else if (filesMode) { filesMode = false; toFiles.add(END); }
-                else closeTcp("koniec sesji radia");
+                else closeTcp(T.t("koniec sesji radia", "session ended by the radio"));
             }
         });
-        status = "czeka na radio (HELLO)";
-        Log.add("USB otwarte, czekam na HELLO z radia");
+        status = T.t("czeka na radio (HELLO)", "waiting for the radio (HELLO)");
+        Log.add(T.t("USB otwarte, czekam na HELLO z radia", "USB open, waiting for HELLO from the radio"));
         new Thread(this::usbReader, "usb-reader").start();
         new Thread(this::timer, "hlnk-timer").start();
         new Thread(this::tcpWriter, "tcp-writer").start();
@@ -99,16 +99,16 @@ public class RelayService extends Service {
                         public void save(String name, byte[] data) throws IOException { saveDownload(d, name, data); }
                         public void done() { }
                     });
-                    status = "odbieram raporty z radia"; Log.add("Radio wysyla raporty -> Pobrane/" + dir);
+                    status = T.t("odbieram raporty z radia", "receiving reports from the radio"); Log.add(T.t("Radio wysyla raporty -> Pobrane/", "The radio sends reports -> Download/") + dir);
                 } else if (c == END) {
                     if (sink != null) {
-                        lastReports = "Pobrane/" + dir + ": plikow " + sink.files + ", " + sink.bytes / 1024 + " KB" + (sink.finished ? "" : " (NIEPELNE)");
-                        Log.add("Raporty z radia zapisane: " + lastReports);
+                        lastReports = T.t("Pobrane/", "Download/") + dir + T.t(": plikow ", ": files ") + sink.files + ", " + sink.bytes / 1024 + " KB" + (sink.finished ? "" : T.t(" (NIEPELNE)", " (INCOMPLETE)"));
+                        Log.add(T.t("Raporty z radia zapisane: ", "Reports from the radio saved: ") + lastReports);
                     }
-                    sink = null; if (running) status = "czeka na radio (HELLO)";
+                    sink = null; if (running) status = T.t("czeka na radio (HELLO)", "waiting for the radio (HELLO)");
                 } else if (sink != null) {
                     try { sink.feed(c, 0, c.length); }
-                    catch (IOException e) { Log.add("Zapis raportu: " + e.getMessage()); sink = null; }
+                    catch (IOException e) { Log.add(T.t("Zapis raportu: ", "Saving a report: ") + e.getMessage()); sink = null; }
                 }
             }
         } catch (InterruptedException ignored) { }
@@ -119,7 +119,7 @@ public class RelayService extends Service {
             java.io.File f = new java.io.File(getExternalFilesDir(null), dir);
             if (!f.isDirectory() && !f.mkdirs()) throw new IOException("brak folderu " + f);
             try (FileOutputStream o = new FileOutputStream(new java.io.File(f, name))) { o.write(data); }
-            Log.add("Zapisano " + f + "/" + name + " (" + data.length / 1024 + " KB)");
+            Log.add(T.t("Zapisano ", "Saved ") + f + "/" + name + " (" + data.length / 1024 + " KB)");
             return;
         }
         android.content.ContentValues v = new android.content.ContentValues();
@@ -132,17 +132,18 @@ public class RelayService extends Service {
             if (o == null) throw new IOException("brak strumienia: " + name);
             o.write(data);
         }
-        Log.add("Zapisano " + name + " (" + data.length / 1024 + " KB)");
+        Log.add(T.t("Zapisano ", "Saved ") + name + " (" + data.length / 1024 + " KB)");
     }
 
     private void foreground() {
         NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
         Notification.Builder nb;
         if (Build.VERSION.SDK_INT >= 26) {
-            nm.createNotificationChannel(new NotificationChannel("relay", "Przekaznik AA", NotificationManager.IMPORTANCE_LOW));
+            nm.createNotificationChannel(new NotificationChannel("relay", T.t("Przekaznik AA", "AA Relay"), NotificationManager.IMPORTANCE_LOW));
             nb = new Notification.Builder(this, "relay");
         } else nb = new Notification.Builder(this);
-        Notification n = nb.setContentTitle("Przekaznik AA dziala").setContentText("Radio <-> Android Auto")
+        Notification n = nb.setContentTitle(T.t("Przekaznik AA dziala", "AA Relay is running")).setContentText("Radio <-> Android Auto")
+                .setContentIntent(android.app.PendingIntent.getActivity(this, 1, new Intent(this, MainActivity.class), android.app.PendingIntent.FLAG_IMMUTABLE))
                 .setSmallIcon(android.R.drawable.stat_sys_upload).setOngoing(true).build();
         if (Build.VERSION.SDK_INT >= 29) startForeground(1, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_CONNECTED_DEVICE);
         else startForeground(1, n);
@@ -154,14 +155,14 @@ public class RelayService extends Service {
         NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
         Notification.Builder nb;
         if (Build.VERSION.SDK_INT >= 26) {
-            nm.createNotificationChannel(new NotificationChannel("server", "Brak serwera Android Auto", NotificationManager.IMPORTANCE_HIGH));
+            nm.createNotificationChannel(new NotificationChannel("server", T.t("Brak serwera Android Auto", "Android Auto server missing"), NotificationManager.IMPORTANCE_HIGH));
             nb = new Notification.Builder(this, "server");
         } else nb = new Notification.Builder(this);
         Intent i = MainActivity.androidAuto(this);
         if (i != null) nb.setContentIntent(android.app.PendingIntent.getActivity(this, 2, i, android.app.PendingIntent.FLAG_IMMUTABLE));
-        String t = silent ? "Android Auto -> menu (3 kropki): zatrzymaj serwer i wlacz go ponownie"
-                : "Android Auto -> menu (3 kropki) -> Wlacz serwer radioodtwarzacza";
-        nm.notify(2, nb.setContentTitle(silent ? "Serwer Android Auto nie odpowiada" : "Wlacz serwer radioodtwarzacza")
+        String t = silent ? T.t("Android Auto -> menu (3 kropki): zatrzymaj serwer i wlacz go ponownie", "Android Auto -> menu (3 dots): stop the server and start it again")
+                : T.t("Android Auto -> menu (3 kropki) -> Wlacz serwer radioodtwarzacza", "Android Auto -> menu (3 dots) -> Start head unit server");
+        nm.notify(2, nb.setContentTitle(silent ? T.t("Serwer Android Auto nie odpowiada", "The Android Auto server does not answer") : T.t("Wlacz serwer radioodtwarzacza", "Start the head unit server"))
                 .setContentText(t).setStyle(new Notification.BigTextStyle().bigText(t))
                 .setSmallIcon(android.R.drawable.stat_notify_error).setAutoCancel(true).build());
     }
@@ -177,7 +178,7 @@ public class RelayService extends Service {
         } catch (IOException e) {
             Log.add("USB: " + e.getMessage());
         }
-        Log.add("Akcesorium odlaczone");
+        Log.add(T.t("Akcesorium odlaczone", "Accessory disconnected"));
         stopSelf();
     }
 
@@ -189,7 +190,7 @@ public class RelayService extends Service {
                 usbWriting = true; try { usbOut.write(f); } finally { usbWriting = false; }
             }
         } catch (Exception e) {
-            if (running) Log.add("USB zapis: " + e.getMessage());
+            if (running) Log.add(T.t("USB zapis: ", "USB write: ") + e.getMessage());
         }
     }
 
@@ -199,7 +200,7 @@ public class RelayService extends Service {
 
     /** New HLNK session from the radio: fresh TCP connection to the head unit server. */
     private void openTcp(long nonce) {
-        closeTcp("nowa sesja");
+        closeTcp(T.t("nowa sesja", "new session"));
         toTcp.clear();                 // runs on the USB reader before any DATA of the new session is delivered
         sessionNonce = nonce; connecting = true;
         new Thread(() -> {
@@ -209,16 +210,16 @@ public class RelayService extends Service {
                 s.setTcpNoDelay(true);
             } catch (IOException e) {
                 connecting = false;
-                status = "BRAK serwera radioodtwarzacza (127.0.0.1:5277)";
-                Log.add(status + ": " + e.getMessage() + " - wlacz go w menu Android Auto");
+                status = T.t("BRAK serwera radioodtwarzacza (127.0.0.1:5277)", "NO head unit server (127.0.0.1:5277)");
+                Log.add(status + ": " + e.getMessage() + T.t(" - wlacz go w menu Android Auto", " - start it in the menu of Android Auto"));
                 serverAlert(false);
                 try { link.bye("telefon: brak serwera radioodtwarzacza 127.0.0.1:5277: " + e.getMessage()); } catch (IOException ignored) { }
                 return;
             }
             if (sessionNonce != nonce) { try { s.close(); } catch (IOException ignored) { } return; }
             sock = s; connecting = false;
-            status = "polaczono: radio <-> Android Auto";
-            Log.add("Sesja " + Long.toHexString(nonce) + ": TCP 5277 polaczone");
+            status = T.t("polaczono: radio <-> Android Auto", "connected: radio <-> Android Auto");
+            Log.add(T.t("Sesja ", "Session ") + Long.toHexString(nonce) + T.t(": TCP 5277 polaczone", ": TCP 5277 connected"));
             byte[] b = new byte[16384];
             boolean heard = false;
             try (InputStream in = s.getInputStream()) {
@@ -229,8 +230,8 @@ public class RelayService extends Service {
                     catch (java.net.SocketTimeoutException e) {
                         s.setSoTimeout(0);
                         if (heard || sock != s) continue;
-                        status = "serwer Android Auto nie odpowiada";
-                        Log.add("Serwer Android Auto przyjal polaczenie, ale milczy: zatrzymaj go i wlacz ponownie (menu Android Auto)");
+                        status = T.t("serwer Android Auto nie odpowiada", "the Android Auto server does not answer");
+                        Log.add(T.t("Serwer Android Auto przyjal polaczenie, ale milczy: zatrzymaj go i wlacz ponownie (menu Android Auto)", "The Android Auto server accepted the connection but stays silent: stop it and start it again (menu of Android Auto)"));
                         serverAlert(true);
                         continue;
                     }
@@ -241,7 +242,7 @@ public class RelayService extends Service {
             } catch (Exception e) {
                 if (sock == s) Log.add("TCP: " + e.getMessage());
             }
-            if (sock == s) { closeTcp("Android Auto zamknal polaczenie"); try { link.bye("telefon: Android Auto zamknal TCP"); } catch (IOException ignored) { } }
+            if (sock == s) { closeTcp(T.t("Android Auto zamknal polaczenie", "Android Auto closed the connection")); try { link.bye("telefon: Android Auto zamknal TCP"); } catch (IOException ignored) { } }
         }, "tcp-reader").start();
     }
 
@@ -254,28 +255,28 @@ public class RelayService extends Service {
                 while (s == null && connecting && running) { Thread.sleep(5); s = sock; }   // keep bytes until connected
                 if (s == null) continue;                       // no connection for this session: dropped (BYE sent)
                 try { OutputStream o = s.getOutputStream(); o.write(c); }
-                catch (IOException e) { if (sock == s) { Log.add("TCP zapis: " + e.getMessage()); closeTcp("blad zapisu TCP"); link.bye("telefon: blad zapisu TCP: " + e.getMessage()); } }
+                catch (IOException e) { if (sock == s) { Log.add(T.t("TCP zapis: ", "TCP write: ") + e.getMessage()); closeTcp(T.t("blad zapisu TCP", "TCP write error")); link.bye("telefon: blad zapisu TCP: " + e.getMessage()); } }
             }
         } catch (Exception ignored) { }
     }
 
     private void closeTcp(String why) {
         Socket s = sock; sock = null;
-        if (s != null) { try { s.close(); } catch (IOException ignored) { } Log.add("TCP zamkniete: " + why); }
-        if (running) status = "czeka na radio (HELLO)";
+        if (s != null) { try { s.close(); } catch (IOException ignored) { } Log.add(T.t("TCP zamkniete: ", "TCP closed: ") + why); }
+        if (running) status = T.t("czeka na radio (HELLO)", "waiting for the radio (HELLO)");
     }
 
     @Override
     public void onDestroy() {
         running = false;
-        closeTcp("koniec");
+        closeTcp(T.t("koniec", "end"));
         toTcp.add(new byte[0]); toUsb.add(new byte[0]);
         if (filesMode) { filesMode = false; toFiles.add(END); }
         toFiles.add(new byte[1]);
         try { if (pfd != null) pfd.close(); } catch (IOException ignored) { }
         if (wake != null && wake.isHeld()) wake.release();
-        status = "zatrzymany";
-        Log.add("Przekaznik zatrzymany. " + linkStats());
+        status = T.t("zatrzymany", "stopped");
+        Log.add(T.t("Przekaznik zatrzymany. ", "The relay has stopped. ") + linkStats());
         super.onDestroy();
     }
 }

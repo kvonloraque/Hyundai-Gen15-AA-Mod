@@ -24,6 +24,8 @@ Shows Android Auto on the original navigation screen, through the original USB p
 - the reversing camera and phone calls take over the screen as before
 - music pauses when you switch to another source (e.g. FM)
 - the radio's microphone for Google Assistant (still being checked)
+- the phone app works in the background; the phone can show anything else or switch its screen off
+- English and Polish texts
 - optional: other backgrounds and colours for the radio's own screens
 
 ## Limits
@@ -31,7 +33,6 @@ Shows Android Auto on the original navigation screen, through the original USB p
 - cable only, **Android 11 or newer** only (required by Google since November 2026); **no iPhone, no CarPlay**
 - Android Auto's developer mode is required, and its head unit server must be started again after every phone restart
 - slight touch lag, occasional audio skips
-- texts on the radio and in the phone app are in Polish for now; the guides explain every button you need
 
 ## Which cars
 
@@ -68,7 +69,7 @@ Tried it on a car from the list? Please open an issue, whether it worked or not.
 
 ## Optional: looks for the radio's own screens
 
-A separate add-on changes the backgrounds and colours of the factory screens (FM, phone, settings, climate). Choose the look in the menu under MAP: aurora, graphite, Christmas, terminal or factory.
+A separate add-on changes the backgrounds and colours of the factory screens (FM, phone, settings, climate). Choose the look in the menu under MAP: Aurora, Graphite, Christmas, Terminal or Factory.
 
 ![Preview of the looks](docs/img/looks-preview.jpg)
 

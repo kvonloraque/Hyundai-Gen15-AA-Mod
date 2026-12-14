@@ -155,7 +155,7 @@ public final class Hlnk {
     }
 
     public synchronized String stats() {
-        return "sesje " + sessions + ", ramki tx " + txFrames + " rx " + rxFrames + ", ponowienia " + retransmits
-                + " (szybkie " + fastRetransmits + "), bledy CRC " + crcErrors + ", poza kolejnoscia " + outOfOrder;
+        return T.t("sesje ", "sessions ") + sessions + T.t(", ramki tx ", ", frames tx ") + txFrames + " rx " + rxFrames + T.t(", ponowienia ", ", repeated ") + retransmits
+                + T.t(" (szybkie ", " (fast ") + fastRetransmits + T.t("), bledy CRC ", "), CRC errors ") + crcErrors + T.t(", poza kolejnoscia ", ", out of order ") + outOfOrder;
     }
 }

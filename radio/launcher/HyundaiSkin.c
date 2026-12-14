@@ -31,7 +31,8 @@ static const WCHAR BDB[]=L"\\Storage Card\\System\\BMP\\HMC70\\HMC70.bdb",LIST[]
 static const WCHAR*const icon[ICONS]={L"general\\last_destinations_button_focus.png",L"general\\navigation_last_5_cities_button_01_focus.png",L"general\\setting_bluetooth_devices_button_focus.png",
  L"media\\aux_main_icon.png",L"media\\aux_sub_icon.png",L"media\\bluetooth_main_icon.png",L"media\\bluetooth_sub_icon.png",L"media\\cd_mp3_main_icon_disk.png",L"media\\cd_mp3_sub_icon_disk.png",L"media\\ipod_main_icon.png",L"media\\ipod_sub_icon.png",
  L"media\\radio_fm_rds_main_icon_frequency.png",L"media\\radio_fm_rds_main_icon_radio.png",L"media\\radio_fm_rds_sub_icon_radio.png",L"media\\usb_main_icon.png",L"media\\usb_sub_icon.png",L"set\\setting_audio_setup_sound_cusor.png"};
-static TLOCTL*ctl;static TLOCTL dummy;static WCHAR choice;static HWND win;static const WCHAR*line1=L"",*line2=L"";static BOOL finished;
+static TLOCTL*ctl;static TLOCTL dummy;static WCHAR choice;static HWND win;static const WCHAR*line1=L"",*line2=L"";static BOOL finished,en;
+#define TR(p,e) (en?(e):(p))                       /* English while HyundaiNav\english.txt exists, see HyundaiNav.c */
 static struct {DWORD index,at,size;} list[COUNT_];
 static DWORD lut[256];static BOOL has_lut;
 static BYTE buf[384000+1024],cmp[384000+1024],png_new[PNG_RAW+128];
@@ -210,29 +211,29 @@ static void end(DWORD e,const WCHAR*a,const WCHAR*b){
  ctl->error=e;ctl->ready=!e;if(e)say(L"FAILED, step ",e);
  finished=TRUE;show(a,b);
 }
-static const WCHAR untouched[]=L"Pliki radia sa nienaruszone. Zrob zdjecie tego ekranu.\r\n\r\nDotknij, aby zamknac.";
+#define untouched TR(L"Pliki radia sa nienaruszone. Zrob zdjecie tego ekranu.\r\n\r\nDotknij, aby zamknac.",L"The files of the radio are unchanged. Take a photo of this screen.\r\n\r\nTouch to close.")
 static void run(void){
  DWORD e,i,size,crc,at=0;HANDLE l,bdb=INVALID_HANDLE_VALUE;PROCESS_INFORMATION pi;
  ctl->error=0;ctl->ready=0;ctl->choice=choice;crc_init();
- show(L"Sprawdzam pliki radia...",L"To potrwa kilkanascie sekund.");
+ show(TR(L"Sprawdzam pliki radia...",L"Checking the files of the radio..."),TR(L"To potrwa kilkanascie sekund.",L"This takes some ten to twenty seconds."));
  l=open_(LIST);e=0;
  if(l==INVALID_HANDLE_VALUE||GetFileSize(l,0)!=4+sizeof(list)||!get(l,0,buf,4+sizeof(list))||~crc_add(~0UL,buf,4+sizeof(list))!=LIST_CRC)e=1;
  if(l!=INVALID_HANDLE_VALUE)CloseHandle(l);
  if(!e){const BYTE*s=buf+4;for(i=0;i<COUNT_;i++,s+=12){list[i].index=get32(s);list[i].at=get32(s+4);list[i].size=get32(s+8);if(list[i].index!=i||list[i].at+list[i].size>BDB_SIZE)e=2;}}
  if(!e&&!look_files())e=3;
- if(!e&&!originals_good()){show(L"Zapisuje kopie oryginalnych grafik...",L"Za pierwszym razem trwa to dluzej.");e=originals_make();if(!e)say(L"originals saved",0);}
- if(e){end(e,e==11?L"Grafiki radia sa inne niz w wersji 8.2.6 / 8.2.7.":L"Nie mozna zmienic wygladu.",untouched);return;}
+ if(!e&&!originals_good()){show(TR(L"Zapisuje kopie oryginalnych grafik...",L"Saving a copy of the original graphics..."),TR(L"Za pierwszym razem trwa to dluzej.",L"The first time takes longer."));e=originals_make();if(!e)say(L"originals saved",0);}
+ if(e){end(e,e==11?TR(L"Grafiki radia sa inne niz w wersji 8.2.6 / 8.2.7.",L"The graphics are not those of firmware 8.2.6 / 8.2.7."):TR(L"Nie mozna zmienic wygladu.",L"The look can not be changed."),untouched);return;}
  l=FindWindowW(L"LISA",0);
  if(l){
-  show(L"Zamykam ekrany radia...",L"");
+  show(TR(L"Zamykam ekrany radia...",L"Closing the radio screens..."),L"");
   if(CreateProcessW(L"\\Windows\\explorer.exe",0,0,0,FALSE,0,0,0,0,&pi)){CloseHandle(pi.thread);CloseHandle(pi.process);}
   PostMessageW(l,0x8064,(7UL<<16)|0x700AUL,0);                         /* as the service menu: close all applications */
  }
  for(i=0;i<80;i++){bdb=CreateFileW(BDB,GENERIC_READ|GENERIC_WRITE,FILE_SHARE_READ,0,OPEN_EXISTING,0,0);if(bdb!=INVALID_HANDLE_VALUE)break;Sleep(500);}
- if(bdb==INVALID_HANDLE_VALUE){say(L"graphics file still in use, error ",GetLastError());end(4,L"Plik grafik jest zajety.",untouched);return;}
+ if(bdb==INVALID_HANDLE_VALUE){say(L"graphics file still in use, error ",GetLastError());end(4,TR(L"Plik grafik jest zajety.",L"The graphics file is in use."),untouched);return;}
  SetForegroundWindow(win);say(L"graphics file free after half seconds: ",i);
- show(L"ZAPISUJE WYGLAD - NIE WYLACZAJ ZAPLONU",L"Potrwa to kilkanascie sekund.");
- if(!mark(L"zapis.txt",choice)){CloseHandle(bdb);end(5,L"Nie mozna zmienic wygladu.",untouched);return;}
+ show(TR(L"ZAPISUJE WYGLAD - NIE WYLACZAJ ZAPLONU",L"WRITING THE LOOK - DO NOT SWITCH OFF THE IGNITION"),TR(L"Potrwa to kilkanascie sekund.",L"This takes some ten to twenty seconds."));
+ if(!mark(L"zapis.txt",choice)){CloseHandle(bdb);end(5,TR(L"Nie mozna zmienic wygladu.",L"The look can not be changed."),untouched);return;}
  for(i=0;i<2;i++){
   e=bitmaps(bdb,TRUE,&at);if(e)continue;
   if(!FlushFileBuffers(bdb)){e=27;continue;}
@@ -241,17 +242,17 @@ static void run(void){
  CloseHandle(bdb);
  if(!e)e=icons(at);
  if(!e&&choice==L'0'&&(!crc_file(BDB,0,&size,&crc)||size!=BDB_SIZE||crc!=BDB_CRC))e=41;
- if(e){end(e,L"Zapis nie zostal dokonczony.",L"Sprobuj jeszcze raz (Menu - Tlo) albo wybierz Fabryczny.\r\nZrob zdjecie tego ekranu.\r\n\r\nDotknij, aby zamknac.");return;}
+ if(e){end(e,TR(L"Zapis nie zostal dokonczony.",L"Writing was not completed."),TR(L"Sprobuj jeszcze raz (Menu - Tlo) albo wybierz Fabryczny.\r\nZrob zdjecie tego ekranu.\r\n\r\nDotknij, aby zamknac.",L"Try again (Menu - Look) or choose Factory.\r\nTake a photo of this screen.\r\n\r\nTouch to close."));return;}
  if(choice==L'0')unmark(L"wybor.txt");else mark(L"wybor.txt",choice);
  unmark(L"zapis.txt");say(L"written and compared, look ",choice);
- end(0,L"Gotowe. Zrestartuj teraz radio.",L"Nowy wyglad bedzie widoczny po restarcie.\r\n\r\nDotknij, aby zamknac.");
+ end(0,TR(L"Gotowe. Zrestartuj teraz radio.",L"Done. Restart the radio now."),TR(L"Nowy wyglad bedzie widoczny po restarcie.\r\n\r\nDotknij, aby zamknac.",L"The new look appears after the restart.\r\n\r\nTouch to close."));
 }
 static LRESULT proc(HWND w,UINT msg,WPARAM wp,LPARAM lp){
  if(msg==WM_PAINT){
   PAINTSTRUCT ps;HDC dc=BeginPaint(w,&ps);RECT r={0,0,800,480},a={20,130,780,200},b={20,220,780,420};HBRUSH h=CreateSolidBrush(0x00301808);WCHAR t[16];
   if(h){FillRect(dc,&r,h);DeleteObject(h);}
   SetBkMode(dc,1);SetTextColor(dc,0x00ffffff);DrawTextW(dc,line1,-1,&a,0x11);DrawTextW(dc,line2,-1,&b,0x11);
-  if(ctl->error){RECT c={20,430,780,470};t[0]=0;cat(t,L"blad ");dec(t,ctl->error);DrawTextW(dc,t,-1,&c,0x25);}
+  if(ctl->error){RECT c={20,430,780,470};t[0]=0;cat(t,TR(L"blad ",L"error "));dec(t,ctl->error);DrawTextW(dc,t,-1,&c,0x25);}
   EndPaint(w,&ps);return 0;}
  if(msg==WM_LBUTTONUP&&finished){DestroyWindow(w);return 0;}
  if(msg==WM_DESTROY){PostQuitMessage(0);return 0;}
@@ -261,6 +262,7 @@ void WINAPI DiagEntry(void){
  WNDCLASS wc;MSG m;const WCHAR*cl=GetCommandLineW();WCHAR c=cl?cl[0]:0;HANDLE h;
  if(FindWindowW(L"HyundaiTlo",0)||!((c>=L'A'&&c<=L'E')||c==L'0')){ExitProcess(0);return;}
  h=CreateFileMappingW(INVALID_HANDLE_VALUE,0,4,0,sizeof(TLOCTL),TLOCTL_NAME);ctl=h?(TLOCTL*)MapViewOfFile(h,2,0,0,0):0;if(!ctl)ctl=&dummy;
+ h=open_(L"\\Storage Card\\HyundaiNav\\english.txt");if(h!=INVALID_HANDLE_VALUE){en=TRUE;CloseHandle(h);}
  choice=c;memset(&wc,0,sizeof(wc));wc.proc=proc;wc.instance=GetModuleHandleW(0);wc.name=L"HyundaiTlo";
  if(!RegisterClassW(&wc)||!(win=CreateWindowExW(8,L"HyundaiTlo",L"HyundaiTlo",WS_POPUP|WS_VISIBLE,0,0,800,480,0,0,wc.instance,0))){ctl->error=6;say(L"no window",0);ExitProcess(1);return;}
  run();

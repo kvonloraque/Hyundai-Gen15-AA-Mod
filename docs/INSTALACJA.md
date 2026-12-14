@@ -40,7 +40,7 @@ Nikomu nie dawaj gotowego folderu z pendrive'a: jest w nim ten certyfikat z kluc
 
 Na Androidzie 10 i starszym Google wyłączyło Android Auto: telefon pokaże „Ten telefon nie obsługuje już Androida Auto”.
 
-1. Przenieś na telefon i zainstaluj `PrzekaznikAA_0.6.apk` (jest w ZIP-ie i na pendrivie). Telefon zapyta o zgodę na instalację spoza sklepu.
+1. Przenieś na telefon i zainstaluj `PrzekaznikAA_0.7.apk` (jest w ZIP-ie i na pendrivie). Telefon zapyta o zgodę na instalację spoza sklepu.
 2. Otwórz aplikację **Przekaźnik AA** i naciśnij pierwszy przycisk. Otworzą się ustawienia Android Auto.
 3. Na dole stuknij kilka razy w **Wersja**, aż włączy się tryb programisty.
 4. Menu ⋮ → **Włącz serwer radioodtwarzacza** (w innych wersjach: „Uruchom serwer jednostki głównej”, „Start head unit server”). **Po każdym restarcie telefonu trzeba to powtórzyć.**
@@ -80,7 +80,7 @@ Instalator najpierw sprawdza wersję radia i na innej niczego nie zmienia. Potem
 ## 6. Pierwsze uruchomienie
 
 1. Podłącz odblokowany telefon kablem i naciśnij **MAP**.
-2. Telefon zapyta, czy otworzyć Przekaźnik AA: wybierz **zawsze**.
+2. Telefon zapyta, czy otworzyć Przekaźnik AA: wybierz **zawsze**. Potem aplikacja włącza się sama i działa w tle, bez otwierania okna. Widać tylko powiadomienie, a jego dotknięcie otwiera ekran stanu. Ekran telefonu możesz wygasić.
 3. Dla muzyki ustaw w radiu źródło **muzyka Bluetooth**. Komunikaty nawigacji słychać nad każdym źródłem.
 
 | Co | Jak |
@@ -88,6 +88,7 @@ Instalator najpierw sprawdza wersję radia i na innej niczego nie zmienia. Potem
 | Pokaż Android Auto | MAP |
 | Wróć do radia | RADIO, MEDIA itd. |
 | Menu programu | przytrzymaj nieruchomo lewy górny róg przez 2 sekundy |
+| Język napisów | Menu → „English” / „Polski” |
 | Windows CE | Menu → „Windows CE (go out)” |
 | Raport do zgłoszenia | Menu → „Zakoncz AA i wyslij raporty” (telefon: `Pobrane/HyundaiRaporty`) |
 

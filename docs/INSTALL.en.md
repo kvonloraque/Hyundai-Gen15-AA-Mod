@@ -24,7 +24,7 @@ Open the system info screen in the radio's settings.
 
 ## 3. Prepare the phone
 
-1. Install `PrzekaznikAA_0.6.apk` (in the ZIP and on the stick). Google has switched Android Auto off on Android 10 and older.
+1. Install `PrzekaznikAA_0.7.apk` (in the ZIP and on the stick). Google has switched Android Auto off on Android 10 and older.
 2. Open the app and press its first button: Android Auto's settings open.
 3. Tap **Version** several times to enable developer mode, then menu ⋮ → **Start head unit server**. Repeat this last step after every phone restart.
 
@@ -52,19 +52,19 @@ Do not change anything else in the service menu. After the installation you can 
 ## 5. Install
 
 1. Plug in the stick and double-tap **My Device**. After a few seconds a new folder appears: the stick. Open it, then `AndroidAuto`, and run `NavInstall.exe`.
-2. Answer YES (*TAK*). It must end with `RESULT: OK`. With `RESULT: NOT DONE` stop and read the reason.
+2. Answer YES. If the texts are in Polish, the file `ENGLISH.txt` is missing next to `NavInstall.exe`: create an empty one. It must end with `RESULT: OK`. With `RESULT: NOT DONE` stop and read the reason.
 3. Remove the stick and restart the radio: hold **EJECT**, then press and turn the **volume knob**; or switch the ignition off and wait a few minutes.
 
 The installer checks the firmware first and changes nothing on another one. It copies its files, rebuilds the decoder from a file already on the radio and replaces the navigation program `eXpedi_CE.exe`; the original is kept as `eXpedi_CE.orig.exe`. No firmware is written. If it reports that the decoder was not found, make the official update and run it again.
 
 ## 6. First run
 
-Connect the unlocked phone, press **MAP**, and allow the app to open **always**. For music select the **Bluetooth music** source.
+Connect the unlocked phone, press **MAP**, and allow the app to open **always**. From then on it starts by itself and works in the background without opening a window; only a notification is shown, and tapping it opens the status screen. You can switch the phone's screen off. For music select the **Bluetooth music** source.
 
-Menu: hold the top-left corner of the screen still for 2 seconds. "Zakoncz AA i wyslij raporty" ends the session and sends the reports to the phone (`Download/HyundaiRaporty`). If the radio keeps connecting, stop the head unit server on the phone and start it again. The *Traffic* and *Navigation* buttons in the radio's settings no longer work, because they belonged to the factory navigation.
+Menu: hold the top-left corner of the screen still for 2 seconds. "English" / "Polski" changes the language. "End AA and send reports" ends the session and sends the reports to the phone (`Download/HyundaiRaporty`). If the radio keeps connecting, stop the head unit server on the phone and start it again. The *Traffic* and *Navigation* buttons in the radio's settings no longer work, because they belonged to the factory navigation.
 
 **Optional:** other backgrounds and colours for the radio's own screens, see [LOOKS.en.md](LOOKS.en.md).
 
-**Radio update later:** it removes this program. If you changed the look, choose **Tlo → Fabryczny** first. Run `NavRestore.exe`, update, then install again from step 4.
+**Radio update later:** it removes this program. If you changed the look, choose **Look → Factory** first. Run `NavRestore.exe`, update, then install again from step 4.
 
-**Uninstall:** if you changed the look, choose **Tlo → Fabryczny** and restart first (`NavRestore.exe` does not restore graphics). Then in Windows CE run `AndroidAuto\NavRestore.exe` (a copy is in the radio: `\Storage Card\HyundaiNav\NavRestore.exe`) and restart the radio.
+**Uninstall:** if you changed the look, choose **Look → Factory** and restart first (`NavRestore.exe` does not restore graphics). Then in Windows CE run `AndroidAuto\NavRestore.exe` (a copy is in the radio: `\Storage Card\HyundaiNav\NavRestore.exe`) and restart the radio.
