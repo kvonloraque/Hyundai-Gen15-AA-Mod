@@ -16,11 +16,11 @@ Open the system info screen in the radio's settings.
 <a id="certificate"></a>
 ## 2. Prepare the stick
 
-1. Unpack the whole ZIP from **Releases**, plug in the stick and run `Przygotuj.bat` (its texts are in Polish).
-2. Click the left button, *Otwórz stronę projektu*. On the page that opens click the **down arrow** above the code on the right (*Download raw file*). The program notices the download by itself.
-3. Confirm the stick (*Tak* = yes). It creates the folder `AndroidAuto`; other files stay.
+1. Unpack the whole ZIP from **Releases**, plug in the stick and run `Przygotuj.bat` ("prepare"). It speaks English unless your Windows is in Polish. Windows may warn that the file comes from the internet.
+2. Click *Open the project page*. On the page that opens click the **down arrow** above the code on the right (*Download raw file*). The program notices the download by itself.
+3. Confirm the stick. It creates the folder `AndroidAuto`; other files stay.
 
-**Why that extra file?** Android Auto only talks to a head unit that presents a certificate issued for car devices; a self-made one is refused (tested). It is not included because it is not ours. Such a pair is part of the public source code of the open-source project [aasdk](https://github.com/f1xpl/aasdk) (`Cryptor.cpp`). Whether you may use it is for you to judge. Your own PEM or DER files work too (middle button). Never share the finished folder.
+**Why that extra file?** Android Auto only talks to a head unit that presents a certificate issued for car devices; a self-made one is refused (tested). It is not included because it is not ours. Such a pair is part of the public source code of the open-source project [aasdk](https://github.com/f1xpl/aasdk) (`Cryptor.cpp`). Whether you may use it is for you to judge. Your own PEM or DER files work too (*I already have the file*). Never share the finished folder.
 
 ## 3. Prepare the phone
 

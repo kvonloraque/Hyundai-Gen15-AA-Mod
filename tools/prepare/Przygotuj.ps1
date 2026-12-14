@@ -1,19 +1,20 @@
 ﻿<#
  Writes this package to the USB stick together with the head unit certificate and key supplied by the user.
  Double-click Przygotuj.bat. Without windows: Przygotuj.ps1 -Certificate <file[,file]> -Target <folder>
- Windows PowerShell 5.1 or newer. Nothing is sent anywhere. The certificate and key are not ours, so they are neither
+ Texts: Polish on a Polish Windows, otherwise English (-Language pl|en). Windows PowerShell 5.1 or newer. Nothing is sent anywhere. The certificate and key are not ours, so they are neither
  included nor downloaded by this script: it opens the page of the open-source project aasdk in the browser, the user
  downloads the file there, and the script only waits for it to appear in the Downloads folder.
 #>
-param([string[]]$Certificate = @(), [string]$Target = '')
+param([string[]]$Certificate = @(), [string]$Target = '', [string]$Language = (Get-UICulture).TwoLetterISOLanguageName)
 $ErrorActionPreference = 'Stop'
 $here = $PSScriptRoot
 $files = Join-Path $here 'pliki'
 $gui = -not ($Certificate -and $Target)
 if ($gui) { Add-Type -AssemblyName System.Windows.Forms, System.Drawing; [Windows.Forms.Application]::EnableVisualStyles() }
 
+function T([string]$pl, [string]$en) { if ($Language -eq 'pl') { $pl } else { $en } }
 function Say([string]$text, [string]$buttons = 'OK', [string]$icon = 'Information') {
-    if ($gui) { return [string][Windows.Forms.MessageBox]::Show($text, 'Android Auto - przygotowanie pendrive', $buttons, $icon) }
+    if ($gui) { return [string][Windows.Forms.MessageBox]::Show($text, (T 'Android Auto - przygotowanie pendrive' 'Android Auto - prepare the USB stick'), $buttons, $icon) }
     Write-Host $text; return 'Yes'
 }
 function Stop-Here([string]$text) { [void](Say $text 'OK' 'Error'); exit 1 }
@@ -32,19 +33,22 @@ function Find-KeyFile([string]$folder, [datetime]$since) {
 # Window with three steps; returns the file(s), or an empty list when the user gives up.
 function Get-KeyFiles([string]$folder, [scriptblock]$open) {
     $script:found = @(); $script:from = [datetime]::MaxValue
-    $w = New-Object Windows.Forms.Form; $w.Text = 'Krok 1 z 2: plik z certyfikatem'; $w.ClientSize = New-Object Drawing.Size(620, 330); $w.StartPosition = 'CenterScreen'; $w.FormBorderStyle = 'FixedDialog'; $w.MaximizeBox = $false
+    $w = New-Object Windows.Forms.Form; $w.Text = (T 'Krok 1 z 2: plik z certyfikatem' 'Step 1 of 2: the certificate file'); $w.ClientSize = New-Object Drawing.Size(620, 330); $w.StartPosition = 'CenterScreen'; $w.FormBorderStyle = 'FixedDialog'; $w.MaximizeBox = $false
     $l = New-Object Windows.Forms.Label; $l.SetBounds(20, 15, 580, 175); $l.Font = New-Object Drawing.Font('Segoe UI', 10)
-    $l.Text = "Android Auto połączy się z radiem tylko wtedy, gdy radio przedstawi certyfikat. Nie możemy go dołączyć, bo nie należy do nas. " +
+    $l.Text = T ("Android Auto połączy się z radiem tylko wtedy, gdy radio przedstawi certyfikat. Nie możemy go dołączyć, bo nie należy do nas. " +
         "Jest w publicznym kodzie projektu aasdk (plik Cryptor.cpp). To, czy możesz go użyć, oceniasz sam.`r`n`r`n" +
-        "1. Kliknij `"Otwórz stronę projektu`".`r`n2. Na stronie, nad kodem po prawej, kliknij ikonę strzałki w dół (Download raw file).`r`n3. Nic więcej: to okno samo znajdzie plik w folderze Pobrane."
+        "1. Kliknij `"Otwórz stronę projektu`".`r`n2. Na stronie, nad kodem po prawej, kliknij ikonę strzałki w dół (Download raw file).`r`n3. Nic więcej: to okno samo znajdzie plik w folderze Pobrane.") `
+        ("Android Auto only connects to a radio that presents a certificate. We can not include it because it is not ours. " +
+        "It is part of the public source code of the aasdk project (file Cryptor.cpp). Whether you may use it is for you to judge.`r`n`r`n" +
+        "1. Click `"Open the project page`".`r`n2. On the page, above the code on the right, click the down arrow (Download raw file).`r`n3. That is all: this window finds the file in Downloads by itself.")
     $st = New-Object Windows.Forms.Label; $st.SetBounds(20, 195, 580, 50); $st.Font = New-Object Drawing.Font('Segoe UI', 10, [Drawing.FontStyle]::Bold); $st.Text = ''
-    $b1 = New-Object Windows.Forms.Button; $b1.Text = 'Otwórz stronę projektu'; $b1.SetBounds(20, 260, 210, 45)
-    $b2 = New-Object Windows.Forms.Button; $b2.Text = 'Mam już plik, wskażę go'; $b2.SetBounds(240, 260, 210, 45)
-    $b3 = New-Object Windows.Forms.Button; $b3.Text = 'Anuluj'; $b3.SetBounds(460, 260, 140, 45)
+    $b1 = New-Object Windows.Forms.Button; $b1.Text = (T 'Otwórz stronę projektu' 'Open the project page'); $b1.SetBounds(20, 260, 210, 45)
+    $b2 = New-Object Windows.Forms.Button; $b2.Text = (T 'Mam już plik, wskażę go' 'I already have the file'); $b2.SetBounds(240, 260, 210, 45)
+    $b3 = New-Object Windows.Forms.Button; $b3.Text = (T 'Anuluj' 'Cancel'); $b3.SetBounds(460, 260, 140, 45)
     $t = New-Object Windows.Forms.Timer; $t.Interval = 1000
-    $b1.Add_Click({ $script:from = (Get-Date).AddSeconds(-2); $st.Text = 'Czekam na plik Cryptor.cpp w folderze Pobrane...'; & $open; $t.Start() })
+    $b1.Add_Click({ $script:from = (Get-Date).AddSeconds(-2); $st.Text = (T 'Czekam na plik Cryptor.cpp w folderze Pobrane...' 'Waiting for Cryptor.cpp in the Downloads folder...'); & $open; $t.Start() })
     $t.Add_Tick({ $f = Find-KeyFile $folder $script:from; if ($f) { $t.Stop(); $script:found = @($f); $w.Close() } })
-    $b2.Add_Click({ $d = New-Object Windows.Forms.OpenFileDialog; $d.Title = 'Wskaż plik Cryptor.cpp albo certyfikat i klucz (można zaznaczyć dwa pliki)'; $d.Multiselect = $true; $d.Filter = 'Wszystkie pliki|*.*'; $d.InitialDirectory = $folder
+    $b2.Add_Click({ $d = New-Object Windows.Forms.OpenFileDialog; $d.Title = (T 'Wskaż plik Cryptor.cpp albo certyfikat i klucz (można zaznaczyć dwa pliki)' 'Choose Cryptor.cpp, or the certificate and the key (two files can be selected)'); $d.Multiselect = $true; $d.Filter = (T 'Wszystkie pliki|*.*' 'All files|*.*'); $d.InitialDirectory = $folder
             if ($d.ShowDialog($w) -eq 'OK') { $t.Stop(); $script:found = @($d.FileNames); $w.Close() } })
     $b3.Add_Click({ $t.Stop(); $w.Close() })
     $w.Controls.AddRange(@($l, $st, $b1, $b2, $b3)); if ($script:testHook) { & $script:testHook $w $b1 $b2 $b3 }
@@ -71,23 +75,26 @@ function Read-Pem([string[]]$paths) {
             try { [void](New-Object Security.Cryptography.X509Certificates.X509Certificate2 (, $b)); $cert = $b } catch { $key = $b }
         }
     }
-    if (-not $cert -or -not $key) { Stop-Here 'Wybrane pliki nie zawierają pary: certyfikat i klucz prywatny (PEM albo DER).' }
+    if (-not $cert -or -not $key) { Stop-Here (T 'Wybrane pliki nie zawierają pary: certyfikat i klucz prywatny (PEM albo DER).' 'The chosen files do not contain a certificate and its private key (PEM or DER).') }
     $c = New-Object Security.Cryptography.X509Certificates.X509Certificate2 (, $cert)
     $mod = [BitConverter]::ToString($c.PublicKey.EncodedKeyValue.RawData, 12, 64)          # part of the RSA modulus: must occur in the key
-    if (-not [BitConverter]::ToString($key).Contains($mod)) { Stop-Here 'Klucz prywatny nie pasuje do certyfikatu.' }
-    if ($c.NotAfter -lt (Get-Date)) { Stop-Here "Certyfikat stracił ważność: $($c.NotAfter)" }
-    if ($cert.Length -gt 4096 -or $key.Length -gt 4096) { Stop-Here 'Certyfikat lub klucz jest za duży.' }
+    if (-not [BitConverter]::ToString($key).Contains($mod)) { Stop-Here (T 'Klucz prywatny nie pasuje do certyfikatu.' 'The private key does not belong to the certificate.') }
+    if ($c.NotAfter -lt (Get-Date)) { Stop-Here (T "Certyfikat stracił ważność: $($c.NotAfter)" "The certificate has expired: $($c.NotAfter)") }
+    if ($cert.Length -gt 4096 -or $key.Length -gt 4096) { Stop-Here (T 'Certyfikat lub klucz jest za duży.' 'The certificate or the key is too large.') }
     return @{ cert = $cert; key = $key }
 }
 
 try {
     $folder = @(Get-ChildItem -LiteralPath $files -Directory -Filter 'Hyundai1*')
-    if ($folder.Count -ne 1) { Stop-Here 'Paczka jest niekompletna (brak folderu pliki\Hyundai1xx). Rozpakuj cały ZIP i spróbuj ponownie.' }
+    if ($folder.Count -ne 1) { Stop-Here (T 'Paczka jest niekompletna (brak folderu pliki\Hyundai1xx). Rozpakuj cały ZIP i spróbuj ponownie.' 'The package is incomplete (folder pliki\Hyundai1xx is missing). Unpack the whole ZIP and try again.') }
 
     if ($gui) {
-        $r = Say ("WERSJA EKSPERYMENTALNA - używasz jej na własną odpowiedzialność.`r`nDziała tylko z radiem GEN15 (LG) z wersją 8.2.6 lub 8.2.7. Sprawdzona na jednym aucie: Hyundai i40 z 2013 r., wersja 8.2.6.`r`n" +
+        $r = Say (T ("WERSJA EKSPERYMENTALNA - używasz jej na własną odpowiedzialność.`r`nDziała tylko z radiem GEN15 (LG) z wersją 8.2.6 lub 8.2.7. Sprawdzona na jednym aucie: Hyundai i40 z 2013 r., wersja 8.2.6.`r`n" +
             "Autor nie odpowiada za uszkodzenia radia ani za działanie na innym sprzęcie.`r`n`r`nBędą potrzebne:`r`n" +
-            "1. internet (pobranie jednego pliku, program poprowadzi)`r`n2. pendrive FAT32 (włóż go teraz)`r`n`r`nPliki na pendrivie zostaną. Kontynuować?") 'YesNo' 'Warning'
+            "1. internet (pobranie jednego pliku, program poprowadzi)`r`n2. pendrive FAT32 (włóż go teraz)`r`n`r`nPliki na pendrivie zostaną. Kontynuować?") `
+            ("EXPERIMENTAL - use it at your own risk.`r`nOnly for the GEN15 (LG) radio with firmware 8.2.6 or 8.2.7. Tested on one car: a 2013 Hyundai i40, firmware 8.2.6.`r`n" +
+            "The author is not liable for damage to the radio or for its work on other hardware.`r`n`r`nYou will need:`r`n" +
+            "1. internet (one file, the program guides you)`r`n2. a FAT32 USB stick (plug it in now)`r`n`r`nFiles already on the stick stay. Continue?")) 'YesNo' 'Warning'
         if ($r -ne 'Yes') { exit 0 }
     }
     if ($gui) {
@@ -98,27 +105,29 @@ try {
     if ($gui) {
         $sticks = @(Get-Sticks)
         if ($sticks.Count -eq 1) {
-            $r = Say "Krok 2 z 2: pendrive`r`n`r`nZapisac na pendrivie $($sticks[0].DeviceID) $($sticks[0].VolumeName)?`r`nPowstanie na nim folder AndroidAuto. Inne pliki zostaną.`r`n`r`nTak = zapisz, Nie = wskażę inny, Anuluj = koniec" 'YesNoCancel' 'Question'
+            $r = Say (T "Krok 2 z 2: pendrive`r`n`r`nZapisać na pendrivie $($sticks[0].DeviceID) $($sticks[0].VolumeName)?`r`nPowstanie na nim folder AndroidAuto. Inne pliki zostaną.`r`n`r`nTak = zapisz, Nie = wskażę inny, Anuluj = koniec" "Step 2 of 2: USB stick`r`n`r`nWrite to $($sticks[0].DeviceID) $($sticks[0].VolumeName)?`r`nThe folder AndroidAuto will be created on it. Other files stay.`r`n`r`nYes = write, No = choose another, Cancel = quit") 'YesNoCancel' 'Question'
             if ($r -eq 'Cancel') { exit 0 }; if ($r -eq 'Yes') { $Target = "$($sticks[0].DeviceID)\" }
         }
         if (-not $Target) {
-            $b = New-Object Windows.Forms.FolderBrowserDialog; $b.Description = 'Krok 2 z 2: wskaż pendrive (powstanie na nim folder AndroidAuto)'
+            $b = New-Object Windows.Forms.FolderBrowserDialog; $b.Description = (T 'Krok 2 z 2: wskaż pendrive (powstanie na nim folder AndroidAuto)' 'Step 2 of 2: choose the USB stick (the folder AndroidAuto will be created on it)')
             if ($b.ShowDialog() -ne 'OK') { exit 0 }; $Target = $b.SelectedPath
         }
     }
     $dst = Join-Path $Target 'AndroidAuto'
     if (Test-Path -LiteralPath $dst) {
-        $old = "$dst-" + (Get-Date -Format 'yyyyMMdd-HHmmss'); Rename-Item -LiteralPath $dst (Split-Path $old -Leaf); Write-Host "Poprzedni folder został jako $old"
+        $old = "$dst-" + (Get-Date -Format 'yyyyMMdd-HHmmss'); Rename-Item -LiteralPath $dst (Split-Path $old -Leaf); Write-Host (T "Poprzedni folder został jako $old" "The previous folder was kept as $old")
     }
-    Write-Host 'Kopiuję na pendrive...'
+    Write-Host (T 'Kopiuję na pendrive...' 'Copying to the stick...')
     Copy-Item -LiteralPath $files $dst -Recurse
     $aa = Join-Path $dst $folder[0].Name
     [IO.File]::WriteAllBytes((Join-Path $aa 'hu_cert.der'), $hu.cert); [IO.File]::WriteAllBytes((Join-Path $aa 'hu_key.der'), $hu.key)
 
     foreach ($f in Get-ChildItem -LiteralPath $files -Recurse -File) {
-        $c = $f.FullName.Replace($files, $dst); if ((Get-Sum $f.FullName) -ne (Get-Sum $c)) { Stop-Here "Błąd zapisu na pendrive: $c" }
+        $c = $f.FullName.Replace($files, $dst); if ((Get-Sum $f.FullName) -ne (Get-Sum $c)) { Stop-Here (T "Błąd zapisu na pendrive: $c" "Write error on the stick: $c") }
     }
-    [void](Say ("Gotowe: $dst`r`n`r`nWysuń bezpiecznie pendrive. Dalej według instrukcji: telefon (plik APK jest w tym folderze), potem auto.`r`n`r`n" +
-        'Nie udostępniaj tego folderu: jest w nim certyfikat z kluczem.'))
+    [void](Say (T ("Gotowe: $dst`r`n`r`nWysuń bezpiecznie pendrive. Dalej według instrukcji: telefon (plik APK jest w tym folderze), potem auto.`r`n`r`n" +
+        'Nie udostępniaj tego folderu: jest w nim certyfikat z kluczem.') `
+        ("Done: $dst`r`n`r`nEject the stick safely. Then follow the guide: first the phone (the APK is in this folder), then the car.`r`n`r`n" +
+        'Do not share this folder: it contains the certificate with its key.')))
 }
-catch { Stop-Here "Nie udało się: $($_.Exception.Message)" }
+catch { Stop-Here (T "Nie udało się: $($_.Exception.Message)" "Failed: $($_.Exception.Message)") }

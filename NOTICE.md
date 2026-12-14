@@ -1,3 +1,8 @@
+# Author
+
+Android Auto for the factory LG GEN15 radio. Copyright (C) 2026 kvonloraque, GPL-3.0 (see LICENSE).
+Original project: https://github.com/kvonloraque/Hyundai-Gen15-AA-Mod
+
 # Third-party software
 
 | Part | Origin | Licence |
