@@ -34,7 +34,7 @@ Shows Android Auto on the original navigation screen, through the original USB p
 - cable only, **Android 11 or newer** only (required by Google since November 2026); **no iPhone, no CarPlay**
 - Android Auto's developer mode is required, and its head unit server must be started again after every phone restart
 - slight touch lag and occasional audio skips; the picture runs at 30 frames per second (60 can be chosen in the menu, but is less smooth on this radio)
-- the longest session in a car so far was about 12 minutes
+- the longest session in a car so far was about 20 minutes (12 with this version), so long drives are not tested yet
 
 ## Which cars
 

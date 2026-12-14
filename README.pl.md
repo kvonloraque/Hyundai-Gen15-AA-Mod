@@ -36,7 +36,7 @@ Program, który wyświetla Android Auto na oryginalnym ekranie radia z nawigacj�
 - czuć lekkie opóźnienie dotyku
 - dźwięk może czasem przeskoczyć
 - obraz ma 30 klatek na sekundę; w menu można wybrać 60, ale na tym radiu jest to mniej płynne
-- najdłuższa dotychczasowa sesja w aucie trwała ok. 12 minut
+- najdłuższa dotychczasowa sesja w aucie trwała ok. 20 minut (z tą wersją 12), więc długie trasy nie są jeszcze sprawdzone
 
 ## Na jakich autach
 
