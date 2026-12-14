@@ -93,7 +93,7 @@ Open an issue with the model year, firmware version and `NavInstall-report.txt` 
 
 ## Support
 
-The program is free. If you like, you can buy me a coffee: **[ko-fi.com/kvonloraque](https://ko-fi.com/kvonloraque)**. It is a voluntary tip, not a payment for the program, and buys no support or warranty.
+The program is free. If you like, you can buy me a coffee: **[ko-fi.com/kvonloraque](https://ko-fi.com/kvonloraque)** (in Poland: [buycoffee.to](https://buycoffee.to/kvonloraque), BLIK). It is a voluntary tip, not a payment for the program, and buys no support or warranty.
 
 ## Licence
 

@@ -96,7 +96,11 @@ Załóż zgłoszenie (Issues) z rocznikiem auta, wersją oprogramowania i plikie
 
 ## Wsparcie
 
-Program jest darmowy. Jeśli chcesz, możesz postawić mi kawę: **[ko-fi.com/kvonloraque](https://ko-fi.com/kvonloraque)**. To dobrowolne wsparcie, a nie zapłata za program. Nie daje prawa do pomocy technicznej ani gwarancji.
+Program jest darmowy. Jeśli chcesz, możesz postawić mi kawę (BLIK, karta):
+
+<a href="https://buycoffee.to/kvonloraque"><img src="https://buycoffee.to/static/img/share/share-button-primary--pl.png" width="204" alt="Postaw kawę dla kvonloraque na buycoffee.to"></a>
+
+Z zagranicy wygodniej przez [Ko-fi](https://ko-fi.com/kvonloraque). To dobrowolne wsparcie, a nie zapłata za program. Nie daje prawa do pomocy technicznej ani gwarancji.
 
 ## Licencja i zastrzeżenia
 
