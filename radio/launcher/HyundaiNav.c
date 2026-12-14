@@ -150,13 +150,20 @@ static void go_out(void){
  nav_on=FALSE;apply();
 }
 /* Buttons (800x480). Menu: four; status screen (no picture yet): one, "Menu". */
-static const RECT b_aa={30,60,390,165},b_ce={410,60,770,165},b_hide={30,180,390,285},b_end={410,180,770,285},b_snd={30,300,770,380},b_menu={300,390,500,460},b_lang={420,8,590,50};
+static const RECT b_aa={30,60,390,165},b_ce={410,60,770,165},b_hide={30,180,390,285},b_end={410,180,770,285},b_snd={30,300,390,380},b_clk={410,300,770,380},b_menu={300,390,500,460},b_lang={420,8,590,50};
 /* Sound mode, kept in a small file: the file exists = B. */
 static const WCHAR SND_FILE[]=L"\\Storage Card\\HyundaiNav\\dzwiek_B.txt";
 static void sound_switch(void){
  HANDLE h;ctl->audio_mode=!ctl->audio_mode;
  if(ctl->audio_mode){h=CreateFileW(SND_FILE,GENERIC_WRITE,0,0,CREATE_ALWAYS,FILE_ATTRIBUTE_NORMAL,0);if(h!=INVALID_HANDLE_VALUE)CloseHandle(h);}else DeleteFileW(SND_FILE);
  note(ctl->audio_mode?L"Sound mode B":L"Sound mode A");InvalidateRect(navw,0,TRUE);
+}
+/* "Time from the phone": off unless turned on here, the file exists = on. */
+static const WCHAR CLK_FILE[]=L"\\Storage Card\\HyundaiNav\\zegar_z_telefonu.txt";
+static void clock_switch(void){
+ HANDLE h;ctl->clock_mode=!ctl->clock_mode;
+ if(ctl->clock_mode){h=CreateFileW(CLK_FILE,GENERIC_WRITE,0,0,CREATE_ALWAYS,FILE_ATTRIBUTE_NORMAL,0);if(h!=INVALID_HANDLE_VALUE)CloseHandle(h);}else DeleteFileW(CLK_FILE);
+ note(ctl->clock_mode?L"Clock from the phone: on":L"Clock from the phone: off");InvalidateRect(navw,0,TRUE);
 }
 static BOOL inr(const RECT*r,LONG x,LONG y){return x>=r->left&&x<r->right&&y>=r->top&&y<r->bottom;}
 static const WCHAR*status_text(void){
@@ -193,11 +200,12 @@ static void paint(HWND w){
  if(menu)ui_tile(&b_tlo,me,0,2);
 #endif
  if(menu){
-  ui_tile(&b_lang,me,0,2);ui_tile(&b_aa,me,1,2);ui_tile(&b_ce,me,0,2);ui_tile(&b_hide,me,0,2);ui_tile(&b_end,me,0,2);ui_tile(&b_snd,me,0,2);ui_show(dc);
+  ui_tile(&b_lang,me,0,2);ui_tile(&b_aa,me,1,2);ui_tile(&b_ce,me,0,2);ui_tile(&b_hide,me,0,2);ui_tile(&b_end,me,0,2);ui_tile(&b_snd,me,0,2);ui_tile(&b_clk,me,ctl->clock_mode?1:0,2);ui_show(dc);
   ui_text(dc,34,6,400,54,L"Menu",0,FALSE,0x24);
   ui_label(dc,&b_aa,L"Android Auto",TR(L"pokaz obraz z telefonu",L"show the phone picture"),TRUE);ui_label(dc,&b_ce,L"Windows CE (go out)",TR(L"zamyka radio do restartu",L"closes the radio until restart"),FALSE);
   ui_label(dc,&b_hide,TR(L"Ukryj",L"Hide"),TR(L"wroc do radia",L"back to the radio"),FALSE);ui_label(dc,&b_end,TR(L"Zakoncz AA",L"End AA"),TR(L"i wyslij raporty do telefonu",L"and send reports to the phone"),FALSE);
-  ui_label(dc,&b_snd,ctl->audio_mode?TR(L"Dzwiek: B",L"Sound: B"):TR(L"Dzwiek: A",L"Sound: A"),ctl->audio_mode?TR(L"wszystko kanalem nawigacji  (dotknij = A)",L"everything on the navigation channel  (tap = A)"):TR(L"muzyka na zrodle Bluetooth, glos nad nia  (dotknij = B)",L"music on the Bluetooth source, voice over it  (tap = B)"),FALSE);
+  ui_label(dc,&b_snd,ctl->audio_mode?TR(L"Dzwiek: B",L"Sound: B"):TR(L"Dzwiek: A",L"Sound: A"),ctl->audio_mode?TR(L"wszystko kanalem nawigacji",L"all on the navigation channel"):TR(L"muzyka na zrodle Bluetooth",L"music on the Bluetooth source"),FALSE);
+  ui_label(dc,&b_clk,ctl->clock_mode?TR(L"Czas z telefonu: wl.",L"Phone time: on"):TR(L"Czas z telefonu: wyl.",L"Phone time: off"),ctl->clock_mode?TR(L"ustawia zegar radia",L"sets the radio clock"):TR(L"zegar radia bez zmian",L"radio clock is left alone"),ctl->clock_mode!=0);
 #ifdef NAV_TLO
   ui_label(dc,&b_tlo,TR(L"Tlo",L"Look"),0,FALSE);
 #endif
@@ -306,6 +314,7 @@ static LRESULT nav_proc(HWND w,UINT msg,WPARAM wp,LPARAM lp){
   else if(inr(&b_hide,x,y)){note(L"Hide (menu)");nav_on=FALSE;apply();}
   else if(inr(&b_end,x,y)){note(L"End AA (menu)");ctl->cmd_end++;}
   else if(inr(&b_snd,x,y))sound_switch();
+  else if(inr(&b_clk,x,y))clock_switch();
   return 0;
  }
  if(msg==WM_DESTROY){nav_on=FALSE;apply();PostQuitMessage(0);return 0;}
@@ -321,7 +330,7 @@ void WINAPI DiagEntry(void){
  h=CreateFileMappingW(INVALID_HANDLE_VALUE,0,4,0,sizeof(NAVCTL),NAVCTL_NAME);ctl=h?(NAVCTL*)MapViewOfFile(h,2,0,0,0):0;
  if(!ctl){ctl=&ctl_dummy;log_line(L"Shared memory failed");}
  if(ctl->magic!=NAVCTL_MAGIC)ctl->magic=NAVCTL_MAGIC;
- ctl->audio_mode=GetFileAttributesW(SND_FILE)!=0xffffffffUL;en=GetFileAttributesW(EN_FILE)!=0xffffffffUL;
+ ctl->audio_mode=GetFileAttributesW(SND_FILE)!=0xffffffffUL;ctl->clock_mode=GetFileAttributesW(CLK_FILE)!=0xffffffffUL;en=GetFileAttributesW(EN_FILE)!=0xffffffffUL;
  ctl->want_visible=0;seen_player=ctl->menu_player;seen_service=ctl->menu_service;seen_hint=ctl->hint;
 #ifdef NAV_TLO
  {HANDLE t=CreateFileMappingW(INVALID_HANDLE_VALUE,0,4,0,sizeof(TLOCTL),TLOCTL_NAME);tc=t?(TLOCTL*)MapViewOfFile(t,2,0,0,0):0;if(tc)tlo_seq=tc->seq;}

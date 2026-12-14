@@ -89,8 +89,11 @@ Instalator najpierw sprawdza wersję radia i na innej niczego nie zmienia. Potem
 | Wróć do radia | RADIO, MEDIA itd. |
 | Menu programu | przytrzymaj nieruchomo lewy górny róg przez 2 sekundy |
 | Język napisów | Menu → „English” / „Polski” |
+| Zegar radia z telefonu | Menu → „Czas z telefonu” (domyślnie wyłączone) |
 | Windows CE | Menu → „Windows CE (go out)” |
 | Raport do zgłoszenia | Menu → „Zakoncz AA i wyslij raporty” (telefon: `Pobrane/HyundaiRaporty`) |
+
+**Czas z telefonu** jest dla radia, które samo nie ustawia zegara, np. przez uszkodzony GPS. Domyślnie opcja jest wyłączona i program zegara nie rusza. Po włączeniu ustawia go przy każdym połączeniu z telefonem. Strefy czasowej nie zmienia: jeśli zegar różni się o pełne godziny, popraw ją w ustawieniach radia.
 
 Przyciski **Ruch** i **Nawigacja** w ustawieniach radia przestają działać, bo otwierały fabryczną nawigację. To normalne.
 

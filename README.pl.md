@@ -26,6 +26,7 @@ Program, który wyświetla Android Auto na oryginalnym ekranie radia z nawigacj�
 - mikrofon radia dla Asystenta Google (w trakcie sprawdzania)
 - aplikacja w telefonie działa w tle: telefon może pokazywać cokolwiek innego albo mieć wygaszony ekran
 - napisy po polsku i angielsku
+- opcjonalnie: ustawianie zegara radia z telefonu, np. przy uszkodzonym GPS (domyślnie wyłączone)
 - opcjonalnie: inne tła i kolory fabrycznych ekranów radia
 
 ## Ograniczenia

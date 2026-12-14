@@ -63,6 +63,7 @@ static void car_tick(void){
  DWORD now=GetTickCount(),want=ctl->want_visible;
  ctl->beat=now;ctl->player=car_pl;au_tick();
  if(ctl->cmd_end!=car_end_seen){car_end_seen=ctl->cmd_end;car_ending=1;aa_stop_reason=15;return;}
+ if((ctl->clock_mode!=0)!=hl_clock_seen)hl_clock();             /* option changed in the menu during the session */
  if(!want)car_pl_fail=car_user=0;
  if(car_user&&!car_pl&&(DWORD)(now-car_pl_t)>3000)car_user=0;
  if(car_pl==1){

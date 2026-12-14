@@ -165,10 +165,10 @@ static BOOL hl_hello(DWORD mode,DWORD wait_ms){
  }
  return TRUE;
 }
-/* v15: radio clock from the phone. The GPS module is dead, so the MICOM RTC was never set again and the system
- * clock starts in 2006 (jupiter.exe rejects an RTC year < 2009). SetSystemTime (UTC; the radio's own time zone
- * setting applies on top) with the phone's time; the report shows the clock before and after, and the next
- * attempt / run shows whether it survived (the first "before" of a run after a radio restart). */
+/* Radio clock from the phone, only when the user turned it on in the launcher's menu (NAVCTL.clock_mode; meant for
+ * radios whose GPS does not work any more and never sets the clock). SetSystemTime with the phone's UTC time, the
+ * radio's own time zone applies on top; Lisa stores the system time in the MICOM when the ignition goes off. */
+static DWORD hl_clock_seen;
 static void hl_systime(SYSTEMTIME*t,DWORD sec,DWORD ms){
  DWORD days=sec/86400,rem=sec%86400,z,era,doe,yoe,doy,mp,y,m,d;
  z=days+719468;era=z/146097;doe=z-era*146097;yoe=(doe-doe/1460+doe/36524-doe/146096)/365;
@@ -181,6 +181,8 @@ static void hl_tfield(const WCHAR*label,const SYSTEMTIME*t){
 }
 static void hl_clock(void){
  SYSTEMTIME before,phone,after;DWORD sec,ms,el,ok=0;
+ hl_clock_seen=ctl&&ctl->clock_mode;
+ if(!hl_clock_seen){add(L"\r\nClock: option off, left as it is\r\n");return;}
  add(L"\r\n=== CLOCK FROM PHONE ===\r\n");
  GetSystemTime(&before);hl_tfield(L"Radio clock before: ",&before);
  field(L"Phone time received (relay app 0.3+): ",hl_ptime_ok);
@@ -190,31 +192,6 @@ static void hl_clock(void){
   if(phone.wYear>=2024&&phone.wYear<2100){ok=SetSystemTime(&phone);field(L"SetSystemTime: ",ok);if(!ok)field(L" error: ",GetLastError());}
   else add(L"Phone year out of range - clock not set\r\n");
   GetSystemTime(&after);hl_tfield(L"Radio clock after: ",&after);
-  /* v17: MICOM RTC, the way Lisa.exe itself writes it (v16's LISA message 0x8515 only forwards GPS time to the
-   * navigation, and Lisa is not running in WinCE mode anyway - car test 2026-12-11: window not found).
-   * Lisa CMainWnd::SetLastTime: GetSystemTime (UTC) -> SetRTC -> CmnAudio15.dll CA_SendCommand(0x177,
-   * [8, 1, year hi, year lo, month, day, hour, minute, second]) over the MICOM COM port; at boot the MICOM
-   * answers ResponseCurrentRTC and Lisa sets the system time from it. The DLL opens the port in DllMain only
-   * when no other process holds it (shared use count), so with Lisa running nothing is sent here - Lisa then
-   * stores the system time itself when the ignition goes off. */
-  if(ok){
-   HWND w=FindWindowW(L"LISA",NULL);
-   field(L"Lisa (radio main program) running: ",w!=NULL);
-   if(w)add(L"MICOM RTC: left to Lisa (stores the system time at ignition off)\r\n");
-   else{
-    HMODULE m=LoadLibraryW(L"\\Storage Card\\System\\CmnAudio15.dll");DWORD r=0,e=0;BYTE b[12];
-    typedef DWORD(*CA_SEND)(DWORD,BYTE*);CA_SEND send=m?(CA_SEND)GetProcAddressW(m,L"CA_SendCommand"):NULL;
-    field(L"MICOM RTC: CmnAudio15.dll loaded: ",m!=NULL);if(!m)field(L" error: ",GetLastError());
-    if(send){
-     b[0]=8;b[1]=1;b[2]=(BYTE)(phone.wYear>>8);b[3]=(BYTE)phone.wYear;b[4]=(BYTE)phone.wMonth;b[5]=(BYTE)phone.wDay;
-     b[6]=(BYTE)phone.wHour;b[7]=(BYTE)phone.wMinute;b[8]=(BYTE)phone.wSecond;
-     r=send(0x177,b);e=GetLastError();
-     field(L"MICOM RTC: command 0x177 bytes written (0 = port not open): ",r);if(!r)field(L" error: ",e);
-     /* WriteFile is synchronous; no pause here - the relay link must keep being read (a 300 ms pause stalled it) */
-    }else if(m)add(L"MICOM RTC: CA_SendCommand not found\r\n");
-    if(m)FreeLibrary(m);
-   }
-  }
  }
  checkpoint();
 }
