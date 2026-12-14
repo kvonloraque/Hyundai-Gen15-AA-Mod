@@ -6,7 +6,7 @@ Program, który wyświetla Android Auto na oryginalnym ekranie radia z nawigacj�
 
 ![Android Auto na fabrycznym ekranie Hyundai i40](docs/img/android-auto.jpg)
 
-*Hyundai i40 z 2013 roku. Mapę na zdjęciu celowo rozmyto.*
+*Hyundai i40 z 2013 roku, fabryczny ekran.*
 
 > ## ⚠️ Przeczytaj, zanim cokolwiek zrobisz
 > - **To eksperyment, a nie gotowy produkt.** Wszystkie funkcje są eksperymentalne.
@@ -34,7 +34,7 @@ Program, który wyświetla Android Auto na oryginalnym ekranie radia z nawigacj�
 - tylko po kablu, tylko telefony z **Androidem 11 lub nowszym** (wymaganie Google od listopada 2026); **iPhone i CarPlay nie są obsługiwane**
 - w Android Auto trzeba włączyć tryb dewelopera, a po każdym restarcie telefonu włączyć w nim serwer (jedno dotknięcie w menu)
 - czuć lekkie opóźnienie dotyku
-- dźwięk może czasem przeskoczyć
+- dźwięk może czasem przeskoczyć, a przewijanie długich list (np. w Spotify) bywa powolne
 
 ## Na jakich autach
 
@@ -80,9 +80,9 @@ Osobny dodatek zmienia tła i kolory fabrycznych ekranów (FM, telefon, ustawien
 
 ![Podgląd wyglądów](docs/img/looks-preview.jpg)
 
-![Wygląd Święta w samochodzie](docs/img/look-christmas-car.jpg)
+![Wygląd Zorza i Grafit w samochodzie](docs/img/looks-car.jpg)
 
-Dodatek zapisuje zmiany w plikach z grafikami radia, a oryginały zachowuje w kopii. W aucie sprawdzone były Zorza i Święta, a przywracanie oryginału na razie tylko na komputerze. Opis, ostrzeżenia i instalacja: [WYGLAD.md](docs/WYGLAD.md).
+Dodatek zapisuje zmiany w plikach z grafikami radia, a oryginały zachowuje w kopii. Wyglądy i przywracanie oryginału zostały sprawdzone w jednym aucie. Opis, ostrzeżenia i instalacja: [WYGLAD.md](docs/WYGLAD.md).
 
 ## Nie działa? Działa?
 

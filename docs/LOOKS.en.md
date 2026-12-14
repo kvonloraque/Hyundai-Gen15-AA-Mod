@@ -6,25 +6,23 @@ Changes the backgrounds and colours of the **factory screens**: FM, media, phone
 
 *An illustration. On the radio the factory layout and texts stay.*
 
-"Christmas" in the car:
+Aurora (first two photos) and Graphite in the car:
 
-![The Christmas look on an i40 radio](img/look-christmas-car.jpg)
-
-*The light and black specks in the photo are a fault of an earlier version. The fix is in the package but has not been checked in a car yet.*
+![The Aurora and Graphite looks on an i40 radio](img/looks-car.jpg)
 
 | Name in the menu | Description | Tested in a car |
 |---|---|---|
 | Aurora, factory buttons | aurora background, original blue buttons | no |
 | Aurora | aurora, turquoise buttons | yes |
-| Graphite | dark graphite with orange accents | no |
+| Graphite | dark graphite with orange accents | yes |
 | Christmas | red, lights and trees | yes |
-| Terminal | green screen of an old computer, flat buttons | no |
-| Factory | restores the factory graphics | **no** (computer tests only) |
+| Terminal | green screen of an old computer, flat buttons | yes |
+| Factory | restores the factory graphics | yes |
 
 ## ⚠️ Before you start
 
 - Unlike Android Auto itself, **this add-on changes graphics files in the radio's storage**. Before the first change it saves a copy of the originals on the radio and verifies it.
-- Experimental, at your own risk. **Restoring the originals ("Factory") has not been tried in a car yet.** On a computer they came back byte for byte, also after simulated power cuts during writing.
+- Experimental, at your own risk. The looks and restoring the originals ("Factory") were tested **in one car**. Recovery after a power cut during writing was tested on a computer only.
 - It only works with the graphics of firmware 8.2.6 and 8.2.7; with others it refuses and changes nothing.
 - The reversing camera lines are not changed.
 - Do it parked, preferably with the engine running, so that the power does not drop.
@@ -48,6 +46,8 @@ Nothing looks different yet; the menu under MAP only gets a new button, **Look**
 4. Restart the radio. The new look is there from the first screen.
 
 ![The program's menu and the choice of the look](img/menu-en.jpg)
+
+![The menu and the choice of the look in the car (Polish texts)](img/menu-car.jpg)
 
 *The program's own menu takes the colours of the chosen look as well. The "Polski" button changes the language.*
 

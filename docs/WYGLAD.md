@@ -6,25 +6,23 @@ Zmienia tła i kolory **fabrycznych ekranów radia**: FM, multimediów, telefonu
 
 *Rysunek poglądowy. W radiu układ ekranów i napisy pozostają fabryczne.*
 
-Tak wyglądają „Święta” w samochodzie:
+Tak wyglądają w samochodzie Zorza (dwa pierwsze zdjęcia) i Grafit:
 
-![Wygląd Święta w radiu i40](img/look-christmas-car.jpg)
-
-*Jasne i czarne kropki na zdjęciu to błąd starszej wersji. Poprawka jest już w paczce, ale czeka na sprawdzenie w aucie.*
+![Wygląd Zorza i Grafit w radiu i40](img/looks-car.jpg)
 
 | Wygląd w menu | Opis | Sprawdzony w aucie |
 |---|---|---|
 | Zorza, fabryczne przyciski | zorza w tle, niebieskie przyciski jak w oryginale | nie |
 | Zorza | zorza i turkusowe przyciski | tak |
-| Grafit | ciemny grafit z pomarańczowym akcentem | nie |
+| Grafit | ciemny grafit z pomarańczowym akcentem | tak |
 | Swieta | czerwień, światełka i choinki | tak |
-| Terminal | zielony ekran starego komputera, płaskie przyciski | nie |
-| Fabryczny | przywraca oryginalne grafiki | **nie** (tylko testy na komputerze) |
+| Terminal | zielony ekran starego komputera, płaskie przyciski | tak |
+| Fabryczny | przywraca oryginalne grafiki | tak |
 
 ## ⚠️ Zanim zaczniesz
 
 - **Ten dodatek zmienia pliki z grafikami w pamięci radia**, w odróżnieniu od samego Android Auto. Przed pierwszą zmianą robi w radiu kopię oryginałów i sprawdza ją.
-- To eksperyment, na własną odpowiedzialność. **Przywracania oryginału („Fabryczny”) nikt jeszcze nie sprawdził w aucie.** Na komputerze wracało bajt w bajt, także po symulowanym zaniku zasilania w trakcie zapisu.
+- To eksperyment, na własną odpowiedzialność. Wyglądy i przywracanie oryginału („Fabryczny”) zostały sprawdzone **w jednym aucie**. Powrót po zaniku zasilania w trakcie zapisu był sprawdzany tylko na komputerze.
 - Program działa tylko z grafikami z wersji 8.2.6 i 8.2.7. Przy innych odmówi i niczego nie zmieni.
 - Linii kamery cofania nie zmienia.
 - Rób to na postoju, najlepiej z włączonym silnikiem, żeby zasilanie nie zanikło.
@@ -48,6 +46,8 @@ Na razie wygląd się nie zmieni. W menu pod MAP pojawi się tylko nowy przycisk
 4. Zrestartuj radio. Nowy wygląd zobaczysz od pierwszego ekranu.
 
 ![Menu programu i wybór wyglądu](img/menu.jpg)
+
+![Menu i wybór wyglądu w samochodzie](img/menu-car.jpg)
 
 *Menu programu też przejmuje kolory wybranego wyglądu. Napisy na ekranie są celowo bez polskich znaków.*
 

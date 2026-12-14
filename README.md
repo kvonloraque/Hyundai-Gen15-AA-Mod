@@ -6,7 +6,7 @@ Shows Android Auto on the original navigation screen, through the original USB p
 
 ![Android Auto on the factory screen of a Hyundai i40](docs/img/android-auto.jpg)
 
-*A 2013 Hyundai i40. The map in the photo is blurred on purpose.*
+*A 2013 Hyundai i40, the factory screen.*
 
 > ## ⚠️ Read this first
 > - **This is an experiment, not a finished product.** Every feature is experimental.
@@ -33,7 +33,7 @@ Shows Android Auto on the original navigation screen, through the original USB p
 
 - cable only, **Android 11 or newer** only (required by Google since November 2026); **no iPhone, no CarPlay**
 - Android Auto's developer mode is required, and its head unit server must be started again after every phone restart
-- slight touch lag, occasional audio skips
+- slight touch lag, occasional audio skips, slow scrolling in long lists (e.g. Spotify)
 
 ## Which cars
 
@@ -74,9 +74,9 @@ A separate add-on changes the backgrounds and colours of the factory screens (FM
 
 ![Preview of the looks](docs/img/looks-preview.jpg)
 
-![The Christmas look in the car](docs/img/look-christmas-car.jpg)
+![The Aurora and Graphite looks in the car](docs/img/looks-car.jpg)
 
-It writes to the radio's graphics files and keeps a copy of the originals. Aurora and Christmas were tested in a car; restoring the originals only on a computer so far. Description, warnings and installation: [LOOKS.en.md](docs/LOOKS.en.md).
+It writes to the radio's graphics files and keeps a copy of the originals. The looks and restoring the originals were tested in one car. Description, warnings and installation: [LOOKS.en.md](docs/LOOKS.en.md).
 
 ## Installation
 
