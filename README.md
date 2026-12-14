@@ -84,6 +84,10 @@ Download the ZIP from **Releases** and follow the [step-by-step guide](docs/INST
 
 Open an issue with the model year, firmware version and `NavInstall-report.txt` from the stick. Look through drive reports (`Download/HyundaiRaporty` on the phone) before posting them. **Never post `hu_cert.der` or `hu_key.der`.**
 
+## Related project
+
+[aaview-ce](https://github.com/TheSecondPath/aaview-ce) brings wireless Android Auto to a 2014 Veloster with the LG radio without navigation, using a Raspberry Pi. The video part of this project was informed by it. This project is for the radio with factory navigation and needs no extra device.
+
 ## Support
 
 The program is free. If you like, you can buy me a coffee: **[ko-fi.com/kvonloraque](https://ko-fi.com/kvonloraque)**. It is a voluntary tip, not a payment for the program, and buys no support or warranty.

@@ -85,6 +85,10 @@ Dodatek zapisuje zmiany w plikach z grafikami radia, a oryginały zachowuje w ko
 
 Załóż zgłoszenie (Issues) z rocznikiem auta, wersją oprogramowania i plikiem `NavInstall-report.txt` z pendrive'a. Raporty z jazdy (telefon: `Pobrane/HyundaiRaporty`) przejrzyj przed wysłaniem. **Nigdy nie wysyłaj plików `hu_cert.der` i `hu_key.der`.**
 
+## Pokrewny projekt
+
+[aaview-ce](https://github.com/TheSecondPath/aaview-ce) uruchamia bezprzewodowe Android Auto w Velosterze z 2014 roku z radiem LG bez nawigacji, za pomocą Raspberry Pi. Korzystaliśmy z jego podejścia do wyświetlania obrazu. Ten projekt jest dla radia z fabryczną nawigacją i nie wymaga dodatkowego urządzenia.
+
 ## Wsparcie
 
 Program jest darmowy. Jeśli chcesz, możesz postawić mi kawę: **[ko-fi.com/kvonloraque](https://ko-fi.com/kvonloraque)**. To dobrowolne wsparcie, a nie zapłata za program. Nie daje prawa do pomocy technicznej ani gwarancji.
