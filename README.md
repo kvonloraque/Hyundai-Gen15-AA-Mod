@@ -1,0 +1,96 @@
+# Android Auto na fabrycznym radiu Hyundai (LG GEN15), np. i40 2011–2014
+
+[English version](README.en.md) · [Instrukcja instalacji](docs/INSTALACJA.md) · [Wygląd ekranów](docs/WYGLAD.md) · [Jak to działa (EN)](docs/HOW_IT_WORKS.md)
+
+Program, który wyświetla Android Auto na oryginalnym ekranie radia z nawigacją, przez oryginalne gniazdo USB. Bez wymiany radia i bez dodatkowych urządzeń.
+
+![Android Auto na fabrycznym ekranie Hyundai i40](docs/img/android-auto.jpg)
+
+*Hyundai i40 z 2013 roku. Mapę na zdjęciu celowo rozmyto.*
+
+> ## ⚠️ Przeczytaj, zanim cokolwiek zrobisz
+> - **To eksperyment, a nie gotowy produkt.** Wszystkie funkcje są eksperymentalne.
+> - **Używasz go na własną odpowiedzialność.** Autor nie odpowiada za uszkodzenie radia, auta lub telefonu, utratę danych ani za żadne inne skutki. Nie ma gwarancji, że program zadziała, także na takim samym radiu.
+> - **Sprawdzony na jednym aucie:** Hyundai i40 z 2013 roku, radio GEN15 z oprogramowaniem **8.2.6**. Na innym radiu instalator powinien odmówić i niczego nie zmienić. Nie próbuj tego obchodzić.
+> - **Wersja 8.2.7 nie była sprawdzona w aucie.** Porównanie plików na komputerze pokazało, że wszystko, od czego zależy program, jest takie samo jak w 8.2.6, więc powinien działać. Aktualizacja radia usuwa program i trzeba go potem zainstalować ponownie.
+> - **Instaluj i testuj tylko na postoju.** W czasie jazdy nie obsługuj ekranu.
+> - Podmieniana jest fabryczna nawigacja, więc przestaje być dostępna. Jej plik zostaje w radiu i można go przywrócić.
+
+## Co działa
+
+- Android Auto na pełnym ekranie, z dotykiem
+- włączanie przyciskiem MAP; RADIO, MEDIA i telefon wracają do zwykłych ekranów, a Android Auto działa dalej w tle
+- muzyka z głośników auta i komunikaty nawigacji nad muzyką
+- kamera cofania i rozmowy telefoniczne przejmują ekran jak dotąd
+- zatrzymywanie muzyki po przejściu na inne źródło (np. FM)
+- mikrofon radia dla Asystenta Google (w trakcie sprawdzania)
+- opcjonalnie: inne tła i kolory fabrycznych ekranów radia
+
+## Ograniczenia
+
+- tylko po kablu, tylko telefony z **Androidem 11 lub nowszym** (wymaganie Google od listopada 2026); **iPhone i CarPlay nie są obsługiwane**
+- w Android Auto trzeba włączyć tryb dewelopera, a po każdym restarcie telefonu włączyć w nim serwer (jedno dotknięcie w menu)
+- czuć lekkie opóźnienie dotyku
+- dźwięk może czasem przeskoczyć
+
+## Na jakich autach
+
+Oficjalna aktualizacja Hyundai i Kia wgrywa to samo oprogramowanie radia **GEN15** do kilku modeli. Program opiera się właśnie na nim, więc może działać także tam. **Sprawdzony jest tylko i40**, reszta to lista do wypróbowania na własną odpowiedzialność.
+
+| Auto | Roczniki | Najnowsza wersja | Stan |
+|---|---|---|---|
+| **Hyundai i40** | 2011–2014 | 8.2.7 | działa na 8.2.6 (auto z 2013 r.); 8.2.7 porównana tylko na komputerze |
+| Hyundai i30 | 2011–2017 | 8.2.7 | niesprawdzone |
+| Hyundai Veloster | 2011–2017 | 8.2.7 | niesprawdzone |
+| Hyundai Santa Fe | 2012–2014 | 8.2.6 | niesprawdzone |
+| Hyundai ix35 | 2013–2015 | 8.2.6 | niesprawdzone |
+| Hyundai ix35 Fuel Cell | 2013–2018 | 8.2.7 | niesprawdzone |
+| Kia Carens | 2012–2016 | 8.2.7 | niesprawdzone |
+| Kia Sportage | 2014–2015 | 8.2.7 | niesprawdzone |
+| Kia Ceed | 2012–2015 | 8.2.6 | niesprawdzone |
+| Kia Optima | 2011–2015 | 8.2.6 | niesprawdzone |
+| Kia Rio | 2012–2014 | 8.2.5 | niesprawdzone; instalator pewnie odmówi, bo zna tylko 8.2.6 i 8.2.7 |
+| Kia Sorento | 2012–2014 | 8.2.5 | niesprawdzone; instalator pewnie odmówi, bo zna tylko 8.2.6 i 8.2.7 |
+
+Lista powstała z porównania plików aktualizacji 8.2.7 ze stronami [Hyundai](https://update.hyundai.com/EU/EN/updateNoticeView/software-version) i [Kia](https://update.kia.com/EU/EN/updateNoticeView/software-version) (grudzień 2026). W jednym modelu mogły być montowane różne radia, dlatego instalator sam sprawdza oprogramowanie i przy innym niczego nie zmienia.
+
+**Nie zadziała** na Hyundai ix20 i innych radiach GEN10 (mimo tego samego numeru wersji) ani na nowszych systemach, np. w i40 z numerem wersji zaczynającym się od `ST.VF` lub `VF`.
+
+Masz auto z listy i udało się (albo nie)? Napisz w zgłoszeniu.
+
+## Czego potrzebujesz
+
+1. Auta z fabryczną nawigacją, radiem **GEN15** i oprogramowaniem **8.2.6** lub **8.2.7** (ekran informacji o systemie w ustawieniach radia).
+2. Komputera z Windows i pendrive'a (FAT32).
+3. Telefonu z Androidem 11 lub nowszym i kabla USB.
+4. Około 30 minut.
+
+**Jednego pliku nie możemy dołączyć**, bo nie należy do nas: certyfikatu, którego wymaga Android Auto. `Przygotuj.bat` otworzy stronę publicznego projektu, na której on jest, a po jednym kliknięciu sam go znajdzie ([szczegóły](docs/INSTALACJA.md#certyfikat)). Dekoder obrazu instalator bierze z Twojego radia, więc nie trzeba rozpakowywać żadnych aktualizacji. Instrukcja opisuje też [wejście do Windows CE](docs/INSTALACJA.md#windows-ce).
+
+## Instalacja
+
+Pobierz ZIP z zakładki **Releases** i idź krok po kroku według [instrukcji](docs/INSTALACJA.md).
+
+## Opcjonalnie: wygląd ekranów radia
+
+Osobny dodatek zmienia tła i kolory fabrycznych ekranów (FM, telefon, ustawienia, klimatyzacja). Wygląd wybierasz w menu pod przyciskiem MAP: Zorza, Grafit, Święta, Terminal albo Fabryczny.
+
+![Podgląd wyglądów](docs/img/looks-preview.jpg)
+
+![Wygląd Święta w samochodzie](docs/img/look-christmas-car.jpg)
+
+Dodatek zapisuje zmiany w plikach z grafikami radia, a oryginały zachowuje w kopii. W aucie sprawdzone były Zorza i Święta, a przywracanie oryginału na razie tylko na komputerze. Opis, ostrzeżenia i instalacja: [WYGLAD.md](docs/WYGLAD.md).
+
+## Nie działa? Działa?
+
+Załóż zgłoszenie (Issues) z rocznikiem auta, wersją oprogramowania i plikiem `NavInstall-report.txt` z pendrive'a. Raporty z jazdy (telefon: `Pobrane/HyundaiRaporty`) przejrzyj przed wysłaniem. **Nigdy nie wysyłaj plików `hu_cert.der` i `hu_key.der`.**
+
+## Wsparcie
+
+Program jest darmowy. Jeśli chcesz, możesz postawić mi kawę: **[ko-fi.com/kvonloraque](https://ko-fi.com/kvonloraque)**. To dobrowolne wsparcie, a nie zapłata za program. Nie daje prawa do pomocy technicznej ani gwarancji.
+
+## Licencja i zastrzeżenia
+
+Kod jest na licencji [GPL-3.0](LICENSE), bez żadnej gwarancji. Użyte projekty wymienia [NOTICE.md](NOTICE.md).
+
+Projekt hobbystyczny, niezwiązany z firmami Hyundai, Kia, LG ani Google i przez nie niezatwierdzony. Nazwy i znaki należą do ich właścicieli i służą tylko do opisania zgodności. Repozytorium nie zawiera oprogramowania radia ani cudzych kluczy. Kod powstał z dużym udziałem AI.

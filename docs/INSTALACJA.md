@@ -1,0 +1,119 @@
+# Instalacja krok po kroku
+
+**Eksperyment, na własną odpowiedzialność. Tylko radio GEN15 z wersją 8.2.6 lub 8.2.7. Tylko na postoju.**
+
+Przeczytaj całość, zanim zaczniesz. Na komputerze zajmie to około 15 minut, w aucie 10–15. Nie musisz niczego rozpakowywać, programować ani szukać haseł do plików: robią to programy z paczki.
+
+**Przygotuj:** komputer z Windows i internetem, pendrive (FAT32), kabel USB do telefonu i telefon z **Androidem 11 lub nowszym**.
+
+| Krok | Gdzie | Co |
+|---|---|---|
+| 1 | auto | sprawdzasz wersję radia, w razie potrzeby robisz oficjalną aktualizację |
+| 2 | komputer | `Przygotuj.bat` zapisuje pendrive |
+| 3 | telefon | instalujesz aplikację i włączasz jedną opcję |
+| 4 | auto | wchodzisz do Windows CE |
+| 5 | auto | uruchamiasz instalator |
+| 6 | auto | podłączasz telefon i naciskasz MAP |
+
+## 1. Sprawdź wersję radia
+
+W ustawieniach radia otwórz ekran informacji o systemie i odczytaj wersję oprogramowania.
+
+- **8.2.6:** sprawdzona w aucie. Przejdź do kroku 2.
+- **8.2.7:** pliki, od których zależy program, są takie same jak w 8.2.6 (porównane na komputerze). W aucie jeszcze niesprawdzona. Możesz przejść do kroku 2.
+- **Starsza 8.x:** najpierw zrób oficjalną, darmową aktualizację programem Navigation Updater ze strony [Hyundai](https://update.hyundai.com/EU/EN/home) lub [Kia](https://update.kia.com/EU/EN/home). Zapisze ona w radiu także plik, z którego instalator odtworzy dekoder obrazu. **Niczego z tej aktualizacji nie musisz wyciągać sam.**
+- **Inny numer** (np. zaczynający się od `ST.`, `VF` lub `EUR`): to inne radio. Program na nim nie zadziała.
+
+<a id="certyfikat"></a>
+## 2. Przygotuj pendrive na komputerze
+
+1. Pobierz ZIP z zakładki **Releases** i rozpakuj go w całości (prawy przycisk → Wyodrębnij wszystkie).
+2. Włóż pendrive i kliknij dwa razy `Przygotuj.bat`. Windows może ostrzec, że plik pochodzi z internetu.
+3. Program otworzy stronę z jednym brakującym plikiem. Na stronie, nad kodem po prawej, kliknij ikonę **strzałki w dół** (Download raw file). Okno programu samo znajdzie pobrany plik.
+4. Potwierdź pendrive. Na końcu pojawi się „Gotowe”, a na pendrivie będzie folder `AndroidAuto`. Innych plików program nie usuwa.
+
+**Skąd ten dodatkowy plik?** Android Auto łączy się tylko z radiem, które przedstawi certyfikat wystawiony dla urządzeń samochodowych. Zrobiony samodzielnie odrzuca (sprawdzone). Nie dołączamy go, bo nie należy do nas. Taka para (certyfikat i klucz) znajduje się w publicznym kodzie otwartego projektu [aasdk](https://github.com/f1xpl/aasdk), w pliku `Cryptor.cpp`. To, czy możesz jej użyć, oceniasz sam. Możesz też wskazać własne pliki PEM lub DER (przycisk „Mam już plik”).
+
+Nikomu nie dawaj gotowego folderu z pendrive'a: jest w nim ten certyfikat z kluczem.
+
+## 3. Przygotuj telefon
+
+Na Androidzie 10 i starszym Google wyłączyło Android Auto: telefon pokaże „Ten telefon nie obsługuje już Androida Auto”.
+
+1. Przenieś na telefon i zainstaluj `PrzekaznikAA_0.6.apk` (jest w ZIP-ie i na pendrivie). Telefon zapyta o zgodę na instalację spoza sklepu.
+2. Otwórz aplikację **Przekaźnik AA** i naciśnij pierwszy przycisk. Otworzą się ustawienia Android Auto.
+3. Na dole stuknij kilka razy w **Wersja**, aż włączy się tryb programisty.
+4. Menu ⋮ → **Włącz serwer radioodtwarzacza** (w innych wersjach: „Uruchom serwer jednostki głównej”, „Start head unit server”). **Po każdym restarcie telefonu trzeba to powtórzyć.**
+
+<a id="windows-ce"></a>
+## 4. Wejdź do Windows CE w radiu
+
+Auto stoi, silnik może pracować. Menu serwisowe jest w wersjach 8.2.6 i 8.2.7 tym samym programem, więc wejście powinno być takie samo. W aucie sprawdzone było na 8.2.6.
+
+1. Naciśnij przycisk **⚙ (SETUP)** pod ekranem.
+2. Dotknij po kolei niewidocznych pól na samym dole ekranu: **prawe, środkowe, lewe, środkowe, prawe, prawe**. Cyfry na rysunku to kolejność dotknięć.
+
+   ![Kolejność pól na dole ekranu ustawień](img/setup-areas.png)
+
+3. Pojawi się napis **Testmode Enabled (Engineering)**. Dotknij **OK**. Jeśli go nie ma, wyjdź z ustawień (np. RADIO), wejdź ponownie i powtórz spokojnie całą kolejność.
+4. Wpisz kod **654281** i dotknij **OK**.
+5. Dotknij **System** w prawym dolnym rogu, a potem naciśnij pięć razy przycisk **∨ (strzałka w dół)** pod ekranem. Zobaczysz stronę z napisem **Test** i wieloma przyciskami.
+6. Dotknij **Go Out** (czwarty rząd od góry, czwarty przycisk). Po chwili pojawi się pulpit **Windows Embedded CE 6.0**.
+
+![Sześć kroków od ustawień do Windows CE](img/windows-ce-steps.jpg)
+
+*Na zdjęciach widać zmieniony wygląd ekranów. U Ciebie będą granatowe, układ jest ten sam.*
+
+**Niczego innego w menu serwisowym nie zmieniaj.** Do normalnej pracy radia wrócisz przez restart (krok 5.4).
+
+Po instalacji ta procedura nie jest już potrzebna: do Windows CE wejdziesz z menu programu pod przyciskiem MAP.
+
+## 5. Zainstaluj w radiu
+
+1. Włóż pendrive do gniazda USB i dotknij dwa razy **My Device** na pulpicie. Po kilku sekundach pojawi się tam nowy folder: to pendrive. Otwórz go.
+2. Wejdź do folderu `AndroidAuto` i uruchom `NavInstall.exe`.
+3. Na pytania odpowiadaj **TAK**. Na końcu musi być `RESULT: OK`. Przy `RESULT: NOT DONE` nie rób nic więcej, tylko przeczytaj powód (opisy niżej).
+4. Wyjmij pendrive i zrestartuj radio: przytrzymaj **EJECT**, a potem naciśnij i przekręć **pokrętło głośności**. Możesz też wyłączyć zapłon i odczekać kilka minut.
+
+Instalator najpierw sprawdza wersję radia i na innej niczego nie zmienia. Potem kopiuje swoje pliki, odtwarza dekoder obrazu z pliku, który jest już w radiu, i podmienia program nawigacji (`eXpedi_CE.exe`). Oryginał zostaje jako `eXpedi_CE.orig.exe`. Oprogramowania układowego (firmware) nie zapisuje.
+
+## 6. Pierwsze uruchomienie
+
+1. Podłącz odblokowany telefon kablem i naciśnij **MAP**.
+2. Telefon zapyta, czy otworzyć Przekaźnik AA: wybierz **zawsze**.
+3. Dla muzyki ustaw w radiu źródło **muzyka Bluetooth**. Komunikaty nawigacji słychać nad każdym źródłem.
+
+| Co | Jak |
+|---|---|
+| Pokaż Android Auto | MAP |
+| Wróć do radia | RADIO, MEDIA itd. |
+| Menu programu | przytrzymaj nieruchomo lewy górny róg przez 2 sekundy |
+| Windows CE | Menu → „Windows CE (go out)” |
+| Raport do zgłoszenia | Menu → „Zakoncz AA i wyslij raporty” (telefon: `Pobrane/HyundaiRaporty`) |
+
+Przyciski **Ruch** i **Nawigacja** w ustawieniach radia przestają działać, bo otwierały fabryczną nawigację. To normalne.
+
+## Opcjonalnie: inny wygląd ekranów radia
+
+Gdy Android Auto już działa, możesz zmienić tła i kolory fabrycznych ekranów. Pliki są na pendrivie w folderze `AndroidAuto\Skorki`, a opis w [WYGLAD.md](WYGLAD.md).
+
+## Gdy coś nie działa
+
+- **„Podlacz telefon”, a telefon jest podłączony:** odepnij go, odblokuj i podłącz ponownie. Sprawdź, czy kabel przesyła dane.
+- **Długo „Lacze...”:** włącz w Android Auto serwer radioodtwarzacza (punkt 3.4). Jeśli jest włączony, zatrzymaj go i włącz ponownie, bo potrafi się zawiesić.
+- **Nie słychać muzyki:** wybierz źródło muzyka Bluetooth.
+- **Obraz stoi, radio nie reaguje:** zrestartuj radio jak w punkcie 5.4.
+- **Telefon rozłącza się po zgaszeniu ekranu:** wyłącz oszczędzanie baterii dla Przekaźnika AA.
+- **`This is NOT a GEN15 radio with firmware 8.2.6`:** masz inne radio lub wersję. Niczego nie zmieniono. Wyślij `NavInstall-report.txt` w zgłoszeniu.
+- **`Nie znaleziono dekodera obrazu w radiu`:** w radiu nie ma pliku, który zostawia oficjalna aktualizacja. Zrób aktualizację programem Navigation Updater, a potem uruchom instalator jeszcze raz. Niczego nie trzeba rozpakowywać.
+- **`Przygotuj.bat` nie widzi pobranego pliku:** sprawdź, czy przeglądarka zapisała `Cryptor.cpp` w folderze Pobrane, albo użyj przycisku „Mam już plik, wskażę go”.
+
+## Aktualizacja radia po instalacji
+
+Oficjalna aktualizacja usuwa ten program. Jeśli masz zmieniony wygląd, najpierw wybierz **Tlo → Fabryczny**. Kolejność: `NavRestore.exe` → aktualizacja → instalacja od kroku 4.
+
+## Odinstalowanie
+
+Jeśli masz zmieniony wygląd ekranów, najpierw wybierz w menu **Tlo → Fabryczny** i zrestartuj radio. `NavRestore.exe` nie przywraca grafik, a ich kopia leży w folderze `HyundaiNav`.
+
+W Windows CE uruchom `AndroidAuto\NavRestore.exe` (kopia jest w radiu: `\Storage Card\HyundaiNav\NavRestore.exe`), potwierdź i zrestartuj radio. Wraca oryginalna nawigacja. Foldery `\Storage Card\Hyundai1xx` i `\Storage Card\HyundaiNav` możesz potem usunąć, ale dopiero gdy ekrany mają znowu fabryczny wygląd.

@@ -1,0 +1,91 @@
+# Android Auto on the factory Hyundai head unit (LG GEN15), e.g. i40 2011–2014
+
+[Wersja polska](README.md) · [Installation](docs/INSTALL.en.md) · [Looks](docs/LOOKS.en.md) · [How it works](docs/HOW_IT_WORKS.md)
+
+Shows Android Auto on the original navigation screen, through the original USB port. No new head unit, no extra box.
+
+![Android Auto on the factory screen of a Hyundai i40](docs/img/android-auto.jpg)
+
+*A 2013 Hyundai i40. The map in the photo is blurred on purpose.*
+
+> ## ⚠️ Read this first
+> - **This is an experiment, not a finished product.** Every feature is experimental.
+> - **You use it at your own risk.** The author is not liable for damage to the radio, car or phone, for lost data, or for any other consequence. There is no promise that it works, not even on an identical radio.
+> - **Tested on one car:** a 2013 Hyundai i40, GEN15 radio, firmware **8.2.6**. On another radio the installer should refuse and change nothing. Do not try to get around that.
+> - **Firmware 8.2.7 has not been tested in a car.** Comparing the files on a computer showed that everything the program relies on is the same as in 8.2.6, so it should work. A radio update removes the program; install it again afterwards.
+> - **Install and test only while parked.** Do not operate the screen while driving.
+> - It replaces the factory navigation, which is then unavailable. The original file stays in the radio and can be restored.
+
+## What works
+
+- full-screen Android Auto with touch
+- opens with the MAP button; RADIO, MEDIA and phone return to the stock screens while Android Auto stays connected
+- music through the car speakers with navigation prompts over it
+- the reversing camera and phone calls take over the screen as before
+- music pauses when you switch to another source (e.g. FM)
+- the radio's microphone for Google Assistant (still being checked)
+- optional: other backgrounds and colours for the radio's own screens
+
+## Limits
+
+- cable only, **Android 11 or newer** only (required by Google since November 2026); **no iPhone, no CarPlay**
+- Android Auto's developer mode is required, and its head unit server must be started again after every phone restart
+- slight touch lag, occasional audio skips
+- texts on the radio and in the phone app are in Polish
+
+## Which cars
+
+The official Hyundai and Kia update puts the same **GEN15** radio software on several models. This program relies on that software, so it may work there too. **Only the i40 has been tested**; the rest is a list to try at your own risk.
+
+| Car | Model years | Latest version | Status |
+|---|---|---|---|
+| **Hyundai i40** | 2011–2014 | 8.2.7 | works on 8.2.6 (2013 car); 8.2.7 compared on a computer only |
+| Hyundai i30 | 2011–2017 | 8.2.7 | untested |
+| Hyundai Veloster | 2011–2017 | 8.2.7 | untested |
+| Hyundai Santa Fe | 2012–2014 | 8.2.6 | untested |
+| Hyundai ix35 | 2013–2015 | 8.2.6 | untested |
+| Hyundai ix35 Fuel Cell | 2013–2018 | 8.2.7 | untested |
+| Kia Carens | 2012–2016 | 8.2.7 | untested |
+| Kia Sportage | 2014–2015 | 8.2.7 | untested |
+| Kia Ceed | 2012–2015 | 8.2.6 | untested |
+| Kia Optima | 2011–2015 | 8.2.6 | untested |
+| Kia Rio | 2012–2014 | 8.2.5 | untested; the installer will probably refuse, it only knows 8.2.6 and 8.2.7 |
+| Kia Sorento | 2012–2014 | 8.2.5 | untested; the installer will probably refuse, it only knows 8.2.6 and 8.2.7 |
+
+The list comes from comparing the files of update 8.2.7 with the update pages of [Hyundai](https://update.hyundai.com/EU/EN/updateNoticeView/software-version) and [Kia](https://update.kia.com/EU/EN/updateNoticeView/software-version) (December 2026). One model may have been sold with different radios, so the installer checks the software itself and changes nothing if it is another one.
+
+**It will not work** on the Hyundai ix20 and other GEN10 radios (even with the same version number), nor on newer systems, e.g. an i40 whose version starts with `ST.VF` or `VF`.
+
+Tried it on a car from the list? Please open an issue, whether it worked or not.
+
+## What you need
+
+1. A car with factory navigation, a **GEN15** radio and firmware **8.2.6** or **8.2.7** (system info screen).
+2. A Windows PC and a FAT32 USB stick.
+3. A phone with Android 11 or newer and a USB data cable.
+
+**One file can not be included** because it is not ours: the certificate Android Auto asks for. `Przygotuj.bat` opens the page of the public project that contains it and, after one click there, finds the download by itself ([details](docs/INSTALL.en.md#certificate)). The picture decoder is taken from your own radio, so no update has to be unpacked. The guide also describes [how to reach Windows CE](docs/INSTALL.en.md#windows-ce).
+
+## Optional: looks for the radio's own screens
+
+A separate add-on changes the backgrounds and colours of the factory screens (FM, phone, settings, climate). Choose the look in the menu under MAP: aurora, graphite, Christmas, terminal or factory.
+
+![Preview of the looks](docs/img/looks-preview.jpg)
+
+![The Christmas look in the car](docs/img/look-christmas-car.jpg)
+
+It writes to the radio's graphics files and keeps a copy of the originals. Aurora and Christmas were tested in a car; restoring the originals only on a computer so far. Description, warnings and installation: [LOOKS.en.md](docs/LOOKS.en.md).
+
+## Feedback
+
+Open an issue with the model year, firmware version and `NavInstall-report.txt` from the stick. Look through drive reports (`Download/HyundaiRaporty` on the phone) before posting them. **Never post `hu_cert.der` or `hu_key.der`.**
+
+## Support
+
+The program is free. If you like, you can buy me a coffee: **[ko-fi.com/kvonloraque](https://ko-fi.com/kvonloraque)**. It is a voluntary tip, not a payment for the program, and buys no support or warranty.
+
+## Licence
+
+[GPL-3.0](LICENSE), without any warranty. Third-party projects are listed in [NOTICE.md](NOTICE.md).
+
+A hobby project, not affiliated with or endorsed by Hyundai, Kia, LG or Google. Names and marks belong to their owners and only describe compatibility. The repository contains no radio firmware and no third-party keys. Much of the code was written with AI assistance.

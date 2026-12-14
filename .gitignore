@@ -1,0 +1,21 @@
+# never publish: keys, radio firmware, reports
+*.der
+*.pem
+*.key
+*.keystore
+*.jks
+*.lgu
+NK.bin
+DecodeFilter.dll
+VideoRenderer.dll
+*report*.txt
+nav_log.txt
+HyundaiRaporty/
+# build output
+build/
+*.obj
+*.o
+*.elf
+*.apk
+*.zip
+__pycache__/

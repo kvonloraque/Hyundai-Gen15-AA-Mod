@@ -1,0 +1,1 @@
+SECTIONS { /DISCARD/ : { *(.pdr .reginfo .MIPS.abiflags .comment .note* .mdebug* .llvm_addrsig) } }

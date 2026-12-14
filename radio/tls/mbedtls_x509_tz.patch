@@ -1,0 +1,22 @@
+diff --git a/library/x509.c b/library/x509.c
+index 3318dcd..c2e68ff 100644
+--- a/library/x509.c
++++ b/library/x509.c
+@@ -677,8 +677,16 @@ int mbedtls_x509_get_time(unsigned char **p, const unsigned char *end,
+     }
+ 
+     /* len is 12 or 14 depending on year_len, plus optional trailing 'Z' */
++    /* USB103: or a trailing zone offset "+hhmm"/"-hhmm" (aasdk head-unit cert);
++     * the offset is accepted and ignored. */
+     if (len != year_len + 10 &&
+-        !(len == year_len + 11 && (*p)[(len - 1)] == 'Z')) {
++        !(len == year_len + 11 && (*p)[(len - 1)] == 'Z') &&
++        !(len == year_len + 15 &&
++          ((*p)[year_len + 10] == '+' || (*p)[year_len + 10] == '-') &&
++          x509_parse2_int(*p + year_len + 11) >= 0 &&
++          x509_parse2_int(*p + year_len + 11) <= 23 &&
++          x509_parse2_int(*p + year_len + 13) >= 0 &&
++          x509_parse2_int(*p + year_len + 13) <= 59)) {
+         return MBEDTLS_ERR_X509_INVALID_DATE;
+     }
+ 

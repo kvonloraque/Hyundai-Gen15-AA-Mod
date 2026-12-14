@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The radio (and the PC test host) identify themselves with these AOA strings, so Android Auto does not claim
+     the accessory (its filter is manufacturer "Android", model "Android Auto") and Android offers this app. -->
+<resources>
+    <usb-accessory manufacturer="Hyundai i40" model="AA Relay" />
+</resources>
