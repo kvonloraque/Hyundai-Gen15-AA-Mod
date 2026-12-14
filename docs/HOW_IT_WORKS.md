@@ -24,6 +24,8 @@ launcher (radio/launcher)                       takes the place of the navigatio
 
 **Video.** The decoder freezes on streams marked level 3.1, so the level byte in the SPS is rewritten to 3.0. Only Baseline and Main profiles work; CarPlay adapters send High, which this decoder does not decode.
 
+**Speed.** Before this was optimised the link carried about 310-340 KB/s in the car, and the picture can ask for more than that when most of the screen changes. The radio therefore asks the phone for 30 frames per second, acknowledges HLNK frames in groups, and runs the service above normal priority unless the player falls behind. Every session report ends with a table of where the time went.
+
 **Sound.** Wave device 0 is heard on the Bluetooth music source. Device 1 is the navigation voice, which the audio controller mixes over any source.
 
 **Logs.** `nav_log.txt` and the session reports stay on the radio's card and are sent to the phone only when the user ends the session from the menu.

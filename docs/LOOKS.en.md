@@ -6,13 +6,13 @@ Changes the backgrounds and colours of the **factory screens**: FM, media, phone
 
 *An illustration. On the radio the factory layout and texts stay.*
 
-Aurora (first two photos) and Graphite in the car:
+Photos from the car: Sunset (first two), Aurora, Graphite, Christmas and Terminal:
 
-![The Aurora and Graphite looks on an i40 radio](img/looks-car.jpg)
+![The five looks on an i40 radio](img/looks-car.jpg)
 
 | Name in the menu | Description | Tested in a car |
 |---|---|---|
-| Sunset | purple sky, mountains, orange accents | no |
+| Sunset | purple sky, mountains, orange accents | yes |
 | Aurora | aurora, turquoise buttons | yes |
 | Graphite | dark graphite with orange accents | yes |
 | Christmas | red, lights and trees | yes |

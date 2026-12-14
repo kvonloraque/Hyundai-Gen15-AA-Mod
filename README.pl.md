@@ -23,7 +23,7 @@ Program, który wyświetla Android Auto na oryginalnym ekranie radia z nawigacj�
 - muzyka z głośników auta i komunikaty nawigacji nad muzyką
 - kamera cofania i rozmowy telefoniczne przejmują ekran jak dotąd
 - zatrzymywanie muzyki po przejściu na inne źródło (np. FM)
-- mikrofon radia dla Asystenta Google (w trakcie sprawdzania)
+- mikrofon radia dla Asystenta Google
 - aplikacja w telefonie działa w tle: telefon może pokazywać cokolwiek innego albo mieć wygaszony ekran
 - napisy po polsku i angielsku
 - opcjonalnie: ustawianie zegara radia z telefonu, np. przy uszkodzonym GPS (domyślnie wyłączone)
@@ -34,7 +34,9 @@ Program, który wyświetla Android Auto na oryginalnym ekranie radia z nawigacj�
 - tylko po kablu, tylko telefony z **Androidem 11 lub nowszym** (wymaganie Google od listopada 2026); **iPhone i CarPlay nie są obsługiwane**
 - w Android Auto trzeba włączyć tryb dewelopera, a po każdym restarcie telefonu włączyć w nim serwer (jedno dotknięcie w menu)
 - czuć lekkie opóźnienie dotyku
-- dźwięk może czasem przeskoczyć, a przewijanie długich list (np. w Spotify) bywa powolne
+- dźwięk może czasem przeskoczyć
+- obraz ma 30 klatek na sekundę; w menu można wybrać 60, ale na tym radiu jest to mniej płynne
+- najdłuższa dotychczasowa sesja w aucie trwała ok. 12 minut
 
 ## Na jakich autach
 
@@ -80,7 +82,7 @@ Osobny dodatek zmienia tła i kolory fabrycznych ekranów (FM, telefon, ustawien
 
 ![Podgląd wyglądów](docs/img/looks-preview.jpg)
 
-![Wygląd Zorza i Grafit w samochodzie](docs/img/looks-car.jpg)
+![Pięć wyglądów w samochodzie](docs/img/looks-car.jpg)
 
 Dodatek zapisuje zmiany w plikach z grafikami radia, a oryginały zachowuje w kopii. Wyglądy i przywracanie oryginału zostały sprawdzone w jednym aucie. Opis, ostrzeżenia i instalacja: [WYGLAD.md](docs/WYGLAD.md).
 

@@ -10,7 +10,7 @@
  * One waveOut stream per AA channel; the radio's wave driver mixes them. No threads: data is queued as it arrives, a
  * short silence first (after each gap) is the cushion against a busy loop. All of it runs in the session loop. */
 #include <mmsystem.h>
-#define AU_SLOTS 20
+#define AU_SLOTS 32
 #define AU_SLOT_BYTES 16384UL
 typedef struct {
  HWAVEOUT h;DWORD dev,irate,ichans,orate,ochans,next,last,bad_tick,phase;long prev;
@@ -171,10 +171,11 @@ static void au_play(DWORD k,const BYTE*p,DWORD n){
  a->msgs++;a->bytes+=n;
  if(!a->h){if(a->bad_tick&&(DWORD)(now-a->bad_tick)<3000)return;if(!au_open(a))return;}
  q=au_inflight(a);if(q>a->queue_max)a->queue_max=q;
- /* after a stall the phone sends the backlog at once (car: 20 blocks = 0.85 s behind the picture): drop down to 8 */
- if(k==0){if(q>=13)au_trim=1;else if(q<=8)au_trim=0;if(au_trim){a->dropped++;return;}}
+ /* after a stall the phone sends the backlog at once (car: 20 blocks = 0.85 s behind the picture): drop down to 11.
+  * v26: the cushion of the music grew from 190 to 400 ms, the limits with it */
+ if(k==0){if(q>=18)au_trim=1;else if(q<=11)au_trim=0;if(au_trim){a->dropped++;return;}}
  if(a->dev==1)au_voice(1);
- if(!q){a->starts++;a->prev=0;a->phase=0;au_silence(a,a->dev==1?200:190);}        /* first data or after a gap: cushion (and channel switch) */
+ if(!q){a->starts++;a->prev=0;a->phase=0;au_silence(a,k?200:400);}        /* first data or after a gap: cushion (and channel switch) */
  a->last=now;
  /* music steps back while the phone speaks (device 1 is mixed by the MICOM: half is enough; mode B: a third) */
  if(k==0&&au[1].last&&(DWORD)(now-au[1].last)<900){den=au_mode?3:2;}

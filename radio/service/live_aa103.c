@@ -32,6 +32,7 @@ static DWORD live_scan(BYTE*p,DWORD n){
  return 0;
 }
 static void live_config(const BYTE*p,DWORD n){if(n<=sizeof(live_cfg)){mcopy(live_cfg,p,n);live_cfg_len=n;}}
+static DWORD live_waiting(void){return live?live->vw-live->vr:0;}        /* picture bytes the player has not taken yet */
 static void live_au(const BYTE*p,DWORD n){
  DWORD total,idr;
  if(!live||!n)return;

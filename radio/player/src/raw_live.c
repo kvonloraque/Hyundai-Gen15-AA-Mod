@@ -143,7 +143,7 @@ static BOOL live_should_close(void){
  if(!live){live_closed_by=1;return TRUE;}
  if(ctl&&!ctl->want_visible){live_closed_by=6;return TRUE;}           /* stage 2: other radio screen, camera, call */
  if(live->diag_state==2){live_closed_by=2;return TRUE;}
- if(now-live->diag_beat>15000){live_closed_by=3;return TRUE;}
+ if(live_silent(now,live->diag_beat,15000)){live_closed_by=3;return TRUE;}
  if(raw_failed){live_closed_by=4;return TRUE;}
  if(live_hold_on&&now-live_hold_t>=(live_car?2000UL:LIVE_HOLD_MS)){live_hold_on=0;live_hold_exit=1;if(ctl)ctl->menu_player++;live_closed_by=5;live->play_state=2;return TRUE;}
  return FALSE;
@@ -171,6 +171,7 @@ static BOOL live_touch_msg(DWORD msg,LONG x,LONG y){
 }
 static void live_report(void){
  if(raw_index!=11)return;
+ if(live){live->closed_ms=GetTickCount()-live->diag_beat;live->closed_by=live_closed_by;}
  live_taskbar_restore();
  field(L"Live access units fed: ",raw_sent);field(L"Live skipped before IDR: ",live_skipped);field(L"Live feed failures: ",raw_failed);hexfield(L"Live last failure HRESULT: ",live_fail_hr);
  field(L"Live touches written: ",live_touches);field(L"Live drag events: ",live_moves);

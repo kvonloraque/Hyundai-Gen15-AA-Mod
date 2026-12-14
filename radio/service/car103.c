@@ -49,7 +49,8 @@ static void car_focus_request(DWORD mode){
 static void car_player_release(void){
  if(!GetExitCodeProcess(live_pi.hProcess,&live_play_exit))live_play_exit=0xffffffffUL;
  hf(L"Player exit code: ",live_play_exit);field(L" ran ms: ",GetTickCount()-car_pl_t);field(L" access units fed: ",live->au_fed);
- field(L" dropped: ",live->au_dropped);field(L" longest feed gap ms: ",live->feed_gap_max);checkpoint();
+ field(L" dropped: ",live->au_dropped);field(L" longest feed gap ms: ",live->feed_gap_max);
+ add(L" closed by (2 session over, 3 session silent, 4 feed failure, 5 corner held, 6 hidden): ");dec(live->closed_by);field(L", ms after our last sign: ",live->closed_ms);checkpoint();
  live_fed+=live->au_fed;
  CloseHandle(live_pi.hThread);CloseHandle(live_pi.hProcess);UnmapViewOfFile(live);CloseHandle(live_map);
  live=NULL;live_map=NULL;live_started=0;car_pl=0;car_pl_t=GetTickCount();
@@ -59,10 +60,20 @@ static void car_player_stop(void){
  if(tl_down){live_send_touch(1,tl_dx,tl_dy,GetTickCount());tl_down=0;}          /* no finger left down on the phone */
  live->diag_state=2;video_focus_send(2,1);car_pl=2;car_pl_t=GetTickCount();
 }
+/* v26: receiving goes before drawing, or a full screen change delays the music behind it. If pictures pile up for the
+ * player, it gets the same share as we until it has caught up. Back to normal at the end of the session. */
+static void car_prio(void){
+ static DWORD low;DWORD wait=live_waiting(),high;
+ if(wait>40000)low=1;else if(wait<10000)low=0;
+ high=!low;
+ if(high!=prio_high){SetThreadPriority(GetCurrentThread(),high?THREAD_PRIORITY_HIGHEST:THREAD_PRIORITY_NORMAL);prio_high=high;prio_changes++;}
+}
 static void car_tick(void){
  DWORD now=GetTickCount(),want=ctl->want_visible;
  ctl->beat=now;ctl->player=car_pl;au_tick();
  if(ctl->cmd_end!=car_end_seen){car_end_seen=ctl->cmd_end;car_ending=1;aa_stop_reason=15;return;}
+ if((ctl->video_30!=0)!=(sd_30!=0)&&sd_resp){aa_stop_reason=16;return;}        /* 60 / 30 pictures: announced at the start of a session */
+ car_prio();
  if((ctl->clock_mode!=0)!=hl_clock_seen)hl_clock();             /* option changed in the menu during the session */
  if(!want)car_pl_fail=car_user=0;
  if(car_user&&!car_pl&&(DWORD)(now-car_pl_t)>3000)car_user=0;
@@ -83,6 +94,7 @@ static void car_tick(void){
 }
 static void car_session_begin(void){haa_full=1;car_pl=car_pl_fail=car_cfg_len=car_user=0;car_pl_t=GetTickCount();ctl->sessions++;au_begin();car_state(CAR_LIVE,0);}
 static void car_session_end(void){
+ if(prio_high){SetThreadPriority(GetCurrentThread(),THREAD_PRIORITY_NORMAL);prio_high=0;}
  au_end();                                           /* sound off first: nothing left looping or requested */
  if(car_pl){
   live->diag_state=2;
@@ -163,7 +175,16 @@ static void car_main(void){
  if(!load_unit(&capture)){car_dead(prefix_busy?1:2);return;}
  if(!fetch(CAP_INFO,L"PRE ARM ABI",FALSE)||packet.registration||packet.pinned||packet.retained||packet.armed||packet.stopped){car_dead(3);return;}
  attempted=TRUE;
- if(!fetch(CAP_ARM,L"ARM",FALSE)||packet.status!=10||packet.signature_count!=11||packet.armed!=1||packet.retained!=1||packet.halted||packet.stopped||!packet.registration||!packet.pinned){car_dead(4);return;}
+ /* v27: 105 = the radio's USB stack still has a device nobody has taken (phone plugged in before the start, engine start):
+  * nothing was registered, so try again; after two seconds ask for the cable. Before, only a radio restart helped. */
+ for(i=0;;i++){
+  DWORD q=quiet;BOOL got;quiet=i>0;got=fetch(CAP_ARM,L"ARM",FALSE);quiet=q;
+  if(!got||packet.status!=105||packet.registration||packet.pinned||packet.retained)break;
+  if(i==4)car_state(CAR_REPLUG,0);
+  Sleep(500);
+ }
+ if(i)field(L"USB stack busy at the start, tries: ",i+1);
+ if(packet.status!=10||packet.signature_count!=11||packet.armed!=1||packet.retained!=1||packet.halted||packet.stopped||!packet.registration||!packet.pinned){car_dead(4);return;}
  reg=packet.registration;pin=packet.pinned;gen0=packet.generation;
  for(round_no=1;;round_no++){
   car_step_tried=FALSE;

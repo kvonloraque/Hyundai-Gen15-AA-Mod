@@ -23,7 +23,8 @@ typedef struct {
  volatile DWORD diag_state;               /* 1 session running, 2 session over */
  volatile DWORD play_beat,diag_beat;      /* GetTickCount of the last loop of each side */
  volatile DWORD first_feed_tick,last_feed_tick,feed_gap_max;
- DWORD reserved[8];
+ volatile DWORD closed_by,closed_ms;      /* why the player closed itself (raw_live.c), ms since diag_beat then */
+ DWORD reserved[6];
  LIVE_TOUCH touch[LIVE_TOUCHES];
  BYTE video[LIVE_VIDEO_BYTES];
 } LIVE;
@@ -36,6 +37,9 @@ BOOL UnmapViewOfFile(const void*);
 #define LIVE_PAGE_READWRITE 4
 #define LIVE_FILE_MAP_WRITE 2
 
+/* Is the other program silent for longer than limit ms? Its beat may be NEWER than our reading of the clock: it can run
+ * between our two instructions (radio v26: 1 ms ahead became 49 days, the picture closed every half minute). */
+static int live_silent(DWORD now,DWORD beat,long limit){return (long)(now-beat)>limit;}
 static DWORD live_pad(DWORD n){return 8+((n+7)&~7UL);}
 /* Producer: one access unit (flags 1 = IDR). FALSE when the ring is full. */
 static int live_put(LIVE*L,const BYTE*p,DWORD n,DWORD flags){

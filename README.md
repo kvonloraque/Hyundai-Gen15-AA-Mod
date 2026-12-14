@@ -23,7 +23,7 @@ Shows Android Auto on the original navigation screen, through the original USB p
 - music through the car speakers with navigation prompts over it
 - the reversing camera and phone calls take over the screen as before
 - music pauses when you switch to another source (e.g. FM)
-- the radio's microphone for Google Assistant (still being checked)
+- the radio's microphone for Google Assistant
 - the phone app works in the background; the phone can show anything else or switch its screen off
 - English and Polish texts
 - optional: setting the radio's clock from the phone, e.g. with a broken GPS (off by default)
@@ -33,7 +33,8 @@ Shows Android Auto on the original navigation screen, through the original USB p
 
 - cable only, **Android 11 or newer** only (required by Google since November 2026); **no iPhone, no CarPlay**
 - Android Auto's developer mode is required, and its head unit server must be started again after every phone restart
-- slight touch lag, occasional audio skips, slow scrolling in long lists (e.g. Spotify)
+- slight touch lag and occasional audio skips; the picture runs at 30 frames per second (60 can be chosen in the menu, but is less smooth on this radio)
+- the longest session in a car so far was about 12 minutes
 
 ## Which cars
 
@@ -74,7 +75,7 @@ A separate add-on changes the backgrounds and colours of the factory screens (FM
 
 ![Preview of the looks](docs/img/looks-preview.jpg)
 
-![The Aurora and Graphite looks in the car](docs/img/looks-car.jpg)
+![The five looks in the car](docs/img/looks-car.jpg)
 
 It writes to the radio's graphics files and keeps a copy of the originals. The looks and restoring the originals were tested in one car. Description, warnings and installation: [LOOKS.en.md](docs/LOOKS.en.md).
 

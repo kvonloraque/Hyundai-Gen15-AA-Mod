@@ -6,13 +6,13 @@ Zmienia tła i kolory **fabrycznych ekranów radia**: FM, multimediów, telefonu
 
 *Rysunek poglądowy. W radiu układ ekranów i napisy pozostają fabryczne.*
 
-Tak wyglądają w samochodzie Zorza (dwa pierwsze zdjęcia) i Grafit:
+Zdjęcia z samochodu: Zachód słońca (dwa pierwsze), Zorza, Grafit, Święta i Terminal:
 
-![Wygląd Zorza i Grafit w radiu i40](img/looks-car.jpg)
+![Pięć wyglądów w radiu i40](img/looks-car.jpg)
 
 | Wygląd w menu | Opis | Sprawdzony w aucie |
 |---|---|---|
-| Zachod slonca | fioletowe niebo, góry i pomarańczowe akcenty | nie |
+| Zachod slonca | fioletowe niebo, góry i pomarańczowe akcenty | tak |
 | Zorza | zorza i turkusowe przyciski | tak |
 | Grafit | ciemny grafit z pomarańczowym akcentem | tak |
 | Swieta | czerwień, światełka i choinki | tak |

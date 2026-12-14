@@ -18,6 +18,7 @@ typedef struct {
  volatile DWORD audio_mode;          /* launcher: 0 = A (music on the Bluetooth output, voice over it), 1 = B (all as navigation voice) */
  volatile DWORD hint;                /* service: counter - "play" pressed while the radio plays another source */
  volatile DWORD clock_mode;          /* launcher: 1 = set the radio's clock from the phone (menu option, off unless the user turns it on) */
- DWORD reserved[18];
+ volatile DWORD video_30;            /* launcher: 1 = ask the phone for 30 pictures a second (usual), 0 = 60 (menu option) */
+ DWORD reserved[17];
 } NAVCTL;
 #endif

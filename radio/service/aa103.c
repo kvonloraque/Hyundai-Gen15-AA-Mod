@@ -26,7 +26,7 @@
 /* v7 live view (live_aa103.c, included at the end of this file) */
 static DWORD live_geom,live_started,live_user_video,live_user_touch,live_fed,live_touch_sent;
 static void live_au(const BYTE*,DWORD);static void live_config(const BYTE*,DWORD);static BOOL live_start(void);
-static void live_pump(void);static BOOL live_player_gone(void);
+static void live_pump(void);static BOOL live_player_gone(void);static DWORD live_waiting(void);
 static DWORD pv64(BYTE*,DWORD,DWORD,DWORD);static void mul64(DWORD,DWORD,DWORD*,DWORD*);static void live_stop(void);static void live_reset(void);
 #define HAA_MAX_AU 360
 #define HAA_MAX_BYTES 3145728UL  /* Play103 reads at most 3 MiB */
@@ -48,7 +48,7 @@ static DWORD pings,audio_focus,audio_focus_last,nav_focus,voice_msgs,shutdown_re
 static DWORD unk_count,unk_log[16][4],mic_open,rx_lost;
 /* v13 timeline: a snapshot every 5 s (car test 2026-12-11: video ACKs stopped after ~70 s, cause unknown) */
 #define TLN_MAX 400
-static DWORD tln_n,tln_last,tln[TLN_MAX][14],vid_last_ms,vid_ack_ms;
+static DWORD tln_n,tln_last,tln[TLN_MAX][20],vid_last_ms,vid_ack_ms;
 static void tln_snap(void);
 /* v10: head-unit pings once a second after service discovery (as aasdk/openauto); the phone answers 0x000c */
 static DWORD ping_sent,ping_resp,ping_last,ping_last_resp_ms;
@@ -71,7 +71,8 @@ static void tr_add(DWORD dir,DWORD ch,DWORD id,DWORD n){
  tr_n++;
 }
 
-static void mcopy(BYTE*d,const BYTE*s,DWORD n){while(n--)*d++=*s++;}
+static void mcopy(BYTE*d,const BYTE*s,DWORD n){memcpy(d,s,n);}
+static DWORD sd_30,bye_ack,prio_high,prio_changes;   /* v26: pictures a second as announced (1 = 30), answer to our goodbye, thread priority */
 static void put32(BYTE*p,DWORD v){p[0]=(BYTE)v;p[1]=(BYTE)(v>>8);p[2]=(BYTE)(v>>16);p[3]=(BYTE)(v>>24);}
 
 /* ---- protobuf: varint and length-delimited fields only ---- */
@@ -288,7 +289,8 @@ static DWORD sd_build(BYTE*o){
  na=pf(a,0,1,1);na=pm(a,na,4,b,nb);p=pm(o,p,1,a,na);
  nc=pf(c,0,1,13);nb=pm(b,0,1,c,nc);nc=pf(c,0,1,10);nb=pm(b,nb,1,c,nc);   /* DRIVING_STATUS, NIGHT_DATA */
  na=pf(a,0,1,2);na=pm(a,na,2,b,nb);p=pm(o,p,1,a,na);
- nc=pf(c,0,1,1);nc=pf(c,nc,2,1);nc=pf(c,nc,3,0);nc=pf(c,nc,4,0);nc=pf(c,nc,5,140);   /* VideoConfig 480p, 30 fps, dpi 140 */
+ sd_30=ctl&&ctl->video_30;
+ nc=pf(c,0,1,1);nc=pf(c,nc,2,sd_30?2:1);nc=pf(c,nc,3,0);nc=pf(c,nc,4,0);nc=pf(c,nc,5,140);   /* VideoConfig 480p, 1 = 60 / 2 = 30 fps (measured), dpi 140 */
  nb=pf(b,0,1,3);nb=pm(b,nb,4,c,nc);nb=pf(b,nb,5,1);               /* AVChannel VIDEO, available_while_in_call */
  na=pf(a,0,1,3);na=pm(a,na,3,b,nb);p=pm(o,p,1,a,na);
  p=sd_audio(o,p,4,3,48000,2);p=sd_audio(o,p,5,1,16000,1);p=sd_audio(o,p,6,2,16000,1);
@@ -307,6 +309,7 @@ static void control_msg(DWORD id,const BYTE*b,DWORD n){
  else if(id==0x000c){ping_resp++;ping_last_resp_ms=GetTickCount()-aa_t0;}
  else if(id==0x000d){nav_focus++;send_status(0,0,0x000e,1,2);}
  else if(id==0x000f){shutdown_req++;sess_send(0,0,0x0010,o,0);aa_stop_reason=6;}
+ else if(id==0x0010){bye_ack=1;}
  else if(id==0x0011){voice_msgs++;}
  else if(id==0x0012){audio_focus++;pb_get(b,n,1,&v,NULL,NULL);audio_focus_last=v;send_status(0,0,0x0013,1,v==4?3:1);if(car_mode)au_focus(v);}
  else unknown(0,id,0,n);
@@ -335,9 +338,9 @@ static void av_msg(DWORD ch,DWORD id,const BYTE*b,DWORD n,DWORD fl){
   if(ch==3){
    if(ch_trunc[ch])haa_full=haa_full?haa_full:2;
    else if(id==0x0001){haa_config(b,n);live_config(b,n);if(car_mode)car_config(b,n);}
-   else if(n>=8){live_au(b+8,n-8);haa_au(b+8,n-8);}
+   else if(n>=8){tm_in(TM_VIDEO);live_au(b+8,n-8);haa_au(b+8,n-8);tm_out(TM_VIDEO);}
   }
-  else if(car_mode&&id==0x0000&&ch>=4&&ch<=6&&n>8&&!ch_trunc[ch])au_play(ch-4,b+8,n-8);
+  else if(car_mode&&id==0x0000&&ch>=4&&ch<=6&&n>8&&!ch_trunc[ch]){tm_in(TM_SOUND);au_play(ch-4,b+8,n-8);tm_out(TM_SOUND);}
   if(ch==3)vid_last_ms=GetTickCount()-aa_t0;
   p=pf(o,0,1,av_session[ch]);p=pf(o,p,2,1);if(sess_send(ch,0,0x8004,o,p)){acks++;if(ch==3)vid_ack_ms=GetTickCount()-aa_t0;}
  }
@@ -372,7 +375,7 @@ static void aa_frame(DWORD ch,DWORD fl,const BYTE*p,DWORD n){
   /* every encrypted frame, any channel, in order: keeps the TLS sequence */
   if(tls_feed(p,n)!=n){aa_dec_err++;aa_stop_reason=8;return;}
   for(;;){
-   r=tls_read(plainbuf,sizeof(plainbuf));
+   tm_in(TM_TLS);r=tls_read(plainbuf,sizeof(plainbuf));tm_out(TM_TLS);
    if(r>0){aa_append(ch,plainbuf,(DWORD)r);continue;}
    if(r!=TLS_WANT_READ){aa_dec_err++;aa_dec_rc=(DWORD)r;aa_stop_reason=8;
     dec_ch=ch;dec_fl=fl;dec_len=n;dec_stream=stream_len;mcopy(dec_head,p,n<48?n:48);return;}
@@ -401,7 +404,7 @@ static DWORD sess_poll(void){
  return h->result;
 }
 static void sess_parse(void){
- DWORD off=0,fl,hdr,size,i;
+ DWORD off=0,fl,hdr,size;
  while(stream_len-off>=4&&!aa_stop_reason){
   fl=stream[off+1];hdr=((fl&3)==AA_FIRST)?8:4;size=((DWORD)stream[off+2]<<8)|stream[off+3];
   if(hdr+size>sizeof(stream)-16384){aa_desync=1;aa_stop_reason=9;break;}
@@ -409,7 +412,7 @@ static void sess_parse(void){
   aa_frame(stream[off],fl,stream+off+hdr,size);
   off+=hdr+size;
  }
- if(off){for(i=off;i<stream_len;i++)stream[i-off]=stream[i];stream_len-=off;}
+ if(off){if(off<stream_len)memmove(stream,stream+off,stream_len-off);stream_len-=off;}
 }
 
 /* ---- HAA file, Play103 and its report ---- */
@@ -462,9 +465,10 @@ static void tln_snap(void){
  if(tln_n>=TLN_MAX)return;
  e=tln[tln_n++];e[0]=GetTickCount()-aa_t0;e[1]=hl_tx_frames;e[2]=hl_rx_frames;e[3]=hl_retx;e[4]=hl_crc_err;e[5]=hl_ooo;e[6]=hl_full;
  e[7]=media_msgs[3];e[8]=media_msgs[4]+media_msgs[5]+media_msgs[6];e[9]=acks;e[10]=live_touch_sent;e[11]=aa_rx_bytes;e[12]=hl_send_err;e[13]=hl_busy;
+ e[14]=tm_ms[TM_RECV];e[15]=tm_ms[TM_SEND];e[16]=tm_ms[TM_TLS];e[17]=tm_ms[TM_SLEEP];e[18]=live_waiting();e[19]=prio_high;
 }
 static void aa_session(void){
- DWORD t0=GetTickCount(),now,r,last_rx,i,saved=0;aa_t0=t0;
+ DWORD t0=GetTickCount(),now,r,last_rx,i,saved=0,work_t=t0,miss=0;aa_t0=t0;bye_ack=0;tm_reset();
  add(L"\r\n=== AA SESSION ===\r\n");checkpoint();
  last_rx=t0;
  /* v7 variants: send mode 2,1,1,2,... (batched / frame per transfer), picture: bar+800x432, full 800x480, ... */
@@ -498,15 +502,25 @@ static void aa_session(void){
   if(r==168){aa_detached=1;aa_stop_reason=5;}
   /* v5: 161 = accessory no longer bound/registered (radio test, attempt 1): one driver snapshot, stop after 100 */
   if(r==161){if(!rx_lost++)fetch(CAP_INFO,L"RECEIVE LOST (161)",FALSE);if(rx_lost>=100){aa_stop_reason=12;break;}}
-  if(r==140){last_rx=GetTickCount();sess_parse();tx_flush();Sleep(0);}
-  else Sleep((DWORD)(now-last_rx)>5000?(live_started||car_mode?10:50):(DWORD)(now-last_rx)>1000?10:2);
+  /* v26: above the player's priority (car_tick) a busy stretch must end: the other programs get their turn every 15 ms */
+  if(r==140){last_rx=GetTickCount();miss=0;sess_parse();tx_flush();
+   if((DWORD)(GetTickCount()-work_t)>=15){tm_in(TM_SLEEP);Sleep(1);tm_out(TM_SLEEP);work_t=GetTickCount();}else Sleep(0);}
+  else{tm_in(TM_SLEEP);Sleep((DWORD)(now-last_rx)>5000?(live_started||car_mode?10:50):(DWORD)(now-last_rx)>1000?10:++miss<=4?1:2);tm_out(TM_SLEEP);work_t=GetTickCount();}
+ }
+ /* v26: ended by us: say goodbye as a factory unit does (an abruptly closed session can hang the phone's server) */
+ if(aa_stop_reason==15||aa_stop_reason==16){
+  BYTE o[4];DWORD why=aa_stop_reason,w0=GetTickCount();
+  if(sess_send(0,0,0x000f,o,pf(o,0,1,1))){tx_flush();
+   while(!bye_ack&&(DWORD)(GetTickCount()-w0)<500){aa_stop_reason=0;r=sess_poll();if(r==140)sess_parse();else if(r!=167)break;else Sleep(2);tx_flush();}}
+  aa_stop_reason=why;field(L"Goodbye answered by the phone: ",bye_ack);
  }
  if(aa_stop_reason==5)sess_parse();
  tx_flush();
  tln_snap();
  aa_session_ms=GetTickCount()-t0;
  field(L"Session stop reason: ",aa_stop_reason);
- add(L"(1=capture full 2=access unit too large 3=video idle 4=session time 5=detached 6=shutdown 7=receive error 8=decrypt error 9=frame desync 10=video stop 11=phone quiet 12=accessory lost 13=send stuck 14=live player closed 15=ended from the menu)\r\n");
+ add(L"(1=capture full 2=access unit too large 3=video idle 4=session time 5=detached 6=shutdown 7=receive error 8=decrypt error 9=frame desync 10=video stop 11=phone quiet 12=accessory lost 13=send stuck 14=live player closed 15=ended from the menu 16=picture setting changed)\r\n");
+ field(L"Pictures a second asked for: ",sd_30?30:60);field(L"Priority changes: ",prio_changes);tm_report();
  field(L"Session ms: ",aa_session_ms);field(L"Receive polls: ",aa_polls);field(L"Bytes received: ",aa_rx_bytes);
  field(L"Frames: ",aa_rx_frames);field(L"Messages: ",aa_rx_msgs);field(L"Plain frames: ",aa_plain_frames);
  field(L"Decrypt errors: ",aa_dec_err);hf(L"Last decrypt result: ",aa_dec_rc);field(L"Stream overflow: ",aa_overflow);field(L"Frame desync: ",aa_desync);
@@ -531,8 +545,8 @@ static void aa_session(void){
  field(L"USB tasks created: ",cache_info[14]);field(L"USB tasks freed (v19; must follow created): ",cache_info[15]);
  if(hl_mode)hl_report();
  field(L"Last video message at ms: ",vid_last_ms);field(L"Last video ACK sent at ms: ",vid_ack_ms);
- add(L"--- TIMELINE every 5 s (ms, link tx, rx, retransmits, CRC errors, out of order, stream full, video msgs, audio msgs, ACKs sent, touches, bytes received, send errors, OUT busy) ---\r\n");
- for(i=0;i<tln_n&&i<TLN_MAX;i++){DWORD k;for(k=0;k<14;k++){if(k)add(L" ");dec(tln[i][k]);}nl();}
+ add(L"--- TIMELINE every 5 s (ms, link tx, rx, retransmits, CRC errors, out of order, stream full, video msgs, audio msgs, ACKs sent, touches, bytes received, send errors, OUT busy, then ms in receive / send / decrypt / sleep, picture bytes waiting, priority) ---\r\n");
+ for(i=0;i<tln_n&&i<TLN_MAX;i++){DWORD k;for(k=0;k<20;k++){if(k)add(L" ");dec(tln[i][k]);}nl();}
  checkpoint();
  add(L"--- LAST 16 FRAMES (channel, flags, size, stream bytes before) ---\r\n");
  for(i=fr_n>16?fr_n-16:0;i<fr_n;i++){DWORD*f=fr_log[i%16];dec(f[0]);hf(L" ",f[1]);dec(f[2]);add(L" ");dec(f[3]);nl();}

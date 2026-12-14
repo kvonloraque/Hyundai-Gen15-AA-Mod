@@ -22,7 +22,8 @@ static DWORD hl_up,hl_nonce,hl_session,hl_txseq,hl_rxnext,hl_lastack,hl_dupacks,
 static BYTE hl_win[HL_WIN][HL_FMAX];static DWORD hl_winlen[HL_WIN],hl_winseq[HL_WIN],hl_base,hl_count,hl_sent,hl_sent_at;
 static BYTE hl_ctl[64];static DWORD hl_ack_pending,hl_hello_at,hl_hello_wait;
 static BYTE hl_rx[2*HL_FMAX+16384];static DWORD hl_rxlen;
-static DWORD hl_crc_tab[256];
+static DWORD hl_crc_tab[4][256];
+static DWORD hl_ack_n,hl_ack_t;                    /* v26: data frames since the last acknowledgement, tick of the first */
 static DWORD hl_tx_frames,hl_rx_frames,hl_retx,hl_fast,hl_crc_err,hl_resync,hl_ooo,hl_full,hl_busy,hl_delivered,hl_acks_sent,hl_send_err;
 static char hl_bye_reason[204];
 /* v14: HELLO mode word (1 = files: the relay app saves the DATA stream in Download/HyundaiRaporty), relay version
@@ -36,7 +37,19 @@ static DWORD hl_ptime_ok,hl_ptime_sec,hl_ptime_ms,hl_ptime_tick;
 static DWORD hl_t0,hl_se_first_ms,hl_se_last_res,hl_se_last_state,hl_se_last_status,hl_se_ioctl;
 static DWORD hl_rv_odd,hl_rv_first_ms,hl_rv_last_res,hl_rv_last_state,hl_rv_last_status,hl_rx_last_ms,hl_rv_ioctl;
 static void hl_usb_report(void);
-static void mcopy_hl(BYTE*d,const BYTE*s,DWORD n){while(n--)*d++=*s++;}
+static void mcopy_hl(BYTE*d,const BYTE*s,DWORD n){memcpy(d,s,n);}
+/* v26: where the session loop spends its time (report). Low part of the performance counter, sums in ms. */
+enum {TM_RECV,TM_SEND,TM_TLS,TM_SOUND,TM_VIDEO,TM_SLEEP,TM_N};
+static DWORD tm_unit=1,tm_start[TM_N],tm_rem[TM_N],tm_ms[TM_N],tm_calls[TM_N],tm_max[TM_N];
+static DWORD tm_now(void){LARGE_INTEGER t;t.LowPart=0;QueryPerformanceCounter(&t);return t.LowPart;}
+static void tm_reset(void){LARGE_INTEGER f;DWORD i;f.LowPart=0;QueryPerformanceFrequency(&f);tm_unit=f.LowPart/1000;if(!tm_unit)tm_unit=1;for(i=0;i<TM_N;i++)tm_rem[i]=tm_ms[i]=tm_calls[i]=tm_max[i]=0;}
+static void tm_in(DWORD k){tm_start[k]=tm_now();}
+static void tm_out(DWORD k){DWORD d=tm_now()-tm_start[k];tm_calls[k]++;if(d>0x7fffffffUL)return;if(d>tm_max[k])tm_max[k]=d;tm_rem[k]+=d;if(tm_rem[k]>=tm_unit){tm_ms[k]+=tm_rem[k]/tm_unit;tm_rem[k]%=tm_unit;}}
+static void tm_report(void){
+ static const WCHAR*const name[TM_N]={L"receive call",L"send call",L"decrypt",L"sound",L"picture",L"sleep"};DWORD i;
+ add(L"=== TIME (what: calls, ms together, longest in ms) ===\r\n");
+ for(i=0;i<TM_N;i++){add(L" ");add(name[i]);add(L": ");dec(tm_calls[i]);add(L" ");dec(tm_ms[i]);add(L" ");dec(tm_max[i]/tm_unit);nl();}
+}
 static void astr_hl(const char*s){WCHAR c[2];c[1]=0;while(*s){c[0]=(WCHAR)(BYTE)*s++;add(c);}}
 static void hl_reset(void){
  DWORD i;hl_up=hl_txseq=hl_rxnext=hl_lastack=hl_dupacks=hl_base=hl_count=hl_sent=hl_ack_pending=hl_rxlen=hl_detached=0;
@@ -44,9 +57,18 @@ static void hl_reset(void){
  hl_bye_reason[0]=0;
  hl_t0=GetTickCount();hl_se_first_ms=hl_se_last_res=hl_se_last_state=hl_se_last_status=hl_se_ioctl=0;
  hl_rv_odd=hl_rv_first_ms=hl_rv_last_res=hl_rv_last_state=hl_rv_last_status=hl_rx_last_ms=hl_rv_ioctl=0;
- if(!hl_crc_tab[1])for(i=0;i<256;i++){DWORD c=i,k;for(k=0;k<8;k++)c=(c&1)?0xEDB88320UL^(c>>1):c>>1;hl_crc_tab[i]=c;}
+ hl_ack_n=0;
+ if(!hl_crc_tab[0][1]){for(i=0;i<256;i++){DWORD c=i,k;for(k=0;k<8;k++)c=(c&1)?0xEDB88320UL^(c>>1):c>>1;hl_crc_tab[0][i]=c;}
+  for(i=0;i<256;i++){DWORD k;for(k=1;k<4;k++)hl_crc_tab[k][i]=(hl_crc_tab[k-1][i]>>8)^hl_crc_tab[0][hl_crc_tab[k-1][i]&255];}}
 }
-static DWORD hl_crc(const BYTE*p,DWORD n){DWORD c=0xffffffffUL;while(n--)c=hl_crc_tab[(c^*p++)&255]^(c>>8);return c^0xffffffffUL;}
+/* v26: four bytes a step (little endian) */
+static DWORD hl_crc(const BYTE*p,DWORD n){
+ DWORD c=0xffffffffUL;
+ while(n&&((DWORD)p&3)){c=hl_crc_tab[0][(c^*p++)&255]^(c>>8);n--;}
+ for(;n>=4;n-=4,p+=4){c^=*(const DWORD*)p;c=hl_crc_tab[3][c&255]^hl_crc_tab[2][(c>>8)&255]^hl_crc_tab[1][(c>>16)&255]^hl_crc_tab[0][c>>24];}
+ while(n--)c=hl_crc_tab[0][(c^*p++)&255]^(c>>8);
+ return c^0xffffffffUL;
+}
 static void hl_p16(BYTE*b,DWORD v){b[0]=(BYTE)v;b[1]=(BYTE)(v>>8);}
 static void hl_p32(BYTE*b,DWORD v){b[0]=(BYTE)v;b[1]=(BYTE)(v>>8);b[2]=(BYTE)(v>>16);b[3]=(BYTE)(v>>24);}
 static DWORD hl_g16(const BYTE*b){return b[0]|((DWORD)b[1]<<8);}
@@ -55,14 +77,15 @@ static DWORD hl_total(DWORD n){DWORD t=16+n+((4-(n&3))&3)+4;return (t%512)?t:t+4
 static DWORD hl_build(BYTE*f,DWORD type,DWORD seq,DWORD ack,const BYTE*p,DWORD n){
  DWORD t=hl_total(n),i;
  hl_p16(f,HL_MAGIC);f[2]=(BYTE)type;f[3]=0;hl_p32(f+4,seq);hl_p32(f+8,ack);hl_p16(f+12,n);hl_p16(f+14,hl_session);
- for(i=0;i<n;i++)f[16+i]=p[i];
+ if(n)memcpy(f+16,p,n);
  for(i=16+n;i<t-4;i++)f[i]=0;
  hl_p32(f+t-4,hl_crc(f,t-4));return t;
 }
 /* 1 = taken by the driver, 0 = OUT still busy (try later), -1 = error / not bound */
 static int hl_cap_send(const BYTE*f,DWORD n){
- IO_HEAD h;DWORD r=0;
- if(!DeviceIoControl(capture.dev,CAP_SEND,(void*)f,n,&h,sizeof(h),&r,NULL)||r<sizeof(h)){
+ IO_HEAD h;DWORD r=0;BOOL io;
+ tm_in(TM_SEND);io=DeviceIoControl(capture.dev,CAP_SEND,(void*)f,n,&h,sizeof(h),&r,NULL);tm_out(TM_SEND);
+ if(!io||r<sizeof(h)){
   if(!hl_send_err)hl_se_first_ms=GetTickCount()-hl_t0;hl_send_err++;hl_se_ioctl++;return -1;}
  if(h.result==140){hl_tx_frames++;return 1;}
  if(h.result==166||h.result==161){hl_busy++;return 0;}       /* 161: pipes not open yet (task still running) */
@@ -86,10 +109,11 @@ static void hl_frame(DWORD type,DWORD seq,DWORD ack,DWORD sess,const BYTE*p,DWOR
  hl_acked(ack,type==HL_ACK);
  if(type==HL_DATA){
   if(seq==hl_rxnext){
-   if(stream_len+n>sizeof(stream))hl_full++;      /* no room: not acknowledged, the relay sends it again */
+   if(stream_len+n>sizeof(stream)){hl_full++;hl_ack_n=99;}      /* no room: not acknowledged, the relay sends it again */
    else{mcopy_hl(stream+stream_len,p,n);stream_len+=n;hl_rxnext++;hl_delivered+=n;}
-  }else hl_ooo++;
-  hl_ack_pending=1;
+  }else{hl_ooo++;hl_ack_n=99;}                      /* repeated acknowledgements at once: they ask for the missing frame */
+  if(!hl_ack_pending)hl_ack_t=GetTickCount();
+  hl_ack_pending=1;hl_ack_n++;
  }
 }
 static void hl_feed(const BYTE*d,DWORD n){
@@ -105,13 +129,14 @@ static void hl_feed(const BYTE*d,DWORD n){
   hl_frame(type,hl_g32(hl_rx+p+4),hl_g32(hl_rx+p+8),hl_g16(hl_rx+p+14),hl_rx+p+16,len);
   p+=t;
  }
- if(p){DWORD i;for(i=p;i<hl_rxlen;i++)hl_rx[i-p]=hl_rx[i];hl_rxlen-=p;}
+ if(p){if(p<hl_rxlen)memmove(hl_rx,hl_rx+p,hl_rxlen-p);hl_rxlen-=p;}
 }
 /* One step: read one IN transfer, timers, start at most one OUT. Returns the CAP_RECV result (140 data,
  * 167 nothing, 168 detached, 0xffffffff error); a BYE from the relay is reported as 168. */
 static DWORD hl_pump(void){
- IO_HEAD*h=(IO_HEAD*)rxbuf;DWORD r=0,res,now,k;int s;BYTE*f;
- if(!DeviceIoControl(capture.dev,CAP_RECV,NULL,0,rxbuf,sizeof(rxbuf),&r,NULL)||r<sizeof(IO_HEAD)||h->magic!=0x41434331UL){hl_rv_ioctl++;return 0xffffffffUL;}
+ IO_HEAD*h=(IO_HEAD*)rxbuf;DWORD r=0,res,now,k;int s;BYTE*f;BOOL io;
+ tm_in(TM_RECV);io=DeviceIoControl(capture.dev,CAP_RECV,NULL,0,rxbuf,sizeof(rxbuf),&r,NULL);tm_out(TM_RECV);
+ if(!io||r<sizeof(IO_HEAD)||h->magic!=0x41434331UL){hl_rv_ioctl++;return 0xffffffffUL;}
  res=h->result;
  if(res==140&&h->actual)hl_rx_last_ms=GetTickCount()-hl_t0;
  else if(res!=140&&res!=167){if(!hl_rv_odd)hl_rv_first_ms=GetTickCount()-hl_t0;hl_rv_odd++;hl_rv_last_res=res;hl_rv_last_state=h->state;hl_rv_last_status=h->status;}
@@ -126,10 +151,11 @@ static DWORD hl_pump(void){
   k=(hl_base+hl_sent)%HL_WIN;f=hl_win[k];
   hl_p32(f+8,hl_rxnext);hl_p32(f+hl_winlen[k]-4,hl_crc(f,hl_winlen[k]-4));
   s=hl_cap_send(f,hl_winlen[k]);
-  if(s>0){if(!hl_sent)hl_sent_at=now;hl_sent++;hl_ack_pending=0;}
- }else if(hl_up&&hl_ack_pending){
+  if(s>0){if(!hl_sent)hl_sent_at=now;hl_sent++;hl_ack_pending=hl_ack_n=0;}
+ /* v26: one acknowledgement for up to four frames (the relay may have 16 open), at the latest after 8 ms or when idle */
+ }else if(hl_up&&hl_ack_pending&&(hl_ack_n>=4||res!=140||(DWORD)(now-hl_ack_t)>=8)){
   k=hl_build(hl_ctl,HL_ACK,0,hl_rxnext,NULL,0);
-  if(hl_cap_send(hl_ctl,k)>0){hl_ack_pending=0;hl_acks_sent++;}
+  if(hl_cap_send(hl_ctl,k)>0){hl_ack_pending=hl_ack_n=0;hl_acks_sent++;}
  }
  if(hl_detached)return 168;
  return res;

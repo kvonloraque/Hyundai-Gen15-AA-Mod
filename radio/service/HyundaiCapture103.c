@@ -523,7 +523,7 @@ static void acc_callback(DWORD x,DWORD ctx,DWORD status){
  if(now!=S98_RUNNING&&now!=S98_SUBMITTED)return;
  if(x!=t->xfer||W98(x+4)!=ctx||W98(x+0xc)!=(DWORD)t->wrapper||W98(x+0x10)!=t->length||W98(x+0x20)!=status||
     *(const volatile BYTE*)(x+0x28)!=1||W98(x+0x14)>t->length||W98((DWORD)t->wrapper)!=(DWORD)t->buf){ILCX(&t->state,S98_BAD_CALLBACK,now);return;}
- t->status=status;t->actual=W98(x+0x14);t->cb_sum=dsum(t->buf,t->actual<=sizeof(t->data)?t->actual:0);ILCX(&t->state,S98_DONE,now);
+ t->status=status;t->actual=W98(x+0x14);t->cb_sum=relay_mode?0:dsum(t->buf,t->actual<=sizeof(t->data)?t->actual:0);ILCX(&t->state,S98_DONE,now);
 }
 /* Registrar row of our accessory client still names exactly our node. */
 static BOOL acc_registered(void){
@@ -676,7 +676,8 @@ static BOOL acc_io(DWORD ctx,DWORD code,void*input,DWORD inbytes,void*output,DWO
       h.result=acc_enqueue(t,acc_send_task);if(h.result!=140)ILCX(&t->state,S98_DONE,S98_QUEUED);}
     }else if(st==S98_DONE){
      copy=t->actual<=sizeof(t->data)?t->actual:0;
-     if(copy){DWORD s0=dsum(t->buf,copy);if(((DWORD)t->buf&4095)+copy>4096)cross_in++;crf_checked++;if(s0!=t->cb_sum)crf_late++;
+     if(copy&&relay_mode){crf_checked++;if(((DWORD)t->buf&4095)+copy>4096)cross_in++;if(crf_mode&&hy_crf){hy_crf(t->buf,copy,1);crf_flushes++;}}
+     else if(copy){DWORD s0=dsum(t->buf,copy);if(((DWORD)t->buf&4095)+copy>4096)cross_in++;crf_checked++;if(s0!=t->cb_sum)crf_late++;
       if(crf_mode&&hy_crf){hy_crf(t->buf,copy,1);crf_flushes++;if(dsum(t->buf,copy)!=s0){crf_stale++;crf_stale_len=copy;}}}
      /* Copy before re-arming: the next read reuses this buffer. */
      ok=CeSafeCopyMemory((BYTE*)output+sizeof(h),t->buf?t->buf:t->data,copy);
