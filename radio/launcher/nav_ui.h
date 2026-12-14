@@ -56,7 +56,7 @@ static void ui_load(void){
  for(i=0;i<6;i++){
   blue_scale(l);
 #ifdef NAV_TLO
-  if(i>0&&i<5&&!ui_read((char)ui_ids[i],L".lut",0,l,sizeof(l),0,0))blue_scale(l);
+  if(i<5&&!ui_read((char)ui_ids[i],L".lut",0,l,sizeof(l),0,0))blue_scale(l);
 #endif
   ui_colours(i,l,i==4);
  }

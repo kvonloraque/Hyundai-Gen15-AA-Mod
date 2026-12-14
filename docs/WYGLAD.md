@@ -2,7 +2,7 @@
 
 Zmienia tła i kolory **fabrycznych ekranów radia**: FM, multimediów, telefonu, ustawień i klimatyzacji. Android Auto działa tak samo z tym dodatkiem i bez niego, więc możesz ten krok pominąć.
 
-![Podgląd czterech wyglądów](img/looks-preview.jpg)
+![Podgląd pięciu wyglądów](img/looks-preview.jpg)
 
 *Rysunek poglądowy. W radiu układ ekranów i napisy pozostają fabryczne.*
 
@@ -12,7 +12,7 @@ Tak wyglądają w samochodzie Zorza (dwa pierwsze zdjęcia) i Grafit:
 
 | Wygląd w menu | Opis | Sprawdzony w aucie |
 |---|---|---|
-| Zorza, fabryczne przyciski | zorza w tle, niebieskie przyciski jak w oryginale | nie |
+| Zachod slonca | fioletowe niebo, góry i pomarańczowe akcenty | nie |
 | Zorza | zorza i turkusowe przyciski | tak |
 | Grafit | ciemny grafit z pomarańczowym akcentem | tak |
 | Swieta | czerwień, światełka i choinki | tak |
@@ -47,7 +47,7 @@ Na razie wygląd się nie zmieni. W menu pod MAP pojawi się tylko nowy przycisk
 
 ![Menu programu i wybór wyglądu](img/menu.jpg)
 
-![Menu i wybór wyglądu w samochodzie](img/menu-car.jpg)
+![Menu programu w samochodzie, po polsku i angielsku](img/menu-car.jpg)
 
 *Menu programu też przejmuje kolory wybranego wyglądu. Napisy na ekranie są celowo bez polskich znaków.*
 

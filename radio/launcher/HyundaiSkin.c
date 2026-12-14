@@ -170,7 +170,7 @@ static BOOL look_files(void){
  WCHAR p[96],t[12];HANDLE f;DWORD k;has_lut=FALSE;if(choice==L'0')return TRUE;
  for(k=0;k<4;k++)if(!dress(pic[k].index,4*pic[k].colors+pic[k].w*pic[k].h,0))return FALSE;
  t[0]=choice;t[1]=0;path(p,TLO,t);cat(p,L".lut");f=open_(p);
- if(f==INVALID_HANDLE_VALUE)return choice==L'A';                   /* A keeps the factory buttons */
+ if(f==INVALID_HANDLE_VALUE)return FALSE;
  has_lut=get(f,0,lut,sizeof(lut));CloseHandle(f);return has_lut;
 }
 /* write=TRUE: writes, FALSE: compares. 0 = fine. */

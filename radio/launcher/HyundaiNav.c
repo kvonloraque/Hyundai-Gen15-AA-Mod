@@ -237,7 +237,7 @@ static const WCHAR TLO_EXE[]=L"\\Storage Card\\HyundaiNav\\Tlo\\HyundaiTlo.exe";
 static const WCHAR TLO_SEL[]=L"\\Storage Card\\HyundaiNav\\Tlo\\wybor.txt";      /* look in the files, one byte; none = factory */
 static const WCHAR TLO_BAD[]=L"\\Storage Card\\HyundaiNav\\Tlo\\zapis.txt";      /* exists while (or after) a write was not finished */
 static const RECT b_tlo={600,8,770,50},b_t[6]={{30,65,270,175},{280,65,520,175},{530,65,770,175},{30,185,270,295},{280,185,520,295},{530,185,770,295}},b_back={300,390,500,460};
-static const WCHAR t_id[]=L"ABCDE0";static const WCHAR*const t_name[2][6]={{L"Zorza, fabryczne przyciski",L"Zorza",L"Grafit",L"Swieta",L"Terminal",L"Fabryczny"},{L"Aurora, factory buttons",L"Aurora",L"Graphite",L"Christmas",L"Terminal",L"Factory"}};
+static const WCHAR t_id[]=L"ABCDE0";static const WCHAR*const t_name[2][6]={{L"Zachod slonca",L"Zorza",L"Grafit",L"Swieta",L"Terminal",L"Fabryczny"},{L"Sunset",L"Aurora",L"Graphite",L"Christmas",L"Terminal",L"Factory"}};
 static BOOL tlo_menu;static TLOCTL*tc;static DWORD tlo_seq;static char tlo_sel='0';
 static char get_byte(const WCHAR*p){char c=0;DWORD n=0;HANDLE h=CreateFileW(p,GENERIC_READ,FILE_SHARE_READ,0,OPEN_EXISTING,0,0);if(h==INVALID_HANDLE_VALUE)return 0;if(!ReadFile(h,&c,1,&n,0)||n!=1)c=0;CloseHandle(h);return c;}
 static void tlo_open(void){tlo_sel=get_byte(TLO_SEL);if(tlo_sel<'A'||tlo_sel>'E')tlo_sel='0';tlo_menu=TRUE;InvalidateRect(navw,0,TRUE);}
@@ -253,8 +253,8 @@ static void tlo_choose(DWORD i){
 }
 /* Every button in the colours of its look: body, edge and the bar with the highlight colour. */
 static void tlo_paint(HDC dc){
- static const WCHAR*const big[2][6]={{L"Zorza",L"Zorza",L"Grafit",L"Swieta",L"Terminal",L"Fabryczny"},{L"Aurora",L"Aurora",L"Graphite",L"Christmas",L"Terminal",L"Factory"}};
- static const WCHAR*const sub[2][6]={{L"fabryczne przyciski",L"turkusowe przyciski",L"pomaranczowy akcent",L"czerwien i zloto",L"zielony ekran",L"oryginalne grafiki"},{L"factory buttons",L"turquoise buttons",L"orange accent",L"red and gold",L"green screen",L"original graphics"}};
+ static const WCHAR*const big[2][6]={{L"Zachod slonca",L"Zorza",L"Grafit",L"Swieta",L"Terminal",L"Fabryczny"},{L"Sunset",L"Aurora",L"Graphite",L"Christmas",L"Terminal",L"Factory"}};
+ static const WCHAR*const sub[2][6]={{L"fiolet i pomarancz",L"turkusowe przyciski",L"pomaranczowy akcent",L"czerwien i zloto",L"zielony ekran",L"oryginalne grafiki"},{L"purple and orange",L"turquoise buttons",L"orange accent",L"red and gold",L"green screen",L"original graphics"}};
  DWORD i;RECT r;BOOL bad=GetFileAttributesW(TLO_BAD)!=0xffffffffUL;
  for(i=0;i<6;i++){BOOL now=(char)t_id[i]==tlo_sel;ui_tile(&b_t[i],i,now,now?5:2);
   if(now){r=b_t[i];r.left+=5;r.right-=5;r.top+=5;r.bottom-=5;ui_tile(&r,i,0,0);}
@@ -396,7 +396,7 @@ static BOOL close_nav(const WCHAR*title){
 #if NAV_MODE==4
 /* Trial backgrounds: files to \Storage Card\HyundaiNav\Tlo and the launcher with the "Tlo" button over ours. */
 static BOOL tlo_install(void){
- static const WCHAR*const need[]={L"A_98.bmp",L"A_62.bmp",L"A_b13.bmp",L"B_98.bmp",L"B_62.bmp",L"B_b13.bmp",L"C_98.bmp",L"C_62.bmp",L"C_b13.bmp",L"D_98.bmp",L"D_62.bmp",L"D_b13.bmp",L"E_98.bmp",L"E_62.bmp",L"E_b13.bmp",L"B.lut",L"C.lut",L"D.lut",L"E.lut",L"HyundaiTlo.exe"};
+ static const WCHAR*const need[]={L"A_98.bmp",L"A_62.bmp",L"A_b13.bmp",L"B_98.bmp",L"B_62.bmp",L"B_b13.bmp",L"C_98.bmp",L"C_62.bmp",L"C_b13.bmp",L"D_98.bmp",L"D_62.bmp",L"D_b13.bmp",L"E_98.bmp",L"E_62.bmp",L"E_b13.bmp",L"A.lut",L"B.lut",L"C.lut",L"D.lut",L"E.lut",L"HyundaiTlo.exe"};
  static const WCHAR*const old[]={L"A_256.bmp",L"A_b256.bmp",L"B_256.bmp",L"B_b256.bmp",L"C_256.bmp",L"C_b256.bmp",L"D_256.bmp",L"D_b256.bmp",L"start.txt"};
  WCHAR a[MAX_PATH],b[MAX_PATH],keep[MAX_PATH],s[MAX_PATH+60];DWORD n;
  sibling(a,L"HyundaiNav.exe");if(!is_ours(a)){rline(L"HyundaiNav.exe next to this program is missing or not the launcher");return FALSE;}

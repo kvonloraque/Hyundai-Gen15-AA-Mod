@@ -70,7 +70,7 @@ Tried it on a car from the list? Please open an issue, whether it worked or not.
 
 ## Optional: looks for the radio's own screens
 
-A separate add-on changes the backgrounds and colours of the factory screens (FM, phone, settings, climate). Choose the look in the menu under MAP: Aurora, Graphite, Christmas, Terminal or Factory.
+A separate add-on changes the backgrounds and colours of the factory screens (FM, phone, settings, climate). Choose the look in the menu under MAP: Sunset, Aurora, Graphite, Christmas, Terminal or Factory.
 
 ![Preview of the looks](docs/img/looks-preview.jpg)
 

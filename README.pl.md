@@ -76,7 +76,7 @@ Pobierz ZIP z zakładki **Releases** i idź krok po kroku według [instrukcji](d
 
 ## Opcjonalnie: wygląd ekranów radia
 
-Osobny dodatek zmienia tła i kolory fabrycznych ekranów (FM, telefon, ustawienia, klimatyzacja). Wygląd wybierasz w menu pod przyciskiem MAP: Zorza, Grafit, Święta, Terminal albo Fabryczny.
+Osobny dodatek zmienia tła i kolory fabrycznych ekranów (FM, telefon, ustawienia, klimatyzacja). Wygląd wybierasz w menu pod przyciskiem MAP: Zachód słońca, Zorza, Grafit, Święta, Terminal albo Fabryczny.
 
 ![Podgląd wyglądów](docs/img/looks-preview.jpg)
 

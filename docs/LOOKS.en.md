@@ -2,7 +2,7 @@
 
 Changes the backgrounds and colours of the **factory screens**: FM, media, phone, settings and climate. Android Auto works the same with or without it, so you can skip this step.
 
-![Preview of four looks](img/looks-preview.jpg)
+![Preview of five looks](img/looks-preview.jpg)
 
 *An illustration. On the radio the factory layout and texts stay.*
 
@@ -12,7 +12,7 @@ Aurora (first two photos) and Graphite in the car:
 
 | Name in the menu | Description | Tested in a car |
 |---|---|---|
-| Aurora, factory buttons | aurora background, original blue buttons | no |
+| Sunset | purple sky, mountains, orange accents | no |
 | Aurora | aurora, turquoise buttons | yes |
 | Graphite | dark graphite with orange accents | yes |
 | Christmas | red, lights and trees | yes |
@@ -47,7 +47,7 @@ Nothing looks different yet; the menu under MAP only gets a new button, **Look**
 
 ![The program's menu and the choice of the look](img/menu-en.jpg)
 
-![The menu and the choice of the look in the car (Polish texts)](img/menu-car.jpg)
+![The menu in the car, in Polish and English](img/menu-car.jpg)
 
 *The program's own menu takes the colours of the chosen look as well. The "Polski" button changes the language.*
 
