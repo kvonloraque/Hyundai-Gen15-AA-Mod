@@ -28,6 +28,7 @@ Shows Android Auto on the original navigation screen, through the original USB p
 - the phone app works in the background; the phone can show anything else or switch its screen off
 - English and Polish texts
 - optional: setting the radio's clock from the phone, e.g. with a broken GPS (off by default)
+- dimming the whole radio screen from the menu (70, 50, 30 or 15%), e.g. for night driving
 - optional: other backgrounds and colours for the radio's own screens
 
 ## Limits

@@ -95,6 +95,7 @@ Instalator najpierw sprawdza wersję radia i na innej niczego nie zmienia. Potem
 | Język napisów | Menu → „English” / „Polski” |
 | Zegar radia z telefonu | Menu → „Czas z telefonu” (domyślnie wyłączone) |
 | Płynność obrazu | Menu → „Obraz: 30” / „Obraz: 60” (zostaw 30, na tym radiu jest płynniej) |
+| Jasność ekranu radia | Menu → „Ekran: fabr.”; kolejne naciśnięcia: 70, 50, 30, 15, 100% (działa na wszystkich ekranach radia; po restarcie radia wraca jasność fabryczna) |
 | Windows CE | Menu → „Windows CE (go out)” |
 | Raport do zgłoszenia | Menu → „Zakoncz AA i wyslij raporty” (telefon: `Pobrane/HyundaiRaporty`) |
 

@@ -28,6 +28,7 @@ Program, który wyświetla Android Auto na oryginalnym ekranie radia z nawigacj�
 - aplikacja w telefonie działa w tle: telefon może pokazywać cokolwiek innego albo mieć wygaszony ekran
 - napisy po polsku i angielsku
 - opcjonalnie: ustawianie zegara radia z telefonu, np. przy uszkodzonym GPS (domyślnie wyłączone)
+- przyciemnianie całego ekranu radia z menu (70, 50, 30 lub 15%), np. do jazdy nocą
 - opcjonalnie: inne tła i kolory fabrycznych ekranów radia
 
 ## Ograniczenia

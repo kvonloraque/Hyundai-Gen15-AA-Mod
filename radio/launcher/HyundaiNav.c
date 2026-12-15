@@ -150,7 +150,19 @@ static void go_out(void){
  nav_on=FALSE;apply();
 }
 /* Buttons (800x480). Menu: four; status screen (no picture yet): one, "Menu". */
-static const RECT b_aa={30,60,390,165},b_ce={410,60,770,165},b_hide={30,180,390,285},b_end={410,180,770,285},b_snd={30,300,390,380},b_clk={410,300,770,380},b_menu={300,390,500,460},b_lang={420,8,590,50},b_fps={240,8,410,50};
+static const RECT b_aa={30,60,390,165},b_ce={410,60,770,165},b_hide={30,180,390,285},b_end={410,180,770,285},b_snd={30,300,390,380},b_clk={410,300,770,380},b_menu={300,390,500,460},b_jas={160,8,305,50},b_fps={315,8,460,50},b_lang={470,8,615,50};
+/* Screen brightness for all screens (radio, Android Auto, camera): the same message the radio's settings program (Marge)
+ * sends to LISA, word 0x1153 (analysis\JASNOSC.md): bits 0-6 = brightness in %, Lisa passes it to the MICOM as the
+ * backlight. The three stored levels get the same value, so the radio keeps it; mode bits 0 = day. Not remembered:
+ * after a restart (or a change in Settings - Display) the radio's own value is back. 15 % is the lowest level the
+ * factory software itself uses. */
+static const unsigned char JAS[]={70,50,30,15,100};static int jas=-1;                    /* -1 = not changed by us */
+static void jas_switch(void){
+ HWND l=lisa();DWORD v,w;BOOL ok;WCHAR s[96];
+ jas=(jas+1)%(int)(sizeof JAS);v=JAS[jas];w=v|(v<<10)|(v<<17)|(v<<24);
+ ok=l&&PostMessageW(l,0x8064,(4UL<<16)|0x1153UL,(LPARAM)w);
+ s[0]=0;wcat(s,L"Brightness ");wdec(s,v);wcat(s,ok?L" % posted to LISA (as Marge)":L" % FAILED (no LISA window)");note(s);InvalidateRect(navw,0,TRUE);
+}
 /* Sound mode, kept in a small file: the file exists = B. */
 static const WCHAR SND_FILE[]=L"\\Storage Card\\HyundaiNav\\dzwiek_B.txt";
 static void sound_switch(void){
@@ -208,8 +220,8 @@ static void paint(HWND w){
  if(menu)ui_tile(&b_tlo,me,0,2);
 #endif
  if(menu){
-  ui_tile(&b_lang,me,0,2);ui_tile(&b_fps,me,0,2);ui_tile(&b_aa,me,1,2);ui_tile(&b_ce,me,0,2);ui_tile(&b_hide,me,0,2);ui_tile(&b_end,me,0,2);ui_tile(&b_snd,me,0,2);ui_tile(&b_clk,me,ctl->clock_mode?1:0,2);ui_show(dc);
-  ui_text(dc,34,6,230,54,L"Menu",0,FALSE,0x24);
+  ui_tile(&b_jas,me,0,2);ui_tile(&b_lang,me,0,2);ui_tile(&b_fps,me,0,2);ui_tile(&b_aa,me,1,2);ui_tile(&b_ce,me,0,2);ui_tile(&b_hide,me,0,2);ui_tile(&b_end,me,0,2);ui_tile(&b_snd,me,0,2);ui_tile(&b_clk,me,ctl->clock_mode?1:0,2);ui_show(dc);
+  ui_text(dc,34,6,150,54,L"Menu",0,FALSE,0x24);
   ui_label(dc,&b_aa,L"Android Auto",TR(L"pokaz obraz z telefonu",L"show the phone picture"),TRUE);ui_label(dc,&b_ce,L"Windows CE (go out)",TR(L"zamyka radio do restartu",L"closes the radio until restart"),FALSE);
   ui_label(dc,&b_hide,TR(L"Ukryj",L"Hide"),TR(L"wroc do radia",L"back to the radio"),FALSE);ui_label(dc,&b_end,TR(L"Zakoncz AA",L"End AA"),TR(L"i wyslij raporty do telefonu",L"and send reports to the phone"),FALSE);
   ui_label(dc,&b_snd,ctl->audio_mode?TR(L"Dzwiek: B",L"Sound: B"):TR(L"Dzwiek: A",L"Sound: A"),ctl->audio_mode?TR(L"wszystko kanalem nawigacji",L"all on the navigation channel"):TR(L"muzyka na zrodle Bluetooth",L"music on the Bluetooth source"),FALSE);
@@ -217,7 +229,9 @@ static void paint(HWND w){
 #ifdef NAV_TLO
   ui_label(dc,&b_tlo,TR(L"Tlo",L"Look"),0,FALSE);
 #endif
-  ui_label(dc,&b_fps,ctl->video_30?TR(L"Obraz: 30",L"Video: 30"):TR(L"Obraz: 60",L"Video: 60"),0,FALSE);ui_label(dc,&b_lang,TR(L"English",L"Polski"),0,FALSE);status_at(dc,&p_info,2);
+  ui_label(dc,&b_fps,ctl->video_30?TR(L"Obraz: 30",L"Video: 30"):TR(L"Obraz: 60",L"Video: 60"),0,FALSE);ui_label(dc,&b_lang,TR(L"English",L"Polski"),0,FALSE);
+  {WCHAR j[24];j[0]=0;wcat(j,TR(L"Ekran: ",L"Screen: "));if(jas<0)wcat(j,TR(L"fabr.",L"std"));else{wdec(j,JAS[jas]);wcat(j,L"%");}ui_label(dc,&b_jas,j,0,FALSE);}
+  status_at(dc,&p_info,2);
  }else{
   ui_tile(&p_status,me,0,2);ui_tile(&b_menu,me,0,2);ui_show(dc);
   ui_text(dc,0,70,800,120,L"Android Auto",0,FALSE,0x25);status_at(dc,&p_status,1);ui_label(dc,&b_menu,L"Menu",0,FALSE);
@@ -244,7 +258,7 @@ static void tick(void){
 static const WCHAR TLO_EXE[]=L"\\Storage Card\\HyundaiNav\\Tlo\\HyundaiTlo.exe";
 static const WCHAR TLO_SEL[]=L"\\Storage Card\\HyundaiNav\\Tlo\\wybor.txt";      /* look in the files, one byte; none = factory */
 static const WCHAR TLO_BAD[]=L"\\Storage Card\\HyundaiNav\\Tlo\\zapis.txt";      /* exists while (or after) a write was not finished */
-static const RECT b_tlo={600,8,770,50},b_t[6]={{30,65,270,175},{280,65,520,175},{530,65,770,175},{30,185,270,295},{280,185,520,295},{530,185,770,295}},b_back={300,390,500,460};
+static const RECT b_tlo={625,8,770,50},b_t[6]={{30,65,270,175},{280,65,520,175},{530,65,770,175},{30,185,270,295},{280,185,520,295},{530,185,770,295}},b_back={300,390,500,460};
 static const WCHAR t_id[]=L"ABCDE0";static const WCHAR*const t_name[2][6]={{L"Zachod slonca",L"Zorza",L"Grafit",L"Swieta",L"Terminal",L"Fabryczny"},{L"Sunset",L"Aurora",L"Graphite",L"Christmas",L"Terminal",L"Factory"}};
 static BOOL tlo_menu;static TLOCTL*tc;static DWORD tlo_seq;static char tlo_sel='0';
 static char get_byte(const WCHAR*p){char c=0;DWORD n=0;HANDLE h=CreateFileW(p,GENERIC_READ,FILE_SHARE_READ,0,OPEN_EXISTING,0,0);if(h==INVALID_HANDLE_VALUE)return 0;if(!ReadFile(h,&c,1,&n,0)||n!=1)c=0;CloseHandle(h);return c;}
@@ -324,6 +338,7 @@ static LRESULT nav_proc(HWND w,UINT msg,WPARAM wp,LPARAM lp){
   else if(inr(&b_snd,x,y))sound_switch();
   else if(inr(&b_clk,x,y))clock_switch();
   else if(inr(&b_fps,x,y))fps_switch();
+  else if(inr(&b_jas,x,y))jas_switch();
   return 0;
  }
  if(msg==WM_DESTROY){nav_on=FALSE;apply();PostQuitMessage(0);return 0;}

@@ -18,6 +18,7 @@ function Say([string]$text, [string]$buttons = 'OK', [string]$icon = 'Informatio
     Write-Host $text; return 'Yes'
 }
 function Stop-Here([string]$text) { [void](Say $text 'OK' 'Error'); exit 1 }
+if (-not (Test-Path -LiteralPath $files -PathType Container)) { Stop-Here (T 'Brak folderu pliki obok tego programu. Najpierw rozpakuj cały ZIP (prawy przycisk na pliku ZIP, Wyodrębnij wszystkie), potem uruchom Przygotuj.bat z rozpakowanego folderu.' 'The folder pliki is missing next to this program. Unpack the whole ZIP first (right-click the ZIP file, Extract All), then run Przygotuj.bat from the unpacked folder.') }
 
 $page = 'https://github.com/f1xpl/aasdk/blob/master/src/Messenger/Cryptor.cpp'
 function Get-Downloads { try { return (New-Object -ComObject Shell.Application).Namespace('shell:Downloads').Self.Path } catch { return (Join-Path $env:USERPROFILE 'Downloads') } }
