@@ -12,7 +12,7 @@ Shows Android Auto on the original navigation screen, through the original USB p
 > - **This is an experiment, not a finished product.** Every feature is experimental.
 > - **You use it at your own risk.** The author is not liable for damage to the radio, car or phone, for lost data, or for any other consequence. There is no promise that it works, not even on an identical radio.
 > - **Tested on one car:** a 2013 Hyundai i40, GEN15 radio, firmware **8.2.6**. On another radio the installer should refuse and change nothing. Do not try to get around that.
-> - **Firmware 8.2.7 has not been tested in a car.** Comparing the files on a computer showed that everything the program relies on is the same as in 8.2.6, so it should work. A radio update removes the program; install it again afterwards.
+> - **Firmware 8.2.7 has not been tested in a car.** Comparing the files on a computer showed that everything the program relies on is the same as in 8.2.6, so it should work. The same is true of **8.2.5**, the latest version for the Kia Rio and Sorento (compared using the Sorento update). A radio update removes the program; install it again afterwards.
 > - **Install and test only while parked.** Do not operate the screen while driving.
 > - It replaces the factory navigation, which is then unavailable. The original file stays in the radio and can be restored.
 
@@ -52,8 +52,8 @@ The official Hyundai and Kia update puts the same **GEN15** radio software on se
 | Kia Sportage | 2014–2015 | 8.2.7 | untested |
 | Kia Ceed | 2012–2015 | 8.2.6 | untested |
 | Kia Optima | 2011–2015 | 8.2.6 | untested |
-| Kia Rio | 2012–2014 | 8.2.5 | untested; the installer will probably refuse, it only knows 8.2.6 and 8.2.7 |
-| Kia Sorento | 2012–2014 | 8.2.5 | untested; the installer will probably refuse, it only knows 8.2.6 and 8.2.7 |
+| Kia Rio | 2012–2014 | 8.2.5 | untested; 8.2.5 has the same radio software as 8.2.6 (compared on a computer) |
+| Kia Sorento | 2012–2014 | 8.2.5 | untested; 8.2.5 has the same radio software as 8.2.6 (compared on a computer) |
 
 The list comes from comparing the files of update 8.2.7 with the update pages of [Hyundai](https://update.hyundai.com/EU/EN/updateNoticeView/software-version) and [Kia](https://update.kia.com/EU/EN/updateNoticeView/software-version) (December 2026). One model may have been sold with different radios, so the installer checks the software itself and changes nothing if it is another one.
 
@@ -63,7 +63,7 @@ Tried it on a car from the list? Please open an issue, whether it worked or not.
 
 ## What you need
 
-1. A car with factory navigation, a **GEN15** radio and firmware **8.2.6** or **8.2.7** (system info screen).
+1. A car with factory navigation, a **GEN15** radio and firmware **8.2.5**, **8.2.6** or **8.2.7** (system info screen).
 2. A Windows PC and a FAT32 USB stick.
 3. A phone with Android 11 or newer and a USB data cable.
 

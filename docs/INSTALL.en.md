@@ -1,6 +1,6 @@
 # Installation, step by step
 
-**Experimental, at your own risk. GEN15 radio with firmware 8.2.6 or 8.2.7 only. Parked car only.** Read everything first.
+**Experimental, at your own risk. GEN15 radio with firmware 8.2.5, 8.2.6 or 8.2.7 only. Parked car only.** Read everything first.
 
 You need a Windows PC with internet, a FAT32 USB stick, a USB data cable and a phone with **Android 11 or newer**. Nothing has to be unpacked or decrypted by hand.
 
@@ -10,7 +10,8 @@ Open the system info screen in the radio's settings.
 
 - **8.2.6:** tested in a car.
 - **8.2.7:** the files the program relies on are the same (compared on a computer); not tested in a car yet.
-- **Older 8.x:** make the free official update first (Navigation Updater, [Hyundai](https://update.hyundai.com/EU/EN/home) / [Kia](https://update.kia.com/EU/EN/home)). It also leaves the file on the radio from which the installer rebuilds the picture decoder.
+- **8.2.5** (the latest e.g. for the Kia Rio and Sorento): the radio software is the same as in 8.2.6, only the navigation differs, which the program replaces anyway (compared on a computer); not tested in a car yet.
+- **Older than 8.2.5:** make the free official update first (Navigation Updater, [Hyundai](https://update.hyundai.com/EU/EN/home) / [Kia](https://update.kia.com/EU/EN/home)). It also leaves the file on the radio from which the installer rebuilds the picture decoder.
 - **Anything else** (`ST.…`, `VF…`, `…EUR…`): another radio, it will not work.
 
 <a id="certificate"></a>

@@ -12,7 +12,7 @@ Program, który wyświetla Android Auto na oryginalnym ekranie radia z nawigacj�
 > - **To eksperyment, a nie gotowy produkt.** Wszystkie funkcje są eksperymentalne.
 > - **Używasz go na własną odpowiedzialność.** Autor nie odpowiada za uszkodzenie radia, auta lub telefonu, utratę danych ani za żadne inne skutki. Nie ma gwarancji, że program zadziała, także na takim samym radiu.
 > - **Sprawdzony na jednym aucie:** Hyundai i40 z 2013 roku, radio GEN15 z oprogramowaniem **8.2.6**. Na innym radiu instalator powinien odmówić i niczego nie zmienić. Nie próbuj tego obchodzić.
-> - **Wersja 8.2.7 nie była sprawdzona w aucie.** Porównanie plików na komputerze pokazało, że wszystko, od czego zależy program, jest takie samo jak w 8.2.6, więc powinien działać. Aktualizacja radia usuwa program i trzeba go potem zainstalować ponownie.
+> - **Wersja 8.2.7 nie była sprawdzona w aucie.** Porównanie plików na komputerze pokazało, że wszystko, od czego zależy program, jest takie samo jak w 8.2.6, więc powinien działać. To samo dotyczy wersji **8.2.5**, najnowszej dla Kii Rio i Sorento (porównanie na aktualizacji dla Sorento). Aktualizacja radia usuwa program i trzeba go potem zainstalować ponownie.
 > - **Instaluj i testuj tylko na postoju.** W czasie jazdy nie obsługuj ekranu.
 > - Podmieniana jest fabryczna nawigacja, więc przestaje być dostępna. Jej plik zostaje w radiu i można go przywrócić.
 
@@ -54,8 +54,8 @@ Oficjalna aktualizacja Hyundai i Kia wgrywa to samo oprogramowanie radia **GEN15
 | Kia Sportage | 2014–2015 | 8.2.7 | niesprawdzone |
 | Kia Ceed | 2012–2015 | 8.2.6 | niesprawdzone |
 | Kia Optima | 2011–2015 | 8.2.6 | niesprawdzone |
-| Kia Rio | 2012–2014 | 8.2.5 | niesprawdzone; instalator pewnie odmówi, bo zna tylko 8.2.6 i 8.2.7 |
-| Kia Sorento | 2012–2014 | 8.2.5 | niesprawdzone; instalator pewnie odmówi, bo zna tylko 8.2.6 i 8.2.7 |
+| Kia Rio | 2012–2014 | 8.2.5 | niesprawdzone; w 8.2.5 oprogramowanie radia jest takie samo jak w 8.2.6 (porównane na komputerze) |
+| Kia Sorento | 2012–2014 | 8.2.5 | niesprawdzone; w 8.2.5 oprogramowanie radia jest takie samo jak w 8.2.6 (porównane na komputerze) |
 
 Lista powstała z porównania plików aktualizacji 8.2.7 ze stronami [Hyundai](https://update.hyundai.com/EU/EN/updateNoticeView/software-version) i [Kia](https://update.kia.com/EU/EN/updateNoticeView/software-version) (grudzień 2026). W jednym modelu mogły być montowane różne radia, dlatego instalator sam sprawdza oprogramowanie i przy innym niczego nie zmienia.
 
@@ -65,7 +65,7 @@ Masz auto z listy i udało się (albo nie)? Napisz w zgłoszeniu.
 
 ## Czego potrzebujesz
 
-1. Auta z fabryczną nawigacją, radiem **GEN15** i oprogramowaniem **8.2.6** lub **8.2.7** (ekran informacji o systemie w ustawieniach radia).
+1. Auta z fabryczną nawigacją, radiem **GEN15** i oprogramowaniem **8.2.5**, **8.2.6** lub **8.2.7** (ekran informacji o systemie w ustawieniach radia).
 2. Komputera z Windows i pendrive'a (FAT32).
 3. Telefonu z Androidem 11 lub nowszym i kabla USB.
 4. Około 30 minut.

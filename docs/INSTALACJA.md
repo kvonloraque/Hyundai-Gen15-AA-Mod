@@ -1,6 +1,6 @@
 # Instalacja krok po kroku
 
-**Eksperyment, na własną odpowiedzialność. Tylko radio GEN15 z wersją 8.2.6 lub 8.2.7. Tylko na postoju.**
+**Eksperyment, na własną odpowiedzialność. Tylko radio GEN15 z wersją 8.2.5, 8.2.6 lub 8.2.7. Tylko na postoju.**
 
 Przeczytaj całość, zanim zaczniesz. Na komputerze zajmie to około 15 minut, w aucie 10–15. Nie musisz niczego rozpakowywać, programować ani szukać haseł do plików: robią to programy z paczki.
 
@@ -21,7 +21,8 @@ W ustawieniach radia otwórz ekran informacji o systemie i odczytaj wersję opro
 
 - **8.2.6:** sprawdzona w aucie. Przejdź do kroku 2.
 - **8.2.7:** pliki, od których zależy program, są takie same jak w 8.2.6 (porównane na komputerze). W aucie jeszcze niesprawdzona. Możesz przejść do kroku 2.
-- **Starsza 8.x:** najpierw zrób oficjalną, darmową aktualizację programem Navigation Updater ze strony [Hyundai](https://update.hyundai.com/EU/EN/home) lub [Kia](https://update.kia.com/EU/EN/home). Zapisze ona w radiu także plik, z którego instalator odtworzy dekoder obrazu. **Niczego z tej aktualizacji nie musisz wyciągać sam.**
+- **8.2.5** (najnowsza np. dla Kii Rio i Sorento): oprogramowanie radia jest takie samo jak w 8.2.6, różni się tylko nawigacja, którą program i tak zastępuje (porównane na komputerze). W aucie jeszcze niesprawdzona. Możesz przejść do kroku 2.
+- **Starsza niż 8.2.5:** najpierw zrób oficjalną, darmową aktualizację programem Navigation Updater ze strony [Hyundai](https://update.hyundai.com/EU/EN/home) lub [Kia](https://update.kia.com/EU/EN/home). Zapisze ona w radiu także plik, z którego instalator odtworzy dekoder obrazu. **Niczego z tej aktualizacji nie musisz wyciągać sam.**
 - **Inny numer** (np. zaczynający się od `ST.`, `VF` lub `EUR`): to inne radio. Program na nim nie zadziała.
 
 <a id="certyfikat"></a>
