@@ -1,6 +1,6 @@
 # How it works
 
-Target: LG-built GEN15 navigation radio, Windows CE 6, MIPS (Au13xx class), 800x480, firmware 8.2.6. It uses a third-party USB host stack (USBware) instead of Microsoft's.
+Target: LG-built GEN15 navigation radio, Windows CE 6, MIPS (Au13xx class), 800x480, firmware 8.2.6 (8.2.5 and 8.2.7 are identical in every file this relies on; the installer checks `Lisa.exe`, the driver 91 code ranges). It uses a third-party USB host stack (USBware) instead of Microsoft's.
 
 ```
 Android Auto (phone)

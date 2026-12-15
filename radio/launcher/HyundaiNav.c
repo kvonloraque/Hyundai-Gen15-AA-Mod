@@ -432,7 +432,7 @@ static BOOL tlo_install(void){
 }
 #endif
 #if NAV_MODE==2
-/* The radio program of firmware 8.2.6, GEN15 (the only one this was made for and tested on): size and a checksum
+/* The radio program of firmware 8.2.6, GEN15 (tested in a car; byte-identical in 8.2.5 and 8.2.7, also in the Kia updates): size and a checksum
  * over its 32-bit words. Another file = another radio or version: nothing is installed. */
 #define LISA_SIZE 723456UL
 #define LISA_HASH 0x915d6db1UL
@@ -486,7 +486,7 @@ void WINAPI DiagEntry(void){
  sibling(src,L"HyundaiNav.exe");
  if(!is_ours(src)){rline(L"HyundaiNav.exe next to this program is missing or not the launcher");finish(title,FALSE);return;}
  if(FindWindowW(L"LISA",0)){rline(L"Lisa (radio program) is running: run this in Windows CE mode (Go Out)");finish(title,FALSE);return;}
- if(!right_radio()){rline(L"This is NOT a GEN15 radio with firmware 8.2.6 - nothing changed.");rline(L"To nie jest radio GEN15 z wersja 8.2.6 - niczego nie zmieniono.");finish(title,FALSE);return;}
+ if(!right_radio()){rline(L"The radio program Lisa.exe is not the one this was tested with (GEN15, firmware 8.2.6; 8.2.5 and 8.2.7 have the same file) - not compatible, nothing changed.");rline(L"Program radia Lisa.exe jest inny niz w sprawdzonej wersji (GEN15, 8.2.6; w 8.2.5 i 8.2.7 jest taki sam) - niezgodne, niczego nie zmieniono.");finish(title,FALSE);return;}
  if(!exists(NAV_EXE)&&!exists(NAV_ORIG)){rline(L"\\Storage Card\\LGENavi\\eXpedi_CE.exe not found - wrong radio? nothing changed");finish(title,FALSE);return;}
  if(!close_nav(title)){rline(L"The navigation is still running - nothing changed");finish(title,FALSE);return;}
  if(!exists(NAV_EXE)&&!exists(NAV_ORIG)){rline(L"\\Storage Card\\LGENavi\\eXpedi_CE.exe not found - wrong radio? nothing changed");finish(title,FALSE);return;}

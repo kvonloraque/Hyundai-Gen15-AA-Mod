@@ -11,8 +11,9 @@ Program, który wyświetla Android Auto na oryginalnym ekranie radia z nawigacj�
 > ## ⚠️ Przeczytaj, zanim cokolwiek zrobisz
 > - **To eksperyment, a nie gotowy produkt.** Wszystkie funkcje są eksperymentalne.
 > - **Używasz go na własną odpowiedzialność.** Autor nie odpowiada za uszkodzenie radia, auta lub telefonu, utratę danych ani za żadne inne skutki. Nie ma gwarancji, że program zadziała, także na takim samym radiu.
-> - **Sprawdzony na jednym aucie:** Hyundai i40 z 2013 roku, radio GEN15 z oprogramowaniem **8.2.6**. Na innym radiu instalator powinien odmówić i niczego nie zmienić. Nie próbuj tego obchodzić.
-> - **Wersja 8.2.7 nie była sprawdzona w aucie.** Porównanie plików na komputerze pokazało, że wszystko, od czego zależy program, jest takie samo jak w 8.2.6, więc powinien działać. To samo dotyczy wersji **8.2.5**, najnowszej dla Kii Rio i Sorento (porównanie na aktualizacji dla Sorento). Aktualizacja radia usuwa program i trzeba go potem zainstalować ponownie.
+> - **Sprawdzony tylko na jednym aucie:** Hyundai i40 z 2013 roku, radio GEN15 z oprogramowaniem **8.2.6**.
+> - **Powinien działać także na innych wersjach i modelach, również Kii, jeśli pliki radia, od których zależy, są zgodne.** Program nie patrzy na numer wersji: instalator sprawdza program radia `Lisa.exe` (rozmiar i sumę kontrolną), a sterownik USB sumy kontrolne 91 fragmentów kodu systemu. Porównanie oficjalnych aktualizacji na komputerze pokazało, że tak jest w wersjach **8.2.5** (np. Kia Rio i Sorento) i **8.2.7**. Żadna z nich nie była jeszcze sprawdzona w aucie. Przy niezgodnym radiu instalator odmówi i niczego nie zmieni. Nie próbuj tego obchodzić.
+> - Aktualizacja radia usuwa program i trzeba go potem zainstalować ponownie.
 > - **Instaluj i testuj tylko na postoju.** W czasie jazdy nie obsługuj ekranu.
 > - Podmieniana jest fabryczna nawigacja, więc przestaje być dostępna. Jej plik zostaje w radiu i można go przywrócić.
 

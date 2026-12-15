@@ -6,12 +6,12 @@ You need a Windows PC with internet, a FAT32 USB stick, a USB data cable and a p
 
 ## 1. Check the radio
 
-Open the system info screen in the radio's settings.
+Open the system info screen in the radio's settings. The number is only a hint: the installer does not look at it, it checks the radio's files and changes nothing if they do not match.
 
 - **8.2.6:** tested in a car.
 - **8.2.7:** the files the program relies on are the same (compared on a computer); not tested in a car yet.
 - **8.2.5** (the latest e.g. for the Kia Rio and Sorento): the radio software is the same as in 8.2.6, only the navigation differs, which the program replaces anyway (compared on a computer); not tested in a car yet.
-- **Older than 8.2.5:** make the free official update first (Navigation Updater, [Hyundai](https://update.hyundai.com/EU/EN/home) / [Kia](https://update.kia.com/EU/EN/home)). It also leaves the file on the radio from which the installer rebuilds the picture decoder.
+- **Another 8.x version:** you may try, the installer checks the files itself. If it refuses, make the free official update (Navigation Updater, [Hyundai](https://update.hyundai.com/EU/EN/home) / [Kia](https://update.kia.com/EU/EN/home)). It also leaves the file on the radio from which the installer rebuilds the picture decoder.
 - **Anything else** (`ST.…`, `VF…`, `…EUR…`): another radio, it will not work.
 
 <a id="certificate"></a>
@@ -56,7 +56,7 @@ Do not change anything else in the service menu. After the installation you can 
 ## 5. Install
 
 1. Plug in the stick and double-tap **My Device**. After a few seconds a new folder appears: the stick. Open it, then `AndroidAuto`, and run `NavInstall.exe`.
-2. Answer YES. If the texts are in Polish, the file `ENGLISH.txt` is missing next to `NavInstall.exe`: create an empty one. It must end with `RESULT: OK`. With `RESULT: NOT DONE` stop and read the reason.
+2. Answer YES. If it says that `Lisa.exe` is not the one this was tested with (older installers: "NOT a GEN15 radio with firmware 8.2.6"), the radio software does not match and nothing was changed; an official update may help. If the texts are in Polish, the file `ENGLISH.txt` is missing next to `NavInstall.exe`: create an empty one. It must end with `RESULT: OK`. With `RESULT: NOT DONE` stop and read the reason.
 3. Remove the stick and restart the radio: hold **EJECT**, then press and turn the **volume knob**; or switch the ignition off and wait a few minutes.
 
 The installer checks the firmware first and changes nothing on another one. It copies its files, rebuilds the decoder from a file already on the radio and replaces the navigation program `eXpedi_CE.exe`; the original is kept as `eXpedi_CE.orig.exe`. No firmware is written. If it reports that the decoder was not found, make the official update and run it again.

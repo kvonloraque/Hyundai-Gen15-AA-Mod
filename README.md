@@ -11,8 +11,9 @@ Shows Android Auto on the original navigation screen, through the original USB p
 > ## ⚠️ Read this first
 > - **This is an experiment, not a finished product.** Every feature is experimental.
 > - **You use it at your own risk.** The author is not liable for damage to the radio, car or phone, for lost data, or for any other consequence. There is no promise that it works, not even on an identical radio.
-> - **Tested on one car:** a 2013 Hyundai i40, GEN15 radio, firmware **8.2.6**. On another radio the installer should refuse and change nothing. Do not try to get around that.
-> - **Firmware 8.2.7 has not been tested in a car.** Comparing the files on a computer showed that everything the program relies on is the same as in 8.2.6, so it should work. The same is true of **8.2.5**, the latest version for the Kia Rio and Sorento (compared using the Sorento update). A radio update removes the program; install it again afterwards.
+> - **Tested on one car only:** a 2013 Hyundai i40, GEN15 radio, firmware **8.2.6**.
+> - **It should also work on other versions and models, Kia included, whose radio software matches in the files the program relies on.** It does not look at the version number: the installer checks the radio program `Lisa.exe` (size and checksum), and the USB driver checks 91 parts of the system code. Comparing the official updates on a computer showed this holds for **8.2.5** (e.g. Kia Rio and Sorento) and **8.2.7**; neither has been tested in a car yet. On a radio that does not match, the installer refuses and changes nothing. Do not try to get around that.
+> - A radio update removes the program; install it again afterwards.
 > - **Install and test only while parked.** Do not operate the screen while driving.
 > - It replaces the factory navigation, which is then unavailable. The original file stays in the radio and can be restored.
 

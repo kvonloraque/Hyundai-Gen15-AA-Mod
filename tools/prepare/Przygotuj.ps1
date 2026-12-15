@@ -89,10 +89,10 @@ try {
     if ($folder.Count -ne 1) { Stop-Here (T 'Paczka jest niekompletna (brak folderu pliki\Hyundai1xx). Rozpakuj cały ZIP i spróbuj ponownie.' 'The package is incomplete (folder pliki\Hyundai1xx is missing). Unpack the whole ZIP and try again.') }
 
     if ($gui) {
-        $r = Say (T ("WERSJA EKSPERYMENTALNA - używasz jej na własną odpowiedzialność.`r`nDziała tylko z radiem GEN15 (LG) z wersją 8.2.6 lub 8.2.7. Sprawdzona na jednym aucie: Hyundai i40 z 2013 r., wersja 8.2.6.`r`n" +
+        $r = Say (T ("WERSJA EKSPERYMENTALNA - używasz jej na własną odpowiedzialność.`r`nDla radia GEN15 (LG), np. wersje 8.2.5, 8.2.6, 8.2.7 (instalator sam sprawdzi zgodność). Sprawdzona na jednym aucie: Hyundai i40 z 2013 r., wersja 8.2.6.`r`n" +
             "Autor nie odpowiada za uszkodzenia radia ani za działanie na innym sprzęcie.`r`n`r`nBędą potrzebne:`r`n" +
             "1. internet (pobranie jednego pliku, program poprowadzi)`r`n2. pendrive FAT32 (włóż go teraz)`r`n`r`nPliki na pendrivie zostaną. Kontynuować?") `
-            ("EXPERIMENTAL - use it at your own risk.`r`nOnly for the GEN15 (LG) radio with firmware 8.2.6 or 8.2.7. Tested on one car: a 2013 Hyundai i40, firmware 8.2.6.`r`n" +
+            ("EXPERIMENTAL - use it at your own risk.`r`nFor the GEN15 (LG) radio, e.g. firmware 8.2.5, 8.2.6, 8.2.7 (the installer checks compatibility itself). Tested on one car: a 2013 Hyundai i40, firmware 8.2.6.`r`n" +
             "The author is not liable for damage to the radio or for its work on other hardware.`r`n`r`nYou will need:`r`n" +
             "1. internet (one file, the program guides you)`r`n2. a FAT32 USB stick (plug it in now)`r`n`r`nFiles already on the stick stay. Continue?")) 'YesNo' 'Warning'
         if ($r -ne 'Yes') { exit 0 }
