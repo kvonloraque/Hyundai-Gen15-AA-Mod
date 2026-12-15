@@ -229,8 +229,8 @@ static void paint(HWND w){
 #ifdef NAV_TLO
   ui_label(dc,&b_tlo,TR(L"Tlo",L"Look"),0,FALSE);
 #endif
-  ui_label(dc,&b_fps,ctl->video_30?TR(L"Obraz: 30",L"Video: 30"):TR(L"Obraz: 60",L"Video: 60"),0,FALSE);ui_label(dc,&b_lang,TR(L"English",L"Polski"),0,FALSE);
-  {WCHAR j[24];j[0]=0;wcat(j,TR(L"Ekran: ",L"Screen: "));if(jas<0)wcat(j,TR(L"fabr.",L"std"));else{wdec(j,JAS[jas]);wcat(j,L"%");}ui_label(dc,&b_jas,j,0,FALSE);}
+  ui_label(dc,&b_fps,ctl->video_30?TR(L"Kl/s: 30",L"FPS: 30"):TR(L"Kl/s: 60",L"FPS: 60"),0,FALSE);ui_label(dc,&b_lang,TR(L"English",L"Polski"),0,FALSE);
+  {WCHAR j[24];j[0]=0;wcat(j,TR(L"Jasnosc: ",L"Backlight: "));if(jas<0)wcat(j,TR(L"fabr.",L"std"));else if(JAS[jas]>=100)wcat(j,L"max");else{wdec(j,JAS[jas]);wcat(j,L"%");}ui_label(dc,&b_jas,j,0,FALSE);}
   status_at(dc,&p_info,2);
  }else{
   ui_tile(&p_status,me,0,2);ui_tile(&b_menu,me,0,2);ui_show(dc);
