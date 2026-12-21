@@ -96,6 +96,18 @@ static BOOL to_lisa(DWORD cmd,DWORD lp){
  WCHAR s[96];s[0]=0;wcat(s,L"-> LISA 0x8321 cmd=");whex(s,cmd);wcat(s,L" lParam=");whex(s,lp);wcat(s,ok?L" ok":L" FAILED (no LISA window)");note(s);
  return ok;
 }
+/* "Hide": Lisa still takes the navigation for the screen in front, so its own buttons do not answer (user report
+ * 2026-12-20). It is told to show the screen of the source that plays now, as the factory test tool Barney does:
+ * 0x8064, (0x1B << 16) | 0x73, source -> ChangeToActiveAudio(source, screen) (analysis\ZRODLO.md, way B, car 2026-12-17).
+ * Source = byte 0 of Lisa's StatusBarSharedMemory (0 FM ... 6 AUX). Unreadable or unknown: nothing is sent. */
+static void lisa_screen(void){
+ static const volatile BYTE*sb;HWND l=lisa();DWORD s;BOOL ok;WCHAR m[80];
+ if(!sb){HANDLE h=CreateFileMappingW(INVALID_HANDLE_VALUE,0,4,0,0,L"StatusBarSharedMemory");if(h){sb=(const volatile BYTE*)MapViewOfFile(h,4,0,0,0);if(!sb)CloseHandle(h);}}
+ s=sb?sb[0]:99;
+ if(!l||s>6){m[0]=0;wcat(m,L"Hide: radio screen not asked (");wcat(m,l?L"source ":L"no LISA, source ");wdec(m,s);wcat(m,L")");note(m);return;}
+ ok=PostMessageW(l,0x8064,(0x1BUL<<16)|0x73UL,(LPARAM)s);
+ m[0]=0;wcat(m,L"Hide: LISA asked for the screen of source ");wdec(m,s);wcat(m,ok?L" ok":L" FAILED");note(m);
+}
 /* The one place that decides what is on the screen. The picture first when it has to go (the player hides itself
  * within 10 ms), our window underneath carries the menu / status text. */
 static void apply(void){
@@ -333,7 +345,7 @@ static LRESULT nav_proc(HWND w,UINT msg,WPARAM wp,LPARAM lp){
   if(inr(&b_aa,x,y))nav_show();
   else if(inr(&b_lang,x,y)){set_english(!en);note(en?L"Texts: English":L"Texts: Polish");InvalidateRect(navw,0,TRUE);}
   else if(inr(&b_ce,x,y))go_out();
-  else if(inr(&b_hide,x,y)){note(L"Hide (menu)");nav_on=FALSE;apply();}
+  else if(inr(&b_hide,x,y)){note(L"Hide (menu)");nav_on=FALSE;apply();lisa_screen();}
   else if(inr(&b_end,x,y)){note(L"End AA (menu)");ctl->cmd_end++;}
   else if(inr(&b_snd,x,y))sound_switch();
   else if(inr(&b_clk,x,y))clock_switch();

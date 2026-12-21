@@ -39,9 +39,18 @@ static BYTE buf[384000+1024],cmp[384000+1024],png_new[PNG_RAW+128];
 
 static void cat(WCHAR*d,const WCHAR*s){while(*d)d++;while((*d++=*s++)!=0);}
 static void dec(WCHAR*d,DWORD n){WCHAR r[12];DWORD i=0;do{r[i++]=(WCHAR)(L'0'+n%10);n/=10;}while(n);while(*d)d++;while(i)*d++=r[--i];*d=0;}
+static DWORD bad_at;                                                /* bitmap in work when a step failed */
+/* Own log, Tlo\tlo_log.txt (ASCII, kept under 64 KB): the launcher is closed while the files are written. */
+static void flog(const WCHAR*m){
+ WCHAR p[64];HANDLE f;char b[120];DWORD n=0,k;const WCHAR*s=m;
+ p[0]=0;cat(p,L"\\Storage Card\\HyundaiNav\\Tlo\\tlo_log.txt");
+ f=CreateFileW(p,GENERIC_WRITE,0,0,4,FILE_ATTRIBUTE_NORMAL,0);if(f==INVALID_HANDLE_VALUE)return;
+ if(GetFileSize(f,0)>65536){CloseHandle(f);f=CreateFileW(p,GENERIC_WRITE,0,0,CREATE_ALWAYS,FILE_ATTRIBUTE_NORMAL,0);if(f==INVALID_HANDLE_VALUE)return;}
+ SetFilePointer(f,0,0,2);while(*s&&n<116){b[n++]=(char)(*s<128?*s:'?');s++;}b[n++]='\r';b[n++]='\n';WriteFile(f,b,n,&k,0);FlushFileBuffers(f);CloseHandle(f);
+}
 static void say(const WCHAR*s,DWORD a){
  WCHAR m[112];DWORD i;for(i=0;i<112;i++)m[i]=0;
- m[0]=choice;m[1]=L':';m[2]=L' ';cat(m,s);dec(m,a);
+ m[0]=choice;m[1]=L':';m[2]=L' ';cat(m,s);dec(m,a);flog(m);
  for(i=0;i<112;i++)ctl->msg[i]=m[i];
  ctl->seq++;Sleep(150);                                            /* the launcher copies it to its log */
 }
@@ -179,6 +188,7 @@ static DWORD bitmaps(HANDLE bdb,BOOL write,DWORD*icons_at){
  for(;;){
   if(!get(o,at,r,4)){e=22;break;}
   i=get32(r);if(i==0xffffffffUL){*icons_at=at+4;break;}
+  bad_at=i;
   if(!get(o,at+4,r,4)||i>=COUNT_||(last&&i<=last)){e=22;break;}
   n=get32(r);
   if(!get(bdb,list[i].at,h,54)||part(i,h)!=n||54+n>list[i].size){e=23;break;}       /* never outside the place it came from */
@@ -208,13 +218,19 @@ static DWORD icons(DWORD at){
 static BOOL mark(const WCHAR*name,WCHAR c){WCHAR p[96];BYTE b=(BYTE)c;HANDLE f;BOOL ok;path(p,TLO,name);f=CreateFileW(p,GENERIC_WRITE,0,0,CREATE_ALWAYS,FILE_ATTRIBUTE_NORMAL,0);if(f==INVALID_HANDLE_VALUE)return FALSE;ok=put(f,&b,1)&&FlushFileBuffers(f);CloseHandle(f);return ok;}
 static void unmark(const WCHAR*name){WCHAR p[96];path(p,TLO,name);DeleteFileW(p);}
 static void end(DWORD e,const WCHAR*a,const WCHAR*b){
- ctl->error=e;ctl->ready=!e;if(e)say(L"FAILED, step ",e);
+ ctl->error=e;ctl->ready=!e;if(e){say(L"FAILED, step ",e);if(e>=21&&e<=26)say(L"at bitmap ",bad_at);}
  finished=TRUE;show(a,b);
 }
 #define untouched TR(L"Pliki radia sa nienaruszone. Zrob zdjecie tego ekranu.\r\n\r\nDotknij, aby zamknac.",L"The files of the radio are unchanged. Take a photo of this screen.\r\n\r\nTouch to close.")
 static void run(void){
  DWORD e,i,size,crc,at=0;HANDLE l,bdb=INVALID_HANDLE_VALUE;PROCESS_INFORMATION pi;
- ctl->error=0;ctl->ready=0;ctl->choice=choice;crc_init();
+ ctl->error=0;ctl->ready=0;ctl->choice=choice;crc_init();say(L"start, version 3.1",0);
+ /* Lisa copies the graphics library of the car's brand to System (DLL\HMC70, KMC70, HMC65, KMC65): only HMC70 (Hyundai,
+  * 7 inch) reads HMC70.bdb. Elsewhere (e.g. Kia, user report 2026-12-20) only the launcher's own background changes. */
+ if(!crc_file(L"\\Storage Card\\System\\CmnResImg.dll",0,&size,&crc)||size!=41984UL||crc!=0x6283dce7UL){
+  say(L"radio screens use other graphics (not HMC70): only the menu background, CmnResImg.dll size ",size);
+  if(choice==L'0')unmark(L"wybor.txt");else mark(L"wybor.txt",choice);
+  end(0,TR(L"Na tym radiu zmieni sie tylko tlo menu Android Auto.",L"On this radio only the background of the Android Auto menu changes."),TR(L"Ekrany radia uzywaja innych grafik (np. w Kii) i nie sa jeszcze obslugiwane.\r\nPliki radia sa nienaruszone.\r\n\r\nDotknij, aby zamknac.",L"The radio screens use other graphics (e.g. in a Kia), not supported yet.\r\nThe files of the radio are unchanged.\r\n\r\nTouch to close."));return;}
  show(TR(L"Sprawdzam pliki radia...",L"Checking the files of the radio..."),TR(L"To potrwa kilkanascie sekund.",L"This takes some ten to twenty seconds."));
  l=open_(LIST);e=0;
  if(l==INVALID_HANDLE_VALUE||GetFileSize(l,0)!=4+sizeof(list)||!get(l,0,buf,4+sizeof(list))||~crc_add(~0UL,buf,4+sizeof(list))!=LIST_CRC)e=1;

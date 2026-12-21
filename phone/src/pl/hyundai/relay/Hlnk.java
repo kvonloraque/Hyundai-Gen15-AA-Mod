@@ -23,7 +23,7 @@ public final class Hlnk {
     public static final int MAGIC = 0x4C48, VERSION = 3, DATA = 1, ACK = 2, HELLO = 3, BYE = 5;
     public static final int MODE_AA = 0, MODE_FILES = 1;
     public static final int MAX_PAYLOAD = 4000, WINDOW = 16, HDR = 16;
-    public static final long RTO_MS = 150;
+    public static final long RTO_MS = 300;     // was 150; the radio uses 300 (hlnk103.c HL_RTO): fewer useless repeats under load
 
     private final Io io;
     private final byte[] buf = new byte[65536];

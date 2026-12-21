@@ -198,7 +198,7 @@ static BOOL idle_sample(DWORD reg,DWORD pin){
 void WINAPI DiagEntry(void){
  DWORD len,i;
  len=GetModuleFileNameW(NULL,path,MAX_PATH);
- if(!len||len>=MAX_PATH||!path_valid(path,len,L"HyundaiDiag103.exe")){MessageBoxW(NULL,L"Invalid path. Use Storage Card\\Hyundai147 only.",L"Diag103 USB EXPERIMENT",MB_OK);ExitProcess(0);return;}
+ if(!len||len>=MAX_PATH||!path_valid(path,len,L"HyundaiDiag103.exe")){MessageBoxW(NULL,L"Invalid path. Use Storage Card\\Hyundai148 only.",L"Diag103 USB EXPERIMENT",MB_OK);ExitProcess(0);return;}
  dirlen=len;while(dirlen&&path[dirlen-1]!=L'\\')dirlen--;
  sibling(capture_path,L"HyundaiCapture103.dll");
  {const WCHAR*c=GetCommandLineW();if(c&&c[0]==L'c'&&c[1]==L'a'&&c[2]==L'r')car_mode=1;}

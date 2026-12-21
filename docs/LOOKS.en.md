@@ -24,6 +24,7 @@ Photos from the car: Sunset (first two), Aurora, Graphite, Christmas and Termina
 - Unlike Android Auto itself, **this add-on changes graphics files in the radio's storage**. Before the first change it saves a copy of the originals on the radio and verifies it.
 - Experimental, at your own risk. The looks and restoring the originals ("Factory") were tested **in one car**. Recovery after a power cut during writing was tested on a computer only.
 - It only works with the graphics of firmware 8.2.6 and 8.2.7; with others it refuses and changes nothing.
+- For now it changes the radio screens **only in Hyundais** (7" screen radio). A Kia radio uses other graphics, so only the background of the Android Auto menu changes and the radio's files stay untouched.
 - The reversing camera lines are not changed.
 - Do it parked, preferably with the engine running, so that the power does not drop.
 

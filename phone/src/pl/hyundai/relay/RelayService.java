@@ -42,6 +42,9 @@ public class RelayService extends Service {
     private final LinkedBlockingQueue<byte[]> toUsb = new LinkedBlockingQueue<>();
     private volatile boolean usbWriting;
     private PowerManager.WakeLock wake;
+    // the wake lock had one 4 h limit and was never renewed: on longer trips the phone could sleep mid-session
+    private static final long WAKE_MS = 4 * 3600 * 1000L, WAKE_RENEW_MS = 3600 * 1000L;
+    private long wakeAt;
 
     static String linkStats() { Hlnk l = link; return l == null ? "" : "HLNK: " + l.stats(); }
 
@@ -58,7 +61,8 @@ public class RelayService extends Service {
         usbOut = new FileOutputStream(pfd.getFileDescriptor());
         running = true;
         wake = ((PowerManager) getSystemService(POWER_SERVICE)).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "HyundaiRelay:link");
-        wake.acquire(4 * 3600 * 1000L);
+        wake.setReferenceCounted(false);   // one release() frees it; acquire(timeout) again only moves the deadline
+        wake.acquire(WAKE_MS);
         link = new Hlnk(new Hlnk.Io() {
             // never write USB on the reader/timer threads: if both ends block in a write, neither reads -> deadlock
             public void writeFrame(byte[] f) { toUsb.add(f); }
@@ -195,7 +199,14 @@ public class RelayService extends Service {
     }
 
     private void timer() {
-        try { while (running) { Thread.sleep(20); link.poll(); } } catch (Exception e) { if (running) Log.add("timer: " + e); }
+        try {
+            wakeAt = System.currentTimeMillis();
+            while (running) {
+                Thread.sleep(20); link.poll();
+                long now = System.currentTimeMillis();
+                if (now - wakeAt >= WAKE_RENEW_MS) { wakeAt = now; synchronized (this) { if (running && wake != null) wake.acquire(WAKE_MS); } }
+            }
+        } catch (Exception e) { if (running) Log.add("timer: " + e); }
     }
 
     /** New HLNK session from the radio: fresh TCP connection to the head unit server. */
@@ -274,7 +285,7 @@ public class RelayService extends Service {
         if (filesMode) { filesMode = false; toFiles.add(END); }
         toFiles.add(new byte[1]);
         try { if (pfd != null) pfd.close(); } catch (IOException ignored) { }
-        if (wake != null && wake.isHeld()) wake.release();
+        synchronized (this) { if (wake != null && wake.isHeld()) wake.release(); }   // after running = false: the timer cannot renew it again
         status = T.t("zatrzymany", "stopped");
         Log.add(T.t("Przekaznik zatrzymany. ", "The relay has stopped. ") + linkStats());
         super.onDestroy();

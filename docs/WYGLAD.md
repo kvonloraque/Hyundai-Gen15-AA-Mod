@@ -24,6 +24,7 @@ Zdjęcia z samochodu: Zachód słońca (dwa pierwsze), Zorza, Grafit, Święta i
 - **Ten dodatek zmienia pliki z grafikami w pamięci radia**, w odróżnieniu od samego Android Auto. Przed pierwszą zmianą robi w radiu kopię oryginałów i sprawdza ją.
 - To eksperyment, na własną odpowiedzialność. Wyglądy i przywracanie oryginału („Fabryczny”) zostały sprawdzone **w jednym aucie**. Powrót po zaniku zasilania w trakcie zapisu był sprawdzany tylko na komputerze.
 - Program działa tylko z grafikami z wersji 8.2.6 i 8.2.7. Przy innych odmówi i niczego nie zmieni.
+- Ekrany radia zmienia na razie **tylko w Hyundaiach** (radio z ekranem 7"). W Kii radio używa innych grafik, więc zmieni się tylko tło menu Android Auto, a pliki radia zostaną nietknięte.
 - Linii kamery cofania nie zmienia.
 - Rób to na postoju, najlepiej z włączonym silnikiem, żeby zasilanie nie zanikło.
 
