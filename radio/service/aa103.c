@@ -462,8 +462,8 @@ static void play_capture(void){
 }
 static void tln_snap(void){
  DWORD*e;
- if(tln_n>=TLN_MAX)return;
- e=tln[tln_n++];e[0]=GetTickCount()-aa_t0;e[1]=hl_tx_frames;e[2]=hl_rx_frames;e[3]=hl_retx;e[4]=hl_crc_err;e[5]=hl_ooo;e[6]=hl_full;
+ e=tln[tln_n%TLN_MAX];tln_n++;       /* ring: keeps the newest TLN_MAX snapshots (was: stopped after ~33 min) */
+ e[0]=GetTickCount()-aa_t0;e[1]=hl_tx_frames;e[2]=hl_rx_frames;e[3]=hl_retx;e[4]=hl_crc_err;e[5]=hl_ooo;e[6]=hl_full;
  e[7]=media_msgs[3];e[8]=media_msgs[4]+media_msgs[5]+media_msgs[6];e[9]=acks;e[10]=live_touch_sent;e[11]=aa_rx_bytes;e[12]=hl_send_err;e[13]=hl_busy;
  e[14]=tm_ms[TM_RECV];e[15]=tm_ms[TM_SEND];e[16]=tm_ms[TM_TLS];e[17]=tm_ms[TM_SLEEP];e[18]=live_waiting();e[19]=prio_high;
 }
@@ -546,7 +546,8 @@ static void aa_session(void){
  if(hl_mode)hl_report();
  field(L"Last video message at ms: ",vid_last_ms);field(L"Last video ACK sent at ms: ",vid_ack_ms);
  add(L"--- TIMELINE every 5 s (ms, link tx, rx, retransmits, CRC errors, out of order, stream full, video msgs, audio msgs, ACKs sent, touches, bytes received, send errors, OUT busy, then ms in receive / send / decrypt / sleep, picture bytes waiting, priority) ---\r\n");
- for(i=0;i<tln_n&&i<TLN_MAX;i++){DWORD k;for(k=0;k<20;k++){if(k)add(L" ");dec(tln[i][k]);}nl();}
+ if(tln_n>TLN_MAX)field(L"Timeline: oldest snapshots overwritten: ",tln_n-TLN_MAX);
+ for(i=tln_n>TLN_MAX?tln_n-TLN_MAX:0;i<tln_n;i++){DWORD k,*e=tln[i%TLN_MAX];for(k=0;k<20;k++){if(k)add(L" ");dec(e[k]);}nl();}
  checkpoint();
  add(L"--- LAST 16 FRAMES (channel, flags, size, stream bytes before) ---\r\n");
  for(i=fr_n>16?fr_n-16:0;i<fr_n;i++){DWORD*f=fr_log[i%16];dec(f[0]);hf(L" ",f[1]);dec(f[2]);add(L" ");dec(f[3]);nl();}
