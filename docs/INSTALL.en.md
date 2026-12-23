@@ -9,8 +9,8 @@ You need a Windows PC with internet, a FAT32 USB stick, a USB data cable and a p
 Open the system info screen in the radio's settings. The number is only a hint: the installer does not look at it, it checks the radio's files and changes nothing if they do not match.
 
 - **8.2.6:** tested in a car.
-- **8.2.7:** the files the program relies on are the same (compared on a computer); not tested in a car yet.
-- **8.2.5** (the latest e.g. for the Kia Rio and Sorento): the radio software is the same as in 8.2.6, only the navigation differs, which the program replaces anyway (compared on a computer); not tested in a car yet.
+- **8.2.7:** the files the program relies on are the same as in 8.2.6. A user reports it working (2012 i40).
+- **8.2.5** (the latest e.g. for the Kia Rio and Sorento): the radio software is the same as in 8.2.6, only the navigation differs, which the program replaces anyway. A user reports it working (2012 i40).
 - **Another 8.x version:** you may try, the installer checks the files itself. If it refuses, make the free official update (Navigation Updater, [Hyundai](https://update.hyundai.com/EU/EN/home) / [Kia](https://update.kia.com/EU/EN/home)). It also leaves the file on the radio from which the installer rebuilds the picture decoder.
 - **Anything else** (`ST.…`, `VF…`, `…EUR…`): another radio, it will not work.
 
@@ -25,7 +25,7 @@ Open the system info screen in the radio's settings. The number is only a hint: 
 
 ## 3. Prepare the phone
 
-1. Install `PrzekaznikAA_0.7.apk` (in the ZIP and on the stick). Google has switched Android Auto off on Android 10 and older.
+1. Install the `PrzekaznikAA` app (the `.apk` file is in the ZIP and on the stick). Google has switched Android Auto off on Android 10 and older.
 2. Open the app and press its first button: Android Auto's settings open.
 3. Tap **Version** several times to enable developer mode, then menu ⋮ → **Start head unit server**. Repeat this last step after every phone restart.
 4. Turn off battery saving for two apps: **AA Relay** (the app you just installed) and **Android Auto**. Otherwise the phone may close them while driving, especially with the screen off. Usually: Settings → Apps → the app → **Battery** → **Unrestricted**. Names differ between phones:

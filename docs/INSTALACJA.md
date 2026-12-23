@@ -20,8 +20,8 @@ Przeczytaj całość, zanim zaczniesz. Na komputerze zajmie to około 15 minut, 
 W ustawieniach radia otwórz ekran informacji o systemie i odczytaj wersję oprogramowania. Sam numer to tylko wskazówka: instalator nie patrzy na niego, tylko sprawdza pliki radia i przy niezgodności niczego nie zmienia.
 
 - **8.2.6:** sprawdzona w aucie. Przejdź do kroku 2.
-- **8.2.7:** pliki, od których zależy program, są takie same jak w 8.2.6 (porównane na komputerze). W aucie jeszcze niesprawdzona. Możesz przejść do kroku 2.
-- **8.2.5** (najnowsza np. dla Kii Rio i Sorento): oprogramowanie radia jest takie samo jak w 8.2.6, różni się tylko nawigacja, którą program i tak zastępuje (porównane na komputerze). W aucie jeszcze niesprawdzona. Możesz przejść do kroku 2.
+- **8.2.7:** pliki, od których zależy program, są takie same jak w 8.2.6. Działa u użytkownika (i40 z 2012 r.). Możesz przejść do kroku 2.
+- **8.2.5** (najnowsza np. dla Kii Rio i Sorento): oprogramowanie radia jest takie samo jak w 8.2.6, różni się tylko nawigacja, którą program i tak zastępuje. Działa u użytkownika (i40 z 2012 r.). Możesz przejść do kroku 2.
 - **Inna wersja 8.x:** możesz spróbować, instalator sam sprawdzi zgodność. Jeśli odmówi, zrób oficjalną, darmową aktualizację programem Navigation Updater ze strony [Hyundai](https://update.hyundai.com/EU/EN/home) lub [Kia](https://update.kia.com/EU/EN/home). Zapisze ona w radiu także plik, z którego instalator odtworzy dekoder obrazu. **Niczego z tej aktualizacji nie musisz wyciągać sam.**
 - **Inny numer** (np. zaczynający się od `ST.`, `VF` lub `EUR`): to inne radio. Program na nim nie zadziała.
 
@@ -41,7 +41,7 @@ Nikomu nie dawaj gotowego folderu z pendrive'a: jest w nim ten certyfikat z kluc
 
 Na Androidzie 10 i starszym Google wyłączyło Android Auto: telefon pokaże „Ten telefon nie obsługuje już Androida Auto”.
 
-1. Przenieś na telefon i zainstaluj `PrzekaznikAA_0.7.apk` (jest w ZIP-ie i na pendrivie). Telefon zapyta o zgodę na instalację spoza sklepu.
+1. Przenieś na telefon i zainstaluj aplikację `PrzekaznikAA` (plik `.apk` jest w ZIP-ie i na pendrivie). Telefon zapyta o zgodę na instalację spoza sklepu.
 2. Otwórz aplikację **Przekaźnik AA** i naciśnij pierwszy przycisk. Otworzą się ustawienia Android Auto.
 3. Na dole stuknij kilka razy w **Wersja**, aż włączy się tryb programisty.
 4. Menu ⋮ → **Włącz serwer radioodtwarzacza** (w innych wersjach: „Uruchom serwer jednostki głównej”, „Start head unit server”). **Po każdym restarcie telefonu trzeba to powtórzyć.**
