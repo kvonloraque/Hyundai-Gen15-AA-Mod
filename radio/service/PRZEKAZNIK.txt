@@ -1,3 +1,9 @@
-Tryb przekaznika (wersja 12): radio rozmawia z aplikacja Przekaznik AA w telefonie.
-Usun ten plik, aby wrocic do bezposredniego Android Auto (stary tryb).
+Nie usuwaj tego pliku i nie zmieniaj jego nazwy: wymaga go instalator (NavInstall).
+Android Auto w tym radiu dziala zawsze przez aplikacje Przekaznik AA w telefonie.
+Usuniecie pliku nie wlacza bezposredniego Android Auto.
+Powod: USB radia czasem gubi bajty, a Przekaznik wykrywa to i wysyla dane ponownie.
 
+Do not delete or rename this file: the installer (NavInstall) needs it.
+Android Auto on this radio always works through the Przekaznik AA phone app.
+Deleting the file does not turn on direct Android Auto.
+Reason: the radio's USB sometimes loses bytes; the app detects this and resends the data.
