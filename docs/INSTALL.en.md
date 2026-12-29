@@ -10,7 +10,8 @@ Open the system info screen in the radio's settings. The number is only a hint: 
 
 - **8.2.6:** tested in a car.
 - **8.2.7:** the files the program relies on are the same as in 8.2.6. A user reports it working (2012 i40).
-- **8.2.5** (the latest e.g. for the Kia Rio and Sorento): the radio software is the same as in 8.2.6, only the navigation differs, which the program replaces anyway. A user reports it working (2012 i40).
+- **8.2.5** (the latest e.g. for the Kia Rio and Sorento): the radio software is the same as in 8.2.6, only the navigation differs, which the program replaces anyway. Users report it working (2011 and 2012 i40).
+- **8.2.3:** one user reports it working (2013 i40).
 - **Another 8.x version:** you may try, the installer checks the files itself. If it refuses, make the free official update (Navigation Updater, [Hyundai](https://update.hyundai.com/EU/EN/home) / [Kia](https://update.kia.com/EU/EN/home)). It also leaves the file on the radio from which the installer rebuilds the picture decoder.
 - **Anything else** (`ST.…`, `VF…`, `…EUR…`): another radio, it will not work.
 
@@ -63,7 +64,7 @@ The installer checks the firmware first and changes nothing on another one. It c
 
 ## 6. First run
 
-Connect the unlocked phone, press **MAP**, and allow the app to open **always**. From then on it starts by itself and works in the background without opening a window; only a notification is shown, and tapping it opens the status screen. You can switch the phone's screen off. For music select the **Bluetooth music** source.
+Connect the unlocked phone, press **MAP**, and allow the app to open **always**. If it does not connect, try another USB cable: for one user that was the whole problem. From then on it starts by itself and works in the background without opening a window; only a notification is shown, and tapping it opens the status screen. You can switch the phone's screen off. For music select the **Bluetooth music** source.
 
 Menu: hold the top-left corner of the screen still for 2 seconds. "English" / "Polski" changes the language. "FPS: 30" / "FPS: 60" sets the frames per second; leave it at 30, which is smoother on this radio. "Backlight: std" dims the whole radio screen, all of the radio's own screens included: each press goes to 70, 50, 30, 15% and "max" (100%); after a restart the radio is back to its factory brightness. "Phone time" is for radios that no longer set their clock themselves, e.g. because of a broken GPS: it is off by default and the program leaves the clock alone; when on, the clock is set at every connection with the phone. The time zone is never changed; if the clock is wrong by whole hours, correct it in the radio's settings. "End AA and send reports" ends the session and sends the reports to the phone (`Download/HyundaiRaporty`). If the radio keeps connecting, stop the head unit server on the phone and start it again. The *Traffic* and *Navigation* buttons in the radio's settings no longer work, because they belonged to the factory navigation.
 

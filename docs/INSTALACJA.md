@@ -21,7 +21,8 @@ W ustawieniach radia otwórz ekran informacji o systemie i odczytaj wersję opro
 
 - **8.2.6:** sprawdzona w aucie. Przejdź do kroku 2.
 - **8.2.7:** pliki, od których zależy program, są takie same jak w 8.2.6. Działa u użytkownika (i40 z 2012 r.). Możesz przejść do kroku 2.
-- **8.2.5** (najnowsza np. dla Kii Rio i Sorento): oprogramowanie radia jest takie samo jak w 8.2.6, różni się tylko nawigacja, którą program i tak zastępuje. Działa u użytkownika (i40 z 2012 r.). Możesz przejść do kroku 2.
+- **8.2.5** (najnowsza np. dla Kii Rio i Sorento): oprogramowanie radia jest takie samo jak w 8.2.6, różni się tylko nawigacja, którą program i tak zastępuje. Działa u użytkowników (i40 z 2011 i 2012 r.). Możesz przejść do kroku 2.
+- **8.2.3:** jeden użytkownik zgłasza, że działa (i40 z 2013 r.).
 - **Inna wersja 8.x:** możesz spróbować, instalator sam sprawdzi zgodność. Jeśli odmówi, zrób oficjalną, darmową aktualizację programem Navigation Updater ze strony [Hyundai](https://update.hyundai.com/EU/EN/home) lub [Kia](https://update.kia.com/EU/EN/home). Zapisze ona w radiu także plik, z którego instalator odtworzy dekoder obrazu. **Niczego z tej aktualizacji nie musisz wyciągać sam.**
 - **Inny numer** (np. zaczynający się od `ST.`, `VF` lub `EUR`): to inne radio. Program na nim nie zadziała.
 
@@ -109,7 +110,7 @@ Gdy Android Auto już działa, możesz zmienić tła i kolory fabrycznych ekran�
 
 ## Gdy coś nie działa
 
-- **„Podlacz telefon”, a telefon jest podłączony:** odepnij go, odblokuj i podłącz ponownie. Sprawdź, czy kabel przesyła dane.
+- **„Podlacz telefon”, a telefon jest podłączony:** odepnij go, odblokuj i podłącz ponownie. Sprawdź, czy kabel przesyła dane, i spróbuj innego: u jednego użytkownika pomogła sama zmiana kabla.
 - **Długo „Lacze...”:** włącz w Android Auto serwer radioodtwarzacza (punkt 3.4). Jeśli jest włączony, zatrzymaj go i włącz ponownie, bo potrafi się zawiesić.
 - **Nie słychać muzyki:** wybierz źródło muzyka Bluetooth.
 - **Obraz stoi, radio nie reaguje:** zrestartuj radio jak w punkcie 5.4.

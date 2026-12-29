@@ -12,7 +12,7 @@ Program, który wyświetla Android Auto na oryginalnym ekranie radia z nawigacj�
 > - **To eksperyment, a nie gotowy produkt.** Wszystkie funkcje są eksperymentalne.
 > - **Używasz go na własną odpowiedzialność.** Autor nie odpowiada za uszkodzenie radia, auta lub telefonu, utratę danych ani za żadne inne skutki. Nie ma gwarancji, że program zadziała, także na takim samym radiu.
 > - **Autor sprawdził go na jednym aucie:** Hyundai i40 z 2013 roku, radio GEN15 z oprogramowaniem **8.2.6**. Użytkownicy zgłaszają, że działa także w innych autach (zobacz [Na jakich autach](#na-jakich-autach)).
-> - **Powinien działać także na innych wersjach i modelach, również Kii, jeśli pliki radia, od których zależy, są zgodne.** Program nie patrzy na numer wersji: instalator sprawdza program radia `Lisa.exe` (rozmiar i sumę kontrolną), a sterownik USB sumy kontrolne 91 fragmentów kodu systemu. Porównanie oficjalnych aktualizacji na komputerze pokazało, że tak jest w wersjach **8.2.5** (np. Kia Rio i Sorento) i **8.2.7**. Użytkownicy uruchomili go już na obu. Przy niezgodnym radiu instalator odmówi i niczego nie zmieni. Nie próbuj tego obchodzić.
+> - **Powinien działać także na innych wersjach i modelach, również Kii, jeśli pliki radia, od których zależy, są zgodne.** Program nie patrzy na numer wersji: instalator sprawdza program radia `Lisa.exe` (rozmiar i sumę kontrolną), a sterownik USB sumy kontrolne 91 fragmentów kodu systemu. Porównanie oficjalnych aktualizacji na komputerze pokazało, że tak jest w wersjach **8.2.5** (np. Kia Rio i Sorento) i **8.2.7**. Użytkownicy uruchomili go już na obu, a jeden zgłasza, że działa na **8.2.3**. Przy niezgodnym radiu instalator odmówi i niczego nie zmieni. Nie próbuj tego obchodzić.
 > - Aktualizacja radia usuwa program i trzeba go potem zainstalować ponownie.
 > - **Instaluj i testuj tylko na postoju.** W czasie jazdy nie obsługuj ekranu.
 > - Podmieniana jest fabryczna nawigacja, więc przestaje być dostępna. Jej plik zostaje w radiu i można go przywrócić.
@@ -36,7 +36,8 @@ Program, który wyświetla Android Auto na oryginalnym ekranie radia z nawigacj�
 - tylko po kablu, tylko telefony z **Androidem 11 lub nowszym** (wymaganie Google od listopada 2026); **iPhone i CarPlay nie są obsługiwane**
 - w Android Auto trzeba włączyć tryb dewelopera, a po każdym restarcie telefonu włączyć w nim serwer (jedno dotknięcie w menu)
 - czuć lekkie opóźnienie dotyku
-- dźwięk może czasem przeskoczyć
+- dźwięk może czasem przeskoczyć; użytkownicy zgłaszają, że muzyka potrafi się rwać, głównie gdy mapa się przesuwa ([#7](https://github.com/kvonloraque/Hyundai-Gen15-AA-Mod/issues/7), [#10](https://github.com/kvonloraque/Hyundai-Gen15-AA-Mod/issues/10)); u jednego z nich w 0.7.2 jest lepiej
+- Android Auto zostaje w jasnym motywie także w nocy
 - obraz ma 30 klatek na sekundę; w menu można wybrać 60, ale na tym radiu jest to mniej płynne
 - najdłuższa dotychczasowa sesja w aucie trwała ok. 20 minut (z tą wersją 12), więc długie trasy nie są jeszcze sprawdzone
 
@@ -46,7 +47,7 @@ Oficjalna aktualizacja Hyundai i Kia wgrywa to samo oprogramowanie radia **GEN15
 
 | Auto | Roczniki | Najnowsza wersja | Stan |
 |---|---|---|---|
-| **Hyundai i40** | 2011–2014 | 8.2.7 | działa na 8.2.6 (auto z 2013 r.), u użytkowników: 8.2.5 i 8.2.7 (auta z 2012 r.) |
+| **Hyundai i40** | 2011–2014 | 8.2.7 | działa na 8.2.6 (auto z 2013 r.), u użytkowników: 8.2.3 (2013), 8.2.5 (2011, 2012), 8.2.6 (2013, 2014) i 8.2.7 (2012) |
 | Hyundai i30 | 2011–2017 | 8.2.7 | niesprawdzone |
 | Hyundai Veloster | 2011–2017 | 8.2.7 | niesprawdzone |
 | Hyundai Santa Fe | 2012–2014 | 8.2.6 | niesprawdzone |
@@ -54,22 +55,22 @@ Oficjalna aktualizacja Hyundai i Kia wgrywa to samo oprogramowanie radia **GEN15
 | Hyundai ix35 Fuel Cell | 2013–2018 | 8.2.7 | niesprawdzone |
 | Kia Carens | 2012–2016 | 8.2.7 | niesprawdzone |
 | Kia Sportage | 2014–2015 | 8.2.7 | niesprawdzone |
-| **Kia Ceed** | 2012–2015 | 8.2.6 | działa na 8.2.6 (u użytkowników, auta z 2013 r.); wygląd jeszcze nie zmienia ekranów Kii |
+| **Kia Ceed** | 2012–2015 | 8.2.6 | działa na 8.2.6 (u użytkowników, auta z 2013, 2014 i 2015 r.); wygląd jeszcze nie zmienia ekranów Kii |
 | Kia Optima | 2011–2015 | 8.2.6 | niesprawdzone |
 | Kia Rio | 2012–2014 | 8.2.5 | niesprawdzone; w 8.2.5 oprogramowanie radia jest takie samo jak w 8.2.6 (porównane na komputerze) |
 | Kia Sorento | 2012–2014 | 8.2.5 | niesprawdzone; w 8.2.5 oprogramowanie radia jest takie samo jak w 8.2.6 (porównane na komputerze) |
 
 Lista powstała z porównania plików aktualizacji 8.2.7 ze stronami [Hyundai](https://update.hyundai.com/EU/EN/updateNoticeView/software-version) i [Kia](https://update.kia.com/EU/EN/updateNoticeView/software-version) (grudzień 2026). W jednym modelu mogły być montowane różne radia, dlatego instalator sam sprawdza oprogramowanie i przy innym niczego nie zmienia.
 
-**Nie zadziała** na Hyundai ix20 i innych radiach GEN10 (mimo tego samego numeru wersji) ani na nowszych systemach, np. w i40 z numerem wersji zaczynającym się od `ST.VF` lub `VF`.
+**Nie zadziała** na Hyundai ix20 i innych radiach GEN10 (Gen 1.0) ani na nowszych systemach, np. w i40 z numerem wersji zaczynającym się od `ST.VF` lub `VF`. Jedna oficjalna aktualizacja zawiera oprogramowanie obu radii, GEN10 i GEN15, z tym samym numerem wersji, więc sam numer nie mówi, które radio masz. Pliki GEN10 mają inny główny program i inny sterownik USB, a instalator na takim radiu odmówi.
 
 Masz auto z listy i udało się (albo nie)? Napisz w zgłoszeniu.
 
 ## Czego potrzebujesz
 
-1. Auta z fabryczną nawigacją, radiem **GEN15** i oprogramowaniem **8.2.5**, **8.2.6** lub **8.2.7** (ekran informacji o systemie w ustawieniach radia).
+1. Auta z fabryczną nawigacją, radiem **GEN15** i oprogramowaniem **8.2.5**, **8.2.6** lub **8.2.7** (ekran informacji o systemie w ustawieniach radia); jeden użytkownik zgłasza, że działa też na 8.2.3.
 2. Komputera z Windows i pendrive'a (FAT32).
-3. Telefonu z Androidem 11 lub nowszym i kabla USB.
+3. Telefonu z Androidem 11 lub nowszym i kabla USB do przesyłania danych. Gdy nie łączy, najpierw spróbuj innego kabla.
 4. Około 30 minut.
 
 **Jednego pliku nie możemy dołączyć**, bo nie należy do nas: certyfikatu, którego wymaga Android Auto. `Przygotuj.bat` otworzy stronę publicznego projektu, na której on jest, a po jednym kliknięciu sam go znajdzie ([szczegóły](docs/INSTALACJA.md#certyfikat)). Dekoder obrazu instalator bierze z Twojego radia, więc nie trzeba rozpakowywać żadnych aktualizacji. Instrukcja opisuje też [wejście do Windows CE](docs/INSTALACJA.md#windows-ce).
