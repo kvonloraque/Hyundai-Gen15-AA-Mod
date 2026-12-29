@@ -38,7 +38,7 @@ Shows Android Auto on the original navigation screen, through the original USB p
 - slight touch lag and occasional audio skips; users report that music can stutter, mostly while the map is moving ([#7](https://github.com/kvonloraque/Hyundai-Gen15-AA-Mod/issues/7), [#10](https://github.com/kvonloraque/Hyundai-Gen15-AA-Mod/issues/10)); for one of them it got better with 0.7.2
 - Android Auto stays in its day theme, also at night
 - the picture runs at 30 frames per second (60 can be chosen in the menu, but is less smooth on this radio)
-- the longest session measured by the author was about 20 minutes (12 with this version); one user reports a longer trip without trouble, but long drives are still little tested
+- the longest session measured by the author was about 20 minutes (12 with this version); users report longer trips, one of them a first hour without a single disconnect, but long drives are still little tested
 
 ## Which cars
 
@@ -47,14 +47,14 @@ The official Hyundai and Kia update puts the same **GEN15** radio software on se
 | Car | Model years | Latest version | Status |
 |---|---|---|---|
 | **Hyundai i40** | 2011–2014 | 8.2.7 | works on 8.2.6 (2013 car), users: 8.2.3 (2013), 8.2.5 (2011, 2012), 8.2.6 (2013, 2014) and 8.2.7 (2012) |
-| Hyundai i30 | 2011–2017 | 8.2.7 | untested |
+| **Hyundai i30** | 2011–2017 | 8.2.7 | works on 8.2.7 (one user, 2016 car) |
 | Hyundai Veloster | 2011–2017 | 8.2.7 | untested |
 | Hyundai Santa Fe | 2012–2014 | 8.2.6 | untested |
 | Hyundai ix35 | 2013–2015 | 8.2.6 | untested |
 | Hyundai ix35 Fuel Cell | 2013–2018 | 8.2.7 | untested |
 | Kia Carens | 2012–2016 | 8.2.7 | untested |
 | Kia Sportage | 2014–2015 | 8.2.7 | untested |
-| **Kia Ceed** | 2012–2015 | 8.2.6 | works on 8.2.6 (users, 2013, 2014 and 2015 cars); the looks do not change Kia's screens yet |
+| **Kia Ceed** | 2012–2015 | 8.2.6 | works on 8.2.6 (users, 2013, 2014 and 2015 cars); some facelifted 2015 cars have another radio (its settings show a Wi-Fi tile, among others), where it will not work; the looks do not change Kia's screens yet |
 | Kia Optima | 2011–2015 | 8.2.6 | untested |
 | Kia Rio | 2012–2014 | 8.2.5 | untested; 8.2.5 has the same radio software as 8.2.6 (compared on a computer) |
 | Kia Sorento | 2012–2014 | 8.2.5 | untested; 8.2.5 has the same radio software as 8.2.6 (compared on a computer) |
@@ -63,7 +63,7 @@ The list comes from comparing the files of update 8.2.7 with the update pages of
 
 **It will not work** on the Hyundai ix20 and other GEN10 (Gen 1.0) radios, nor on newer systems, e.g. an i40 whose version starts with `ST.VF` or `VF`. One official update contains the software of both GEN10 and GEN15, with the same version number, so the number alone does not tell which radio you have. The GEN10 files have another main program and another USB driver, and the installer refuses there.
 
-**Phones** users report it working with: Samsung S26, Samsung S24 Ultra and Xiaomi Mi 10T Pro (Android 12). Both Samsungs stutter at times.
+**Phones** users report it working with: Samsung S24 Ultra, S25 Ultra and S26, POCO F8 Ultra and Xiaomi Mi 10T Pro (Android 12). The S24 Ultra and S26 stutter at times, and the POCO F8 Ultra sometimes disconnects (possibly the cable). The author uses a POCO F9 Ultra (Android 16).
 
 Tried it on a car from the list? Please open an issue, whether it worked or not.
 

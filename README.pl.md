@@ -39,7 +39,7 @@ Program, który wyświetla Android Auto na oryginalnym ekranie radia z nawigacj�
 - dźwięk może czasem przeskoczyć; użytkownicy zgłaszają, że muzyka potrafi się rwać, głównie gdy mapa się przesuwa ([#7](https://github.com/kvonloraque/Hyundai-Gen15-AA-Mod/issues/7), [#10](https://github.com/kvonloraque/Hyundai-Gen15-AA-Mod/issues/10)); u jednego z nich w 0.7.2 jest lepiej
 - Android Auto zostaje w jasnym motywie także w nocy
 - obraz ma 30 klatek na sekundę; w menu można wybrać 60, ale na tym radiu jest to mniej płynne
-- najdłuższa sesja zmierzona przez autora trwała ok. 20 minut (z tą wersją 12); jeden użytkownik pisze o dłuższej trasie bez kłopotów, ale długie trasy są nadal mało sprawdzone
+- najdłuższa sesja zmierzona przez autora trwała ok. 20 minut (z tą wersją 12); użytkownicy piszą o dłuższych trasach, jeden o pierwszej godzinie jazdy bez rozłączenia, ale długie trasy są nadal mało sprawdzone
 
 ## Na jakich autach
 
@@ -48,14 +48,14 @@ Oficjalna aktualizacja Hyundai i Kia wgrywa to samo oprogramowanie radia **GEN15
 | Auto | Roczniki | Najnowsza wersja | Stan |
 |---|---|---|---|
 | **Hyundai i40** | 2011–2014 | 8.2.7 | działa na 8.2.6 (auto z 2013 r.), u użytkowników: 8.2.3 (2013), 8.2.5 (2011, 2012), 8.2.6 (2013, 2014) i 8.2.7 (2012) |
-| Hyundai i30 | 2011–2017 | 8.2.7 | niesprawdzone |
+| **Hyundai i30** | 2011–2017 | 8.2.7 | działa na 8.2.7 (u użytkownika, auto z 2016 r.) |
 | Hyundai Veloster | 2011–2017 | 8.2.7 | niesprawdzone |
 | Hyundai Santa Fe | 2012–2014 | 8.2.6 | niesprawdzone |
 | Hyundai ix35 | 2013–2015 | 8.2.6 | niesprawdzone |
 | Hyundai ix35 Fuel Cell | 2013–2018 | 8.2.7 | niesprawdzone |
 | Kia Carens | 2012–2016 | 8.2.7 | niesprawdzone |
 | Kia Sportage | 2014–2015 | 8.2.7 | niesprawdzone |
-| **Kia Ceed** | 2012–2015 | 8.2.6 | działa na 8.2.6 (u użytkowników, auta z 2013, 2014 i 2015 r.); wygląd jeszcze nie zmienia ekranów Kii |
+| **Kia Ceed** | 2012–2015 | 8.2.6 | działa na 8.2.6 (u użytkowników, auta z 2013, 2014 i 2015 r.); część aut z 2015 r. po liftingu ma inne radio (w ustawieniach jest m.in. kafelek Wi-Fi) i na nim nie zadziała; wygląd jeszcze nie zmienia ekranów Kii |
 | Kia Optima | 2011–2015 | 8.2.6 | niesprawdzone |
 | Kia Rio | 2012–2014 | 8.2.5 | niesprawdzone; w 8.2.5 oprogramowanie radia jest takie samo jak w 8.2.6 (porównane na komputerze) |
 | Kia Sorento | 2012–2014 | 8.2.5 | niesprawdzone; w 8.2.5 oprogramowanie radia jest takie samo jak w 8.2.6 (porównane na komputerze) |
@@ -64,7 +64,7 @@ Lista powstała z porównania plików aktualizacji 8.2.7 ze stronami [Hyundai](h
 
 **Nie zadziała** na Hyundai ix20 i innych radiach GEN10 (Gen 1.0) ani na nowszych systemach, np. w i40 z numerem wersji zaczynającym się od `ST.VF` lub `VF`. Jedna oficjalna aktualizacja zawiera oprogramowanie obu radii, GEN10 i GEN15, z tym samym numerem wersji, więc sam numer nie mówi, które radio masz. Pliki GEN10 mają inny główny program i inny sterownik USB, a instalator na takim radiu odmówi.
 
-**Telefony**, na których użytkownicy zgłosili działanie: Samsung S26, Samsung S24 Ultra i Xiaomi Mi 10T Pro (Android 12). Na obu Samsungach zdarzają się przycięcia.
+**Telefony**, na których użytkownicy zgłosili działanie: Samsung S24 Ultra, S25 Ultra i S26, POCO F8 Ultra oraz Xiaomi Mi 10T Pro (Android 12). Na S24 Ultra i S26 zdarzają się przycięcia, a na POCO F8 Ultra rozłączenia (możliwe, że przez kabel). Autor używa POCO F9 Ultra (Android 16).
 
 Masz auto z listy i udało się (albo nie)? Napisz w zgłoszeniu.
 
