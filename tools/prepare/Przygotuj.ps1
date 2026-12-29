@@ -18,7 +18,7 @@ function Say([string]$text, [string]$buttons = 'OK', [string]$icon = 'Informatio
     Write-Host $text; return 'Yes'
 }
 function Stop-Here([string]$text) { [void](Say $text 'OK' 'Error'); exit 1 }
-if (-not (Test-Path -LiteralPath $files -PathType Container)) { Stop-Here (T 'Brak folderu pliki obok tego programu. Najpierw rozpakuj cały ZIP (prawy przycisk na pliku ZIP, Wyodrębnij wszystkie), potem uruchom Przygotuj.bat z rozpakowanego folderu.' 'The folder pliki is missing next to this program. Unpack the whole ZIP first (right-click the ZIP file, Extract All), then run Przygotuj.bat from the unpacked folder.') }
+if (-not (Test-Path -LiteralPath $files -PathType Container)) { Stop-Here (T "Obok tego programu nie ma folderu pliki: to kod źródłowy albo niepełna paczka.`r`n`r`nPobierz AndroidAuto-i40-v...zip (nie `"Source code`" i nie `"Download ZIP`") ze strony:`r`nhttps://github.com/kvonloraque/Hyundai-Gen15-AA-Mod/releases/latest`r`n`r`nRozpakuj cały ZIP i uruchom Przygotuj.bat z rozpakowanego folderu." "The folder pliki is missing next to this program: this is the source code or an incomplete package.`r`n`r`nDownload AndroidAuto-i40-v...zip (not `"Source code`" and not `"Download ZIP`") from:`r`nhttps://github.com/kvonloraque/Hyundai-Gen15-AA-Mod/releases/latest`r`n`r`nUnpack the whole ZIP and run Przygotuj.bat from the unpacked folder.") }
 
 $page = 'https://github.com/f1xpl/aasdk/blob/master/src/Messenger/Cryptor.cpp'
 function Get-Downloads { try { return (New-Object -ComObject Shell.Application).Namespace('shell:Downloads').Self.Path } catch { return (Join-Path $env:USERPROFILE 'Downloads') } }
@@ -90,10 +90,10 @@ try {
     if ($folder.Count -ne 1) { Stop-Here (T 'Paczka jest niekompletna (brak folderu pliki\Hyundai1xx). Rozpakuj cały ZIP i spróbuj ponownie.' 'The package is incomplete (folder pliki\Hyundai1xx is missing). Unpack the whole ZIP and try again.') }
 
     if ($gui) {
-        $r = Say (T ("WERSJA EKSPERYMENTALNA - używasz jej na własną odpowiedzialność.`r`nDla radia GEN15 (LG), np. wersje 8.2.5, 8.2.6, 8.2.7 (instalator sam sprawdzi zgodność). Sprawdzona na jednym aucie: Hyundai i40 z 2013 r., wersja 8.2.6.`r`n" +
+        $r = Say (T ("WERSJA EKSPERYMENTALNA - używasz jej na własną odpowiedzialność.`r`nDla radia GEN15 (LG), np. wersja systemu 8.2.5, 8.2.6, 8.2.7 (instalator sam sprawdzi zgodność). Autor sprawdził ją na jednym aucie: Hyundai i40 z 2013 r., wersja systemu 8.2.6.`r`n" +
             "Autor nie odpowiada za uszkodzenia radia ani za działanie na innym sprzęcie.`r`n`r`nBędą potrzebne:`r`n" +
             "1. internet (pobranie jednego pliku, program poprowadzi)`r`n2. pendrive FAT32 (włóż go teraz)`r`n`r`nPliki na pendrivie zostaną. Kontynuować?") `
-            ("EXPERIMENTAL - use it at your own risk.`r`nFor the GEN15 (LG) radio, e.g. firmware 8.2.5, 8.2.6, 8.2.7 (the installer checks compatibility itself). Tested on one car: a 2013 Hyundai i40, firmware 8.2.6.`r`n" +
+            ("EXPERIMENTAL - use it at your own risk.`r`nFor the GEN15 (LG) radio, e.g. system version 8.2.5, 8.2.6, 8.2.7 (the installer checks compatibility itself). Tested by the author on one car: a 2013 Hyundai i40, system version 8.2.6.`r`n" +
             "The author is not liable for damage to the radio or for its work on other hardware.`r`n`r`nYou will need:`r`n" +
             "1. internet (one file, the program guides you)`r`n2. a FAT32 USB stick (plug it in now)`r`n`r`nFiles already on the stick stay. Continue?")) 'YesNo' 'Warning'
         if ($r -ne 'Yes') { exit 0 }

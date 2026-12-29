@@ -3,7 +3,7 @@ name: Works / does not work (Działa / nie działa)
 about: Installation result or a problem (EN / PL)
 ---
 **Car: model, year, country / Auto: model, rocznik, kraj:**
-**Radio software version / Wersja oprogramowania radia:**
+**Radio: "System version" (e.g. 8.2.6), not "Firmware version" / Radio: „Wersja systemu” (np. 8.2.6), nie „Wersja firmware”:**
 **Phone and Android version / Telefon i wersja Androida:**
 **What happens / Co się dzieje:**
 **Step where it stopped / Krok, na którym się zatrzymało:**

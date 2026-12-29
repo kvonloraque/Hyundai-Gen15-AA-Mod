@@ -1,10 +1,10 @@
 # Instalacja krok po kroku
 
-**Eksperyment, na własną odpowiedzialność. Tylko radio GEN15 z wersją 8.2.5, 8.2.6 lub 8.2.7. Tylko na postoju.**
+**Eksperyment, na własną odpowiedzialność. Tylko radio GEN15 z wersją systemu 8.2.5, 8.2.6 lub 8.2.7. Tylko na postoju.**
 
 Przeczytaj całość, zanim zaczniesz. Na komputerze zajmie to około 15 minut, w aucie 10–15. Nie musisz niczego rozpakowywać, programować ani szukać haseł do plików: robią to programy z paczki.
 
-**Przygotuj:** komputer z Windows i internetem, pendrive (FAT32), kabel USB do telefonu i telefon z **Androidem 11 lub nowszym**.
+**Przygotuj:** komputer z Windows i internetem, pendrive (FAT32), telefon z **Androidem 11 lub nowszym** i kabel USB do przesyłania danych, najlepiej dwa różne na próbę.
 
 | Krok | Gdzie | Co |
 |---|---|---|
@@ -17,19 +17,22 @@ Przeczytaj całość, zanim zaczniesz. Na komputerze zajmie to około 15 minut, 
 
 ## 1. Sprawdź wersję radia
 
-W ustawieniach radia otwórz ekran informacji o systemie i odczytaj wersję oprogramowania. Sam numer to tylko wskazówka: instalator nie patrzy na niego, tylko sprawdza pliki radia i przy niezgodności niczego nie zmienia.
+W ustawieniach radia otwórz ekran informacji o systemie i odczytaj pozycję **„Wersja systemu”** (np. 8.2.6). Sam numer to tylko wskazówka: instalator nie patrzy na niego, tylko sprawdza pliki radia i przy niezgodności niczego nie zmienia.
+
+**Nie pomyl dwóch numerów.** Na tym samym ekranie jest „Wersja firmware”, np. 5.6.7_VF_WA. To coś innego: ten sam numer mają radia z różnymi wersjami systemu, więc nic nie mówi o zgodności. Litery VF w tym numerze są normalne.
 
 - **8.2.6:** sprawdzona w aucie. Przejdź do kroku 2.
-- **8.2.7:** pliki, od których zależy program, są takie same jak w 8.2.6. Działa u użytkownika (i40 z 2012 r.). Możesz przejść do kroku 2.
+- **8.2.7:** pliki, od których zależy program, są takie same jak w 8.2.6. Działa u kilku użytkowników (m.in. i40 z 2012 r.). Możesz przejść do kroku 2.
 - **8.2.5** (najnowsza np. dla Kii Rio i Sorento): oprogramowanie radia jest takie samo jak w 8.2.6, różni się tylko nawigacja, którą program i tak zastępuje. Działa u użytkowników (i40 z 2011 i 2012 r.). Możesz przejść do kroku 2.
 - **8.2.3:** jeden użytkownik zgłasza, że działa (i40 z 2013 r.).
-- **Inna wersja 8.x:** możesz spróbować, instalator sam sprawdzi zgodność. Jeśli odmówi, zrób oficjalną, darmową aktualizację programem Navigation Updater ze strony [Hyundai](https://update.hyundai.com/EU/EN/home) lub [Kia](https://update.kia.com/EU/EN/home). Zapisze ona w radiu także plik, z którego instalator odtworzy dekoder obrazu. **Niczego z tej aktualizacji nie musisz wyciągać sam.**
-- **Inny numer** (np. zaczynający się od `ST.`, `VF` lub `EUR`): to inne radio. Program na nim nie zadziała.
+- **Inna wersja 8.x:** możesz spróbować, instalator sam sprawdzi zgodność. Jeśli odmówi, zrób oficjalną, darmową aktualizację programem Navigation Updater ze strony [Hyundai](https://update.hyundai.com/EU/EN/home) lub [Kia](https://update.kia.com/EU/EN/home). Zapisze ona w radiu także plik, z którego instalator odtworzy dekoder obrazu. **Niczego z tej aktualizacji nie musisz wyciągać sam.** Jeden użytkownik przeszedł tak z 8.2.2 na 8.2.7 i program u niego działa.
+- **Wersja 7.x lub starsza:** nikt nie zgłosił jeszcze, że na niej działa. Najpierw zrób oficjalną aktualizację, jak wyżej.
+- **„Wersja systemu” innego rodzaju** (np. zaczynająca się od `ST.`, `VF` lub `EUR`): to inne radio. Program na nim nie zadziała.
 
 <a id="certyfikat"></a>
 ## 2. Przygotuj pendrive na komputerze
 
-1. Pobierz ZIP z zakładki **Releases** i rozpakuj go w całości (prawy przycisk → Wyodrębnij wszystkie).
+1. Pobierz plik `AndroidAuto-i40-v….zip` z zakładki [**Releases**](https://github.com/kvonloraque/Hyundai-Gen15-AA-Mod/releases/latest) i rozpakuj go w całości (prawy przycisk → Wyodrębnij wszystkie). Nie pobieraj „Code → Download ZIP” ani „Source code”: tam jest sam kod, bez gotowych programów, i `Przygotuj.bat` stamtąd nie zadziała.
 2. Włóż pendrive i kliknij dwa razy `Przygotuj.bat`. Windows może ostrzec, że plik pochodzi z internetu.
 3. Program otworzy stronę z jednym brakującym plikiem. Na stronie, nad kodem po prawej, kliknij ikonę **strzałki w dół** (Download raw file). Okno programu samo znajdzie pobrany plik.
 4. Potwierdź pendrive. Na końcu pojawi się „Gotowe”, a na pendrivie będzie folder `AndroidAuto`. Innych plików program nie usuwa.
@@ -110,13 +113,15 @@ Gdy Android Auto już działa, możesz zmienić tła i kolory fabrycznych ekran�
 
 ## Gdy coś nie działa
 
-- **„Podlacz telefon”, a telefon jest podłączony:** odepnij go, odblokuj i podłącz ponownie. Sprawdź, czy kabel przesyła dane, i spróbuj innego: u jednego użytkownika pomogła sama zmiana kabla.
+- **Rozłącza się, długo się łączy albo obraz i dźwięk się przycinają:** najpierw zmień kabel. To najczęstsza przyczyna: kilku użytkownikom pomogła sama jego wymiana, a jedna osoba sprawdziła pięć kabli i dobrze działał tylko jeden. To, że telefon się ładuje, nie znaczy, że kabel jest dobry. Kabel z magnetyczną końcówką też potrafi zrywać połączenie. Jeśli rwie się tylko muzyka, głównie gdy mapa się przesuwa, to znane ograniczenie ([#7](https://github.com/kvonloraque/Hyundai-Gen15-AA-Mod/issues/7), [#10](https://github.com/kvonloraque/Hyundai-Gen15-AA-Mod/issues/10)). Gdy inny kabel nie pomaga, załóż zgłoszenie z raportem.
+- **„Podlacz telefon”, a telefon jest podłączony:** odepnij go, odblokuj i podłącz ponownie. Jeśli to nie pomoże, spróbuj innego kabla, bo niektóre tylko ładują.
 - **Długo „Lacze...”:** włącz w Android Auto serwer radioodtwarzacza (punkt 3.4). Jeśli jest włączony, zatrzymaj go i włącz ponownie, bo potrafi się zawiesić.
 - **Nie słychać muzyki:** wybierz źródło muzyka Bluetooth.
 - **Obraz stoi, radio nie reaguje:** zrestartuj radio jak w punkcie 5.4.
 - **Telefon rozłącza się po zgaszeniu ekranu:** wyłącz oszczędzanie baterii dla Przekaźnika AA i Android Auto (punkt 3.5).
 - **`Program radia Lisa.exe jest inny niz w sprawdzonej wersji`** (w starszych wersjach instalatora: `This is NOT a GEN15 radio with firmware 8.2.6`): oprogramowanie Twojego radia nie jest zgodne. Niczego nie zmieniono. Jeśli masz wersję starszą niż najnowsza dla Twojego auta, zrób oficjalną aktualizację i spróbuj ponownie. Wyślij `NavInstall-report.txt` w zgłoszeniu.
 - **`Nie znaleziono dekodera obrazu w radiu`:** w radiu nie ma pliku, który zostawia oficjalna aktualizacja. Zrób aktualizację programem Navigation Updater, a potem uruchom instalator jeszcze raz. Niczego nie trzeba rozpakowywać.
+- **`Przygotuj.bat` pisze, że nie ma folderu `pliki`** (dawniej: `Cannot find path …\tools\prepare\pliki`): masz kod źródłowy zamiast paczki. Pobierz `AndroidAuto-i40-v….zip` z [Releases](https://github.com/kvonloraque/Hyundai-Gen15-AA-Mod/releases/latest).
 - **`Przygotuj.bat` nie widzi pobranego pliku:** sprawdź, czy przeglądarka zapisała `Cryptor.cpp` w folderze Pobrane, albo użyj przycisku „Mam już plik, wskażę go”.
 
 ## Aktualizacja radia po instalacji

@@ -11,7 +11,7 @@ Shows Android Auto on the original navigation screen, through the original USB p
 > ## ⚠️ Read this first
 > - **This is an experiment, not a finished product.** Every feature is experimental.
 > - **You use it at your own risk.** The author is not liable for damage to the radio, car or phone, for lost data, or for any other consequence. There is no promise that it works, not even on an identical radio.
-> - **Tested by the author on one car:** a 2013 Hyundai i40, GEN15 radio, firmware **8.2.6**. Users report it working on more cars (see [Which cars](#which-cars)).
+> - **Tested by the author on one car:** a 2013 Hyundai i40, GEN15 radio, system version **8.2.6**. Users report it working on more cars (see [Which cars](#which-cars)).
 > - **It should also work on other versions and models, Kia included, whose radio software matches in the files the program relies on.** It does not look at the version number: the installer checks the radio program `Lisa.exe` (size and checksum), and the USB driver checks 91 parts of the system code. Comparing the official updates on a computer showed this holds for **8.2.5** (e.g. Kia Rio and Sorento) and **8.2.7**; users have since run it on both, and one reports it working on **8.2.3**. On a radio that does not match, the installer refuses and changes nothing. Do not try to get around that.
 > - A radio update removes the program; install it again afterwards.
 > - **Install and test only while parked.** Do not operate the screen while driving.
@@ -38,7 +38,7 @@ Shows Android Auto on the original navigation screen, through the original USB p
 - slight touch lag and occasional audio skips; users report that music can stutter, mostly while the map is moving ([#7](https://github.com/kvonloraque/Hyundai-Gen15-AA-Mod/issues/7), [#10](https://github.com/kvonloraque/Hyundai-Gen15-AA-Mod/issues/10)); for one of them it got better with 0.7.2
 - Android Auto stays in its day theme, also at night
 - the picture runs at 30 frames per second (60 can be chosen in the menu, but is less smooth on this radio)
-- the longest session in a car so far was about 20 minutes (12 with this version), so long drives are not tested yet
+- the longest session measured by the author was about 20 minutes (12 with this version); one user reports a longer trip without trouble, but long drives are still little tested
 
 ## Which cars
 
@@ -63,13 +63,15 @@ The list comes from comparing the files of update 8.2.7 with the update pages of
 
 **It will not work** on the Hyundai ix20 and other GEN10 (Gen 1.0) radios, nor on newer systems, e.g. an i40 whose version starts with `ST.VF` or `VF`. One official update contains the software of both GEN10 and GEN15, with the same version number, so the number alone does not tell which radio you have. The GEN10 files have another main program and another USB driver, and the installer refuses there.
 
+**Phones** users report it working with: Samsung S26, Samsung S24 Ultra and Xiaomi Mi 10T Pro (Android 12). Both Samsungs stutter at times.
+
 Tried it on a car from the list? Please open an issue, whether it worked or not.
 
 ## What you need
 
-1. A car with factory navigation, a **GEN15** radio and firmware **8.2.5**, **8.2.6** or **8.2.7** (system info screen); one user reports 8.2.3 working.
+1. A car with factory navigation, a **GEN15** radio and system version **8.2.5**, **8.2.6** or **8.2.7**; one user reports 8.2.3 working. On the system info screen in the radio's settings look at **"System version"**, not at "Firmware version": that is another number (e.g. 5.6.7_VF_WA) and does not matter here.
 2. A Windows PC and a FAT32 USB stick.
-3. A phone with Android 11 or newer and a USB data cable. If it does not connect, try another cable first.
+3. A phone with Android 11 or newer and a **good USB data cable**. The cable is the most common cause of disconnects, slow connecting and stutter, even if the phone charges through it. Several users fixed these just by changing it.
 
 **One file can not be included** because it is not ours: the certificate Android Auto asks for. `Przygotuj.bat` opens the page of the public project that contains it and, after one click there, finds the download by itself ([details](docs/INSTALL.en.md#certificate)). The picture decoder is taken from your own radio, so no update has to be unpacked. The guide also describes [how to reach Windows CE](docs/INSTALL.en.md#windows-ce).
 
@@ -85,11 +87,11 @@ It writes to the radio's graphics files and keeps a copy of the originals. The l
 
 ## Installation
 
-Download the ZIP from **Releases** and follow the [step-by-step guide](docs/INSTALL.en.md). Allow about 30 minutes. The program that prepares the USB stick speaks English unless your Windows is in Polish.
+Download `AndroidAuto-i40-v….zip` from [**Releases**](https://github.com/kvonloraque/Hyundai-Gen15-AA-Mod/releases/latest) and follow the [step-by-step guide](docs/INSTALL.en.md). Do not take "Code → Download ZIP" or "Source code": they hold only the code, without the ready programs. Allow about 30 minutes. The program that prepares the USB stick speaks English unless your Windows is in Polish.
 
 ## Feedback
 
-Open an issue with the model year, firmware version and `NavInstall-report.txt` from the stick. Look through drive reports (`Download/HyundaiRaporty` on the phone) before posting them. **Never post `hu_cert.der` or `hu_key.der`.**
+Open an issue with the model year, the radio's system version, the phone model and `NavInstall-report.txt` from the stick. Look through drive reports (`Download/HyundaiRaporty` on the phone) before posting them. **Never post `hu_cert.der` or `hu_key.der`.**
 
 ## Related project
 

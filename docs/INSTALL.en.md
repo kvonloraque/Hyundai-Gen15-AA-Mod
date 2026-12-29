@@ -1,24 +1,27 @@
 # Installation, step by step
 
-**Experimental, at your own risk. GEN15 radio with firmware 8.2.5, 8.2.6 or 8.2.7 only. Parked car only.** Read everything first.
+**Experimental, at your own risk. GEN15 radio with system version 8.2.5, 8.2.6 or 8.2.7 only. Parked car only.** Read everything first.
 
-You need a Windows PC with internet, a FAT32 USB stick, a USB data cable and a phone with **Android 11 or newer**. Nothing has to be unpacked or decrypted by hand.
+You need a Windows PC with internet, a FAT32 USB stick, a phone with **Android 11 or newer** and a USB data cable, better two different ones to try. Nothing has to be unpacked or decrypted by hand.
 
 ## 1. Check the radio
 
-Open the system info screen in the radio's settings. The number is only a hint: the installer does not look at it, it checks the radio's files and changes nothing if they do not match.
+Open the system info screen in the radio's settings and read **"System version"** (e.g. 8.2.6). The number is only a hint: the installer does not look at it, it checks the radio's files and changes nothing if they do not match.
+
+**Do not mix up two numbers.** The same screen shows "Firmware version", e.g. 5.6.7_VF_WA. That is something else: radios with different system versions have the same one, so it says nothing about compatibility. The letters VF in it are normal.
 
 - **8.2.6:** tested in a car.
-- **8.2.7:** the files the program relies on are the same as in 8.2.6. A user reports it working (2012 i40).
+- **8.2.7:** the files the program relies on are the same as in 8.2.6. Several users report it working (a 2012 i40 among them).
 - **8.2.5** (the latest e.g. for the Kia Rio and Sorento): the radio software is the same as in 8.2.6, only the navigation differs, which the program replaces anyway. Users report it working (2011 and 2012 i40).
 - **8.2.3:** one user reports it working (2013 i40).
-- **Another 8.x version:** you may try, the installer checks the files itself. If it refuses, make the free official update (Navigation Updater, [Hyundai](https://update.hyundai.com/EU/EN/home) / [Kia](https://update.kia.com/EU/EN/home)). It also leaves the file on the radio from which the installer rebuilds the picture decoder.
-- **Anything else** (`ST.…`, `VF…`, `…EUR…`): another radio, it will not work.
+- **Another 8.x version:** you may try, the installer checks the files itself. If it refuses, make the free official update (Navigation Updater, [Hyundai](https://update.hyundai.com/EU/EN/home) / [Kia](https://update.kia.com/EU/EN/home)). It also leaves the file on the radio from which the installer rebuilds the picture decoder. One user went from 8.2.2 to 8.2.7 this way and the program works.
+- **7.x or older:** nobody has reported it working there yet. Make the official update first, as above.
+- **Another kind of "System version"** (`ST.…`, `VF…`, `…EUR…`): another radio, it will not work.
 
 <a id="certificate"></a>
 ## 2. Prepare the stick
 
-1. Unpack the whole ZIP from **Releases**, plug in the stick and run `Przygotuj.bat` ("prepare"). It speaks English unless your Windows is in Polish. Windows may warn that the file comes from the internet.
+1. Download `AndroidAuto-i40-v….zip` from [**Releases**](https://github.com/kvonloraque/Hyundai-Gen15-AA-Mod/releases/latest). Do not take "Code → Download ZIP" or "Source code": they hold only the code, without the ready programs, and `Przygotuj.bat` does not work from there. Unpack the whole ZIP, plug in the stick and run `Przygotuj.bat` ("prepare"). It speaks English unless your Windows is in Polish. Windows may warn that the file comes from the internet.
 2. Click *Open the project page*. On the page that opens click the **down arrow** above the code on the right (*Download raw file*). The program notices the download by itself.
 3. Confirm the stick. It creates the folder `AndroidAuto`; other files stay.
 
@@ -64,9 +67,11 @@ The installer checks the firmware first and changes nothing on another one. It c
 
 ## 6. First run
 
-Connect the unlocked phone, press **MAP**, and allow the app to open **always**. If it does not connect, try another USB cable: for one user that was the whole problem. From then on it starts by itself and works in the background without opening a window; only a notification is shown, and tapping it opens the status screen. You can switch the phone's screen off. For music select the **Bluetooth music** source.
+Connect the unlocked phone, press **MAP**, and allow the app to open **always**. From then on it starts by itself and works in the background without opening a window; only a notification is shown, and tapping it opens the status screen. You can switch the phone's screen off. For music select the **Bluetooth music** source.
 
 Menu: hold the top-left corner of the screen still for 2 seconds. "English" / "Polski" changes the language. "FPS: 30" / "FPS: 60" sets the frames per second; leave it at 30, which is smoother on this radio. "Backlight: std" dims the whole radio screen, all of the radio's own screens included: each press goes to 70, 50, 30, 15% and "max" (100%); after a restart the radio is back to its factory brightness. "Phone time" is for radios that no longer set their clock themselves, e.g. because of a broken GPS: it is off by default and the program leaves the clock alone; when on, the clock is set at every connection with the phone. The time zone is never changed; if the clock is wrong by whole hours, correct it in the radio's settings. "End AA and send reports" ends the session and sends the reports to the phone (`Download/HyundaiRaporty`). If the radio keeps connecting, stop the head unit server on the phone and start it again. The *Traffic* and *Navigation* buttons in the radio's settings no longer work, because they belonged to the factory navigation.
+
+**Disconnects, slow connecting, stutter, or no connection at all:** change the USB cable first. It is the most common cause: several users fixed it that way, and one tried five cables of which only one worked well. A phone that charges does not prove that the cable is good, and a cable with a magnetic tip may drop the connection too. If only the music stutters, mostly while the map is moving, that is a known limit ([#7](https://github.com/kvonloraque/Hyundai-Gen15-AA-Mod/issues/7), [#10](https://github.com/kvonloraque/Hyundai-Gen15-AA-Mod/issues/10)). If another cable does not help, open an issue with a report.
 
 **Optional:** other backgrounds and colours for the radio's own screens, see [LOOKS.en.md](LOOKS.en.md).
 
