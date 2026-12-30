@@ -12,7 +12,7 @@ Open the system info screen in the radio's settings and read **"System version"*
 
 - **8.2.6:** tested in a car.
 - **8.2.7:** the files the program relies on are the same as in 8.2.6. Several users report it working (a 2012 i40 and a 2016 i30 among them).
-- **8.2.5** (the latest e.g. for the Kia Rio and Sorento): the radio software is the same as in 8.2.6, only the navigation differs, which the program replaces anyway. Users report it working (2011 and 2012 i40).
+- **8.2.5** (the latest e.g. for the Kia Rio and Sorento): the radio software is the same as in 8.2.6, only the navigation differs, which the program replaces anyway. Users report it working (2011, 2012 and 2013 i40).
 - **8.2.3:** one user reports it working (2013 i40).
 - **Another 8.x version:** you may try, the installer checks the files itself. If it refuses, make the free official update (Navigation Updater, [Hyundai](https://update.hyundai.com/EU/EN/home) / [Kia](https://update.kia.com/EU/EN/home)). It also leaves the file on the radio from which the installer rebuilds the picture decoder. One user went from 8.2.2 to 8.2.7 this way and the program works. The update can take over an hour (80 minutes for one user), so mind the battery: keep the engine running (outdoors only, not in a garage) or connect a charger.
 - **7.x or older:** nobody has reported it working there yet. Make the official update first, as above.

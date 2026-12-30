@@ -46,7 +46,7 @@ The official Hyundai and Kia update puts the same **GEN15** radio software on se
 
 | Car | Model years | Latest version | Status |
 |---|---|---|---|
-| **Hyundai i40** | 2011–2014 | 8.2.7 | works on 8.2.6 (2013 car), users: 8.2.3 (2013), 8.2.5 (2011, 2012), 8.2.6 (2013, 2014) and 8.2.7 (2012) |
+| **Hyundai i40** | 2011–2014 | 8.2.7 | works on 8.2.6 (2013 car), users: 8.2.3 (2013), 8.2.5 (2011, 2012, 2013), 8.2.6 (2013, 2014) and 8.2.7 (2012) |
 | **Hyundai i30** | 2011–2017 | 8.2.7 | works on 8.2.7 (one user, 2016 car) |
 | Hyundai Veloster | 2011–2017 | 8.2.7 | untested |
 | Hyundai Santa Fe | 2012–2014 | 8.2.6 | untested |
@@ -63,7 +63,7 @@ The list comes from comparing the files of update 8.2.7 with the update pages of
 
 **It will not work** on the Hyundai ix20 and other GEN10 (Gen 1.0) radios, nor on newer systems, e.g. an i40 whose version starts with `ST.VF` or `VF`. One official update contains the software of both GEN10 and GEN15, with the same version number, so the number alone does not tell which radio you have. The GEN10 files have another main program and another USB driver, and the installer refuses there.
 
-**Phones** users report it working with: Samsung S24 Ultra, S25 Ultra and S26, POCO F8 Ultra and Xiaomi Mi 10T Pro (Android 12). The S24 Ultra and S26 stutter at times, and the POCO F8 Ultra sometimes disconnects (possibly the cable). The author uses a POCO F9 Ultra (Android 16).
+**Phones** users report it working with: Samsung S24 Ultra, S25 Ultra and S26, POCO F8 Ultra, Xiaomi Mi 10T Pro (Android 12) and Google Pixel 10a (Android 17). The S24 Ultra and S26 stutter at times, and the POCO F8 Ultra sometimes disconnects (possibly the cable). The author uses a POCO F9 Ultra (Android 16).
 
 Tried it on a car from the list? Please open an issue, whether it worked or not.
 

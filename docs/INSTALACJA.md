@@ -23,7 +23,7 @@ W ustawieniach radia otwórz ekran informacji o systemie i odczytaj pozycję **�
 
 - **8.2.6:** sprawdzona w aucie. Przejdź do kroku 2.
 - **8.2.7:** pliki, od których zależy program, są takie same jak w 8.2.6. Działa u kilku użytkowników (m.in. i40 z 2012 r. i i30 z 2016 r.). Możesz przejść do kroku 2.
-- **8.2.5** (najnowsza np. dla Kii Rio i Sorento): oprogramowanie radia jest takie samo jak w 8.2.6, różni się tylko nawigacja, którą program i tak zastępuje. Działa u użytkowników (i40 z 2011 i 2012 r.). Możesz przejść do kroku 2.
+- **8.2.5** (najnowsza np. dla Kii Rio i Sorento): oprogramowanie radia jest takie samo jak w 8.2.6, różni się tylko nawigacja, którą program i tak zastępuje. Działa u użytkowników (i40 z 2011, 2012 i 2013 r.). Możesz przejść do kroku 2.
 - **8.2.3:** jeden użytkownik zgłasza, że działa (i40 z 2013 r.).
 - **Inna wersja 8.x:** możesz spróbować, instalator sam sprawdzi zgodność. Jeśli odmówi, zrób oficjalną, darmową aktualizację programem Navigation Updater ze strony [Hyundai](https://update.hyundai.com/EU/EN/home) lub [Kia](https://update.kia.com/EU/EN/home). Zapisze ona w radiu także plik, z którego instalator odtworzy dekoder obrazu. **Niczego z tej aktualizacji nie musisz wyciągać sam.** Jeden użytkownik przeszedł tak z 8.2.2 na 8.2.7 i program u niego działa. Aktualizacja może trwać ponad godzinę (u jednej osoby 80 minut), więc zadbaj o akumulator: włączony silnik (tylko na zewnątrz, nie w garażu) albo podłączony prostownik.
 - **Wersja 7.x lub starsza:** nikt nie zgłosił jeszcze, że na niej działa. Najpierw zrób oficjalną aktualizację, jak wyżej.
