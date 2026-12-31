@@ -10,6 +10,10 @@ typedef struct {LONG height,width,esc,orient,weight;BYTE italic,under,strike,cha
 _Static_assert(sizeof(BMI8)==1064&&sizeof(LOGFONT_)==92,"GDI ABI");
 int SetDIBitsToDevice(HDC,int,int,DWORD,DWORD,int,int,UINT,UINT,const void*,const BMI8*,UINT);
 HANDLE CreateFontIndirectW(const LOGFONT_*);HANDLE SelectObject(HDC,HANDLE);void*memcpy(void*,const void*,size_t);
+#include "nav_ico.h"
+#ifndef NOINLINE
+#define NOINLINE __attribute__((noinline))
+#endif
 #define UW 800
 #define UH 480
 #define BG 98
@@ -60,12 +64,12 @@ static void ui_load(void){
 #endif
   ui_colours(i,l,i==4);
  }
- for(i=0;i<3;i++)if(!ui_font[i]){                                /* the radio's own face; without it Windows CE takes its default one */
-  memset(&f,0,sizeof(f));f.height=-px[i];f.weight=400;f.charset=1;wcpy(f.face,L"HDB");ui_font[i]=CreateFontIndirectW(&f);}
+ for(i=0;i<3;i++)if(!ui_font[i]){                                /* the radio's own face, asked for as its own screens do; until a test version HDB, which nothing loads, so Windows CE took Tahoma */
+  memset(&f,0,sizeof(f));f.height=-px[i];f.weight=400;f.outp=1;f.clip=2;f.quality=4;f.pitch=2;wcpy(f.face,L"HDR");ui_font[i]=CreateFontIndirectW(&f);}
  s[0]=0;wcat(s,L"Menu look ");i=wlen(s);s[i]=(WCHAR)ui_look;s[i+1]=0;wcat(s,L", loaded in ms: ");wdec(s,GetTickCount()-t0);note(s);
 }
 static void ui_begin(void){if(!ui_look)ui_load();memcpy(ui_cv,ui_bg,sizeof(ui_cv));}
-/* Rounded button: kind 0 = normal, 1 = highlighted; edge 2 or 4 pixels. */
+/* Rounded button: kind 0 = normal, 1 = highlighted, 2 = normal with a bright edge; edge in pixels. */
 static void ui_tile(const RECT*r,DWORD slot,int kind,LONG edge){
  static const BYTE in[10]={7,5,3,2,2,1,1,0,0,0};LONG h=r->bottom-r->top,y,q,x,a,b,v;BYTE base=(BYTE)(BG+SLOT*slot),c,e;
  for(y=0;y<h;y++){BYTE*o=ui_cv+(UH-1-r->top-y)*UW;
@@ -73,26 +77,38 @@ static void ui_tile(const RECT*r,DWORD slot,int kind,LONG edge){
   for(x=r->left+a;x<b;x++)o[x]=c;
   q-=edge;if(q<0)continue;
   a=edge+(q<10&&slot!=4?in[q]:0);b=r->right-a;
-  v=(LONG)((DWORD)y*(kind?32:64)/(DWORD)h);c=(BYTE)((v+(y&1?3:0))>>2);e=(BYTE)((v+(y&1?1:2))>>2);              /* shades mixed in a 2x2 pattern, no visible steps */
-  if(c>(kind?7:15))c=(BYTE)(kind?7:15);
-  if(e>(kind?7:15))e=(BYTE)(kind?7:15);
-  c=(BYTE)(c+base+(kind?17:0));e=(BYTE)(e+base+(kind?17:0));
+  v=(LONG)((DWORD)y*(kind==1?32:64)/(DWORD)h);c=(BYTE)((v+(y&1?3:0))>>2);e=(BYTE)((v+(y&1?1:2))>>2);              /* shades mixed in a 2x2 pattern, no visible steps */
+  if(c>(kind==1?7:15))c=(BYTE)(kind==1?7:15);
+  if(e>(kind==1?7:15))e=(BYTE)(kind==1?7:15);
+  c=(BYTE)(c+base+(kind==1?17:0));e=(BYTE)(e+base+(kind==1?17:0));
   for(x=r->left+a;x<b;x++)o[x]=x&1?e:c;
  }
+}
+/* An icon of nav_ico.h, 64 or (half) 32 pixels high: the accent colour of the look, dark on a highlighted button (kind 1). */
+NOINLINE static void ui_icon(LONG l,LONG t,const BYTE*p,DWORD half,DWORD slot,int kind){
+ static BYTE m[64*64];static const BYTE on[3][3]={{16,24,17},{16,5,15},{16,16,16}};DWORD i=0,n,v,x,y;BYTE*o,base=(BYTE)(BG+SLOT*slot);const BYTE*c=on[kind==1?1:slot==4?2:0],*q;
+ while(i<sizeof(m)){v=*p>>6;n=(*p++&63)+1;while(n--&&i<sizeof(m))m[i++]=(BYTE)v;}
+ for(y=0;y<64U>>half;y++)for(o=ui_cv+(UH-1-t-(LONG)y)*UW+l,x=0;x<64U>>half;x++){
+  q=m+(y<<half)*64+(x<<half);v=half?(q[0]+q[1]+q[64]+q[65]+2U)>>2:*q;if(v)o[x]=(BYTE)(base+c[v-1]);}
+}
+/* On / off, 60x30. */
+NOINLINE static void ui_switch(LONG l,LONG t,DWORD slot,BOOL on){
+ RECT r;r.left=l;r.top=t;r.right=l+60;r.bottom=t+30;ui_tile(&r,slot,on?1:0,2);
+ r.left=on?l+34:l+4;r.right=r.left+22;r.top=t+4;r.bottom=t+26;ui_tile(&r,slot,on?0:1,2);
 }
 static void ui_show(HDC dc){                                    /* if it ever fails: white texts on black, as before */
  if(!SetDIBitsToDevice(dc,0,0,UW,UH,0,0,0,UH,ui_cv,&ui_bmi,0)){RECT r={0,0,UW,UH};HBRUSH b=CreateSolidBrush(0);if(b){FillRect(dc,&r,b);DeleteObject(b);}}
 }
-/* Text in the middle of a rectangle given by its top; size 0 large, 1 normal, 2 small; dark = on a highlighted button. */
+/* Text in the middle of a rectangle given by its top; size 0 large, 1 normal, 2 small; dark = on a highlighted button, 2 = in the accent colour. */
 static void ui_text(HDC dc,LONG l,LONG t,LONG r,LONG b,const WCHAR*s,int size,BOOL dark,UINT how){
  how|=0x100;                                                       /* DT_NOCLIP: the height of the face differs */
- RECT q;HANDLE old=ui_font[size]?SelectObject(dc,ui_font[size]):0;
- if(!dark){q.left=l+1;q.top=t+1;q.right=r+1;q.bottom=b+1;SetTextColor(dc,0);DrawTextW(dc,s,-1,&q,how);}
- q.left=l;q.top=t;q.right=r;q.bottom=b;SetTextColor(dc,dark?0x001c1410:0x00faf5f2);DrawTextW(dc,s,-1,&q,how);
+ RECT q;DWORD c=ui_bmi.pal[BG+SLOT*ui_slot(ui_look)+(ui_look=='E'?25:17)];HANDLE old=ui_font[size]?SelectObject(dc,ui_font[size]):0;
+ if(dark!=1){q.left=l+1;q.top=t+1;q.right=r+1;q.bottom=b+1;SetTextColor(dc,0);DrawTextW(dc,s,-1,&q,how);}
+ q.left=l;q.top=t;q.right=r;q.bottom=b;SetTextColor(dc,!dark?0x00faf5f2:dark==1?0x001c1410:(c>>16&255)|(c&0xff00)|(c&255)<<16);DrawTextW(dc,s,-1,&q,how);
  if(old)SelectObject(dc,old);
 }
 /* Button texts: one line, or a large and a small one. */
-static void ui_label(HDC dc,const RECT*r,const WCHAR*big,const WCHAR*small,BOOL dark){
+NOINLINE static void ui_label(HDC dc,const RECT*r,const WCHAR*big,const WCHAR*small,BOOL dark){
  LONG m=(r->top+r->bottom)/2;
  if(!small){ui_text(dc,r->left,r->top,r->right,r->bottom,big,1,dark,0x25);return;}
  ui_text(dc,r->left,m-32,r->right,m+4,big,0,dark,0x25);ui_text(dc,r->left,m+6,r->right,m+30,small,2,dark,0x25);

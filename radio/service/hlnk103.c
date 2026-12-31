@@ -191,6 +191,15 @@ static BOOL hl_hello(DWORD mode,DWORD wait_ms){
  }
  return TRUE;
 }
+/* Where the time comes from without the phone app: Android Auto on the phone is the TLS server, and its ServerHello starts its random number with the
+ * time (u32 unix seconds, UTC; TLS 1.2, RFC 5246 7.4.1.2). In 50 of 50 recorded sessions with the author's phones it was the right time, 0-3 s from what
+ * the relay app said. Read only after the handshake is complete, so it is what the phone really sent. A phone that puts random bytes there: only
+ * a value between this program and ten years later is used. */
+#define TIME_FROM 0x6b2db200UL                                /* 2026-12-25 */
+static void tls_time(const BYTE*p,DWORD n,DWORD tick){
+ DWORD v=n>=15&&p[0]==22&&p[5]==2?((DWORD)p[11]<<24)|((DWORD)p[12]<<16)|((DWORD)p[13]<<8)|p[14]:0;
+ hl_ptime_ok=v>=TIME_FROM&&v-TIME_FROM<315360000UL;hl_ptime_sec=v;hl_ptime_ms=500;hl_ptime_tick=tick;
+}
 /* Radio clock from the phone, only when the user turned it on in the launcher's menu (NAVCTL.clock_mode; meant for
  * radios whose GPS does not work any more and never sets the clock). SetSystemTime with the phone's UTC time, the
  * radio's own time zone applies on top; Lisa stores the system time in the MICOM when the ignition goes off. */
@@ -211,7 +220,7 @@ static void hl_clock(void){
  if(!hl_clock_seen){add(L"\r\nClock: option off, left as it is\r\n");return;}
  add(L"\r\n=== CLOCK FROM PHONE ===\r\n");
  GetSystemTime(&before);hl_tfield(L"Radio clock before: ",&before);
- field(L"Phone time received (relay app 0.3+): ",hl_ptime_ok);
+ field(L"Phone time received: ",hl_ptime_ok);
  if(hl_ptime_ok){
   el=GetTickCount()-hl_ptime_tick;ms=hl_ptime_ms+el;sec=hl_ptime_sec+ms/1000;ms%=1000;
   hl_systime(&phone,sec,ms);hl_tfield(L"Phone time (UTC): ",&phone);
@@ -296,7 +305,9 @@ static void hl_send_report(void){
    }
    if(i>=size&&car_mode){WCHAR x[MAX_PATH];sibling(x,L"HyundaiAA-report-prev.txt");hl_send_extra(x,"HyundaiAA-report-prev.txt");
     sibling(x,L"HyundaiPlay103-report.txt");hl_send_extra(x,"HyundaiPlay103-report.txt");
-    hl_send_extra(L"\\Storage Card\\HyundaiNav\\nav_log.txt","nav_log.txt");}
+    hl_send_extra(L"\\Storage Card\\HyundaiNav\\nav_log.txt","nav_log.txt");
+    hl_send_extra(L"\\Storage Card\\HyundaiCP\\CarPlay-raport.txt","CarPlay-raport.txt");hl_send_extra(L"\\Storage Card\\HyundaiCP\\CarPlay-raport-1.txt","CarPlay-raport-1.txt");      /* CarPlay, when installed */
+    hl_send_extra(L"\\Storage Card\\HyundaiCP\\CarPlay-raport-2.txt","CarPlay-raport-2.txt");hl_send_extra(L"\\Storage Card\\HyundaiCP\\CarPlay-raport-3.txt","CarPlay-raport-3.txt");}
    if(i>=size&&hl_tx((const BYTE*)"HLFE",4)){
     while(hl_count&&hl_up&&!hl_detached&&(DWORD)(GetTickCount()-t0)<150000){if(hl_pump()==0xffffffffUL)break;Sleep(1);}
     if(!hl_count)hl_rep_result=0;                                 /* 0: everything acknowledged by the app */
@@ -306,7 +317,7 @@ static void hl_send_report(void){
  }
  if(hl_up&&!hl_detached){BYTE bye[]="radio: raport wyslany";k=hl_build(hl_ctl,HL_BYE,0,hl_rxnext,bye,21);
   for(i=0;i<50;i++){if(hl_cap_send(hl_ctl,k)!=0)break;hl_pump();Sleep(10);}hl_up=0;}
- logh=CreateFileW(outpath,GENERIC_WRITE,0,NULL,OPEN_EXISTING,FILE_ATTRIBUTE_NORMAL,NULL);
+ logh=CreateFileW(outpath,GENERIC_WRITE,FILE_SHARE_READ,NULL,OPEN_EXISTING,FILE_ATTRIBUTE_NORMAL,NULL);
  if(logh!=INVALID_HANDLE_VALUE){SetFilePointer(logh,0,NULL,FILE_END);logok=TRUE;}
  out:
  hl_rep_ms=GetTickCount()-t0;

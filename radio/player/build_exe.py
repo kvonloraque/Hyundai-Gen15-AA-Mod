@@ -52,12 +52,14 @@ def pe_pack(elf,out):
     out.write_bytes(hdr+b'\0'*(hsize-len(hdr))+payload)
     print('PE:',out,'SHA256',hashlib.sha256(out.read_bytes()).hexdigest())
 
-def build(source,out):
+def build(source,out,extra=None,opt='-O1'):
     import ziglang,sys
-    flags=['-isystem',str(Path(ziglang.__file__).parent/'lib/include'),'-target','mipsel-none-elf','-march=mips2','-mabi=32','-mno-abicalls','-fno-pic','-G0','-msoft-float','-fshort-wchar','-ffreestanding','-fno-stack-protector','-fno-unwind-tables','-fno-asynchronous-unwind-tables','-fno-builtin','-O1']
+    flags=['-isystem',str(Path(ziglang.__file__).parent/'lib/include'),'-target','mipsel-none-elf','-march=mips2','-mabi=32','-mno-abicalls','-fno-pic','-G0','-msoft-float','-fshort-wchar','-ffreestanding','-fno-stack-protector','-fno-unwind-tables','-fno-asynchronous-unwind-tables','-fno-builtin',opt]
     with tempfile.TemporaryDirectory() as td:
         d=Path(td);obj=d/'main.o';asm=d/'imports.s';imp=d/'imports.o';elf=d/'main.elf';lds=d/'link.ld'
         sp.run([sys.executable,'-m','ziglang','clang',*flags,'-std=c11','-Wall','-Wextra','-Wno-unused-function','-I',str(ROOT/'src'),'-c',str(source),'-o',str(obj)],check=True)
+        if extra:                                                 # gotowy obiekt (np. TLS) wlaczony do programu zamiast osobnej DLL
+            both=d/'both.o';sp.run([sys.executable,'-m','ziglang','ld.lld','-m','elf32ltsmip','-r',str(obj),str(extra),'-o',str(both)],check=True);obj=both
         _,_,_,syms=elf_read(obj);names=sorted(n for n,(_,_,ndx) in syms.items() if ndx==0)
         assert names and all(n in EXPORTS for n in names),names
         lines=['.set noreorder','.set noat','.text']
@@ -74,4 +76,4 @@ def build(source,out):
         print('Fixed image base; no relocations or WinCE SEH unwind metadata. Not a general-purpose CE linker.')
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('source',type=Path);p.add_argument('output',type=Path);a=p.parse_args();build(a.source,a.output)
+    p=argparse.ArgumentParser();p.add_argument('source',type=Path);p.add_argument('output',type=Path);p.add_argument('extra',type=Path,nargs='?');p.add_argument('--opt',default='-O1');a=p.parse_args();build(a.source,a.output,a.extra,a.opt)

@@ -90,7 +90,7 @@ static int stick_pick(WCHAR (*now)[VOL_NAME],DWORD n,BOOL fallback){
  return -1;
 }
 static void report_reopen(void){
- logh=CreateFileW(outpath,GENERIC_WRITE,0,NULL,OPEN_EXISTING,FILE_ATTRIBUTE_NORMAL,NULL);
+ logh=CreateFileW(outpath,GENERIC_WRITE,FILE_SHARE_READ,NULL,OPEN_EXISTING,FILE_ATTRIBUTE_NORMAL,NULL);
  if(logh!=INVALID_HANDLE_VALUE){SetFilePointer(logh,0,NULL,FILE_END);logok=TRUE;}
 }
 static void report_close(void){if(logh!=INVALID_HANDLE_VALUE){checkpoint();CloseHandle(logh);logh=INVALID_HANDLE_VALUE;}}

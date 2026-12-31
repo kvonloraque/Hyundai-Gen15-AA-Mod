@@ -154,7 +154,7 @@ static BOOL decoder_from_radio(const WCHAR*dst){
  for(i=0;i<32;i++){lz_extra[i]=(BYTE)x;lz_base[i]=b;b+=1UL<<x;if(i>1&&(i&1))x++;}
  sibling(own,L"NK.bin");src[0]=L"\\Storage Card\\NK_ActiveSync\\NK.bin";src[1]=L"\\Storage Card\\Model\\GEN15\\Storage Card\\NK_ActiveSync\\NK.bin";src[2]=own;
  for(i=0;i<3;i++){
-  if(!rom_open(src[i])){s[0]=0;wcat(s,L"No decoder image: ");wcat(s,src[i]);rline(s);continue;}
+  if(!rom_open(src[i])){s[0]=0;wcat(s,L"No decoder image: ");wcat(s,src[i]);ROM_SAY(s);continue;}
   for(j=0,ok=TRUE;j<2&&ok;j++){
    n=0;f=rom_module(decoder[j].rom,&n);ok=f&&right_decoder(f,n,&decoder[j]);
    if(ok){p[0]=0;wcat(p,dst);wcat(p,L"\\");wcat(p,decoder[j].name);
@@ -162,7 +162,7 @@ static BOOL decoder_from_radio(const WCHAR*dst){
     for(k=0;ok&&k<n;k+=w){w=n-k>32768?32768:n-k;x=w;ok=WriteFile(h,f+k,x,&w,0)&&w==x;}
     if(h!=INVALID_HANDLE_VALUE)CloseHandle(h);}
    if(f)LocalFree(f);
-   s[0]=0;wcat(s,decoder[j].name);wcat(s,ok?L" taken from ":L" NOT usable (other version or card full): ");wcat(s,src[i]);rline(s);
+   s[0]=0;wcat(s,decoder[j].name);wcat(s,ok?L" taken from ":L" NOT usable (other version or card full): ");wcat(s,src[i]);ROM_SAY(s);
   }
   CloseHandle(rom_f);if(ok)return TRUE;
  }

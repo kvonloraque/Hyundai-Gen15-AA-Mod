@@ -196,16 +196,19 @@ static BOOL idle_sample(DWORD reg,DWORD pin){
 #include "audio103.c"
 #include "car103.c"
 void WINAPI DiagEntry(void){
- DWORD len,i;
+ DWORD len,i;BOOL trial=FALSE;
  len=GetModuleFileNameW(NULL,path,MAX_PATH);
  if(!len||len>=MAX_PATH||!path_valid(path,len,L"HyundaiDiag103.exe")){MessageBoxW(NULL,L"Invalid path. Use Storage Card\\Hyundai148 only.",L"Diag103 USB EXPERIMENT",MB_OK);ExitProcess(0);return;}
  dirlen=len;while(dirlen&&path[dirlen-1]!=L'\\')dirlen--;
  sibling(capture_path,L"HyundaiCapture103.dll");
- {const WCHAR*c=GetCommandLineW();if(c&&c[0]==L'c'&&c[1]==L'a'&&c[2]==L'r')car_mode=1;}
+ {const WCHAR*c=GetCommandLineW();if(c&&c[0]==L'c'&&c[1]==L'a'&&c[2]==L'r')car_mode=1;
+  /* "proba": the installer asks whether this radio can start the program at all; 77 = yes, 80 + n = a file is missing. Nothing is activated. */
+  trial=c&&c[0]==L'p'&&c[1]==L'r'&&c[2]==L'o';}
  /* USB103: every file the session needs, checked before anything is activated. */
  {static const WCHAR*need[]={L"HyundaiCapture103.dll",L"HyundaiTLS15.dll",L"HyundaiPlay103.exe",L"DecodeFilter.dll",L"VideoRenderer.dll",L"hu_cert.der",L"hu_key.der"};
   WCHAR q[MAX_PATH];DWORD j;
-  for(j=0;j<sizeof(need)/sizeof(need[0]);j++){sibling(q,need[j]);if(GetFileAttributesW(q)==0xffffffffUL){MessageBoxW(NULL,need[j],L"Diag103: brak pliku obok EXE",MB_OK);ExitProcess(0);return;}}}
+  for(j=0;j<sizeof(need)/sizeof(need[0]);j++){sibling(q,need[j]);if(GetFileAttributesW(q)==0xffffffffUL){if(trial){ExitProcess(80+j);return;}MessageBoxW(NULL,need[j],L"Diag103: brak pliku obok EXE",MB_OK);ExitProcess(0);return;}}}
+ if(trial){WCHAR q[MAX_PATH];sibling(q,L"HyundaiTLSK.dll");ExitProcess(GetFileAttributesW(q)==0xffffffffUL?87:77);return;}
  if(car_mode){car_main();return;}
  volumes_at_start();
  if(MessageBoxW(NULL,L"EXPERIMENTAL. Park safely. Remove all USB devices. Phone disconnected. Android Auto session and video capture (about 1-2 min). Reset required. OK to proceed, Cancel to exit.",L"Diag103 setup",MB_OKCANCEL)!=IDOK){ExitProcess(0);return;}

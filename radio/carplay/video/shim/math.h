@@ -1,0 +1,1 @@
+/* FFmpeg wymaga tylko istnienia tego naglowka */

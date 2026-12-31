@@ -19,3 +19,9 @@ build/
 *.apk
 *.zip
 __pycache__/
+KopiaGrafikRadia/
+Raporty/
+CarPlay-raport*.txt
+para.bin
+tozsamosc.bin
+*.plist

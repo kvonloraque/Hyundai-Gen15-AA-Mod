@@ -7,7 +7,10 @@ import struct as st,subprocess as sp,json,tempfile,hashlib,sys
 from build_exe import elf_read,align,EXPORTS,BASE
 ROOT=Path(__file__).resolve().parent
 NAMES=sorted(['HYTLS_Open','HYTLS_Feed','HYTLS_Drain','HYTLS_Step','HYTLS_Write','HYTLS_Read','HYTLS_HandshakeDone','HYTLS_PeerFlags','HYTLS_LastError','HYTLS_Close','HYTLS_SelfTest'])
-def build():
+def build(names=None,dll='HyundaiTLS15.dll',root=None):
+ global NAMES,ROOT
+ if names:NAMES=sorted(names)
+ if root:ROOT=Path(root)
  import ziglang
  flags=['-isystem',str(Path(ziglang.__file__).parent/'lib/include'),'-target','mipsel-none-elf','-march=mips2','-mabi=32','-mno-abicalls','-fno-pic','-G0','-msoft-float','-fshort-wchar','-ffreestanding','-fno-stack-protector','-fno-unwind-tables','-fno-asynchronous-unwind-tables','-fno-builtin','-O1']
  clang=[sys.executable,'-m','ziglang','clang'];lld=[sys.executable,'-m','ziglang','ld.lld']
@@ -20,7 +23,7 @@ def build():
   lines+=['.section .idata,"aw",@progbits','.balign 4','.globl __import_desc','__import_desc:', '.word __ilt-0x10000,0,0,__dll-0x10000,__iat-0x10000','.space 20','__ilt:']
   lines += [f'.word {0x80000000|EXPORTS[n]}' for n in imports]+['.word 0','.globl __iat','__iat:']+[f'.word {0x80000000|EXPORTS[n]}' for n in imports]+['.word 0','.globl __iat_end','__iat_end:','__dll:','.asciz "COREDLL.dll"','.globl __import_end','__import_end:']
   lines += ['.section .edata,"a",@progbits','.balign 4','.globl __export_desc','__export_desc:','.word 0,0','.short 0,0','.word __export_dll-0x10000,1',f'.word {len(NAMES)},{len(NAMES)}','.word __functions-0x10000,__names-0x10000,__ordinals-0x10000','__functions:']
-  lines += [f'.word {n}-0x10000' for n in NAMES]+['__names:']+[f'.word __name{i}-0x10000' for i in range(len(NAMES))]+['__ordinals:']+[f'.short {i}' for i in range(len(NAMES))]+['__export_dll:','.asciz "HyundaiTLS15.dll"']
+  lines += [f'.word {n}-0x10000' for n in NAMES]+['__names:']+[f'.word __name{i}-0x10000' for i in range(len(NAMES))]+['__ordinals:']+[f'.short {i}' for i in range(len(NAMES))]+['__export_dll:',f'.asciz "{dll}"']
   for i,n in enumerate(NAMES):lines += [f'__name{i}:',f'.asciz "{n}"']
   lines += ['.globl __export_end','__export_end:'];asm.write_text('\n'.join(lines)+'\n')
   sp.run(clang+flags+['-c',str(asm),'-o',str(tab)],check=True)
@@ -78,7 +81,7 @@ def build():
   st.pack_into('<II',opt,96,syms['__export_desc'][0]-BASE,syms['__export_end'][0]-syms['__export_desc'][0]);st.pack_into('<II',opt,104,syms['__import_desc'][0]-BASE,40);st.pack_into('<II',opt,96+5*8,image_end,len(data));st.pack_into('<II',opt,96+12*8,syms['__iat'][0]-BASE,syms['__iat_end'][0]-syms['__iat'][0])
   dos=bytearray(0x80);dos[:2]=b'MZ';st.pack_into('<I',dos,0x3c,0x80)
   hdr=dos+b'PE\0\0'+st.pack('<HHIIIHH',0x166,len(sections),0,0,0,224,0x210e)+opt+headers
-  out=ROOT/'HyundaiTLS15.dll';out.write_bytes(hdr+bytes(hsize-len(hdr))+payload)
-  (ROOT/'HyundaiTLS15.elf').write_bytes(b);(ROOT/'dll_relocations.json').write_text(json.dumps(details,indent=2));(ROOT/'dll_symbols.json').write_text(json.dumps({n:v[0]-BASE for n,v in syms.items()},indent=2))
+  out=ROOT/dll;out.write_bytes(hdr+bytes(hsize-len(hdr))+payload)
+  (ROOT/dll).with_suffix('.elf').write_bytes(b);(ROOT/'dll_relocations.json').write_text(json.dumps(details,indent=2));(ROOT/'dll_symbols.json').write_text(json.dumps({n:v[0]-BASE for n,v in syms.items()},indent=2))
   print('Built',out.name,len(out.read_bytes()),'bytes;',len(reloc),'relocations; exports',NAMES);print('SHA256',hashlib.sha256(out.read_bytes()).hexdigest())
 if __name__=='__main__':build()

@@ -43,6 +43,37 @@ static DWORD read_sibling(const WCHAR*name,BYTE*buf,DWORD max){
 }
 /* v12 relay mode (PRZEKAZNIK.txt next to the EXE): all AA bytes go through HLNK (hlnk103.c). */
 static DWORD hl_mode;
+/* Cable mode (car mode, since a test version always when its library is there): Android Auto straight over the cable, no phone app, no change in the phone. The radio's USB
+ * loses one byte now and then, always at L & ~3 of a transfer whose length L is not a multiple of 4 (tools/adb_link/README.md). With AES-CBC the
+ * right value is found again by the complete check of the record (HyundaiTLSK.dll, HYTLS_Record; tools/aa_kabel/README.md); what we send always
+ * has a length that is a multiple of 4. AES-CBC instead of GCM in this mode, with the complete HMAC check. */
+static DWORD car_cable;
+typedef int (*TLS_RECORD)(const BYTE*,DWORD,DWORD,BYTE*,DWORD);
+typedef DWORD (*TLS_MENDED)(DWORD);
+static TLS_RECORD tls_record;static TLS_MENDED tls_mended;
+/* Places in the byte stream where a byte may be missing: the end of every transfer with such a length. */
+#define HOLES 64
+static DWORD hole_at[HOLES],hole_n,hole_lost;
+static void hole_note(DWORD actual){
+ if(!car_cable||!(actual&3))return;
+ if(hole_n==HOLES){hole_lost++;memmove(hole_at,hole_at+1,(HOLES-1)*4);hole_n--;}
+ hole_at[hole_n++]=stream_len-(actual&3);
+}
+static void hole_shift(DWORD n){DWORD i,k=0;for(i=0;i<hole_n;i++)if(hole_at[i]>=n)hole_at[k++]=hole_at[i]-n;hole_n=k;}
+static DWORD hole_in(DWORD from,DWORD to){DWORD i;for(i=0;i<hole_n;i++)if(hole_at[i]>=from&&hole_at[i]<to)return hole_at[i];return 0xffffffffUL;}
+/* The first plain record of a handshake flight cut into up to five: 5 bytes of header more each, until the transfer (6 bytes and the flight) is a
+ * multiple of 4 and not of 512. The handshake itself does not change: its messages do not depend on how the records are cut. */
+static DWORD tls_even(BYTE*d,DWORD n,DWORD cap){
+ DWORD body,k,i,j;
+ if(!car_cable||n<5||d[0]!=22)return n;
+ body=((DWORD)d[3]<<8)|d[4];
+ for(k=0;k<8;k++)if(!((n+5*k+6)&3)&&((n+5*k+6)&511))break;
+ if(!k||k==8||body<=16*k||5+body>n||n+5*k>cap)return n;
+ memmove(d+5*k+16*k,d+16*k,n-16*k);                                          /* what follows the short pieces, its header included */
+ for(i=k;i-->0;){memmove(d+21*i+5,d+16*i+5,16);for(j=0;j<3;j++)d[21*i+j]=d[j];d[21*i+3]=0;d[21*i+4]=16;}
+ i=21*k;for(j=0;j<3;j++)d[i+j]=d[j];body-=16*k;d[i+3]=(BYTE)(body>>8);d[i+4]=(BYTE)body;
+ return n+5*k;
+}
 static BOOL hl_tx(const BYTE*p,DWORD n);
 static DWORD hl_pump(void);
 /* One AA message as a single plain frame on channel 0. */
@@ -68,12 +99,12 @@ static DWORD aa_poll(void){
  if(!DeviceIoControl(capture.dev,CAP_RECV,NULL,0,rxbuf,sizeof(rxbuf),&r,NULL)||r<sizeof(IO_HEAD)||h->magic!=0x41434331UL)return 0xffffffffUL;
  if((h->result==140||h->result==168)&&!h->status&&h->actual&&r==sizeof(IO_HEAD)+h->actual&&stream_len+h->actual<=sizeof(stream)){
   for(i=0;i<h->actual;i++)stream[stream_len+i]=rxbuf[sizeof(IO_HEAD)+i];
-  stream_len+=h->actual;tls_rx_bytes+=h->actual;
+  stream_len+=h->actual;tls_rx_bytes+=h->actual;hole_note(h->actual);
  }
  if(h->result==168)tls_detached=1;
  return h->result;
 }
-static void consume(DWORD n){DWORD i;for(i=n;i<stream_len;i++)stream[i-n]=stream[i];stream_len-=n;}
+static void consume(DWORD n){DWORD i;for(i=n;i<stream_len;i++)stream[i-n]=stream[i];stream_len-=n;hole_shift(n);}
 #include "hlnk103.c"
 /* 1 when a complete channel-0 message is in msgbuf (FIRST/MIDDLE/LAST joined). */
 static int aa_next(void){
@@ -128,10 +159,10 @@ static void tls_dissect(DWORD*server_hello,DWORD*certs){
 }
 static DWORD tls_verdict_code;
 static void tls_stage(void){
- WCHAR p[MAX_PATH];HMODULE dll;TLS_CFG cfg;char peer[64];DWORD n,i,t0,t_auth=0,server_hello=0,certs=0,id;int rc;
+ WCHAR p[MAX_PATH];HMODULE dll;TLS_CFG cfg;char peer[64];DWORD n,i,t0,t_hello=0,t_auth=0,server_hello=0,certs=0,id;int rc;
  TLS_OPEN Open;TLS_FEED Feed;TLS_DRAIN Drain;TLS_STEP Step;TLS_U Done,PeerFlags,Close,SelfTest;TLS_I LastError;
  add(L"\r\n=== TLS STAGE ===\r\n");checkpoint();
- sibling(p,L"HyundaiTLS15.dll");dll=LoadLibraryW(p);tls_dll=dll!=NULL;field(L"TLS DLL loaded: ",tls_dll);
+ sibling(p,car_cable?L"HyundaiTLSK.dll":L"HyundaiTLS15.dll");dll=LoadLibraryW(p);tls_dll=dll!=NULL;field(L"TLS DLL loaded: ",tls_dll);
  if(!dll){checkpoint();return;}
  Open=(TLS_OPEN)GetProcAddressW(dll,L"HYTLS_Open");Feed=(TLS_FEED)GetProcAddressW(dll,L"HYTLS_Feed");
  Drain=(TLS_DRAIN)GetProcAddressW(dll,L"HYTLS_Drain");Step=(TLS_STEP)GetProcAddressW(dll,L"HYTLS_Step");
@@ -139,6 +170,8 @@ static void tls_stage(void){
  LastError=(TLS_I)GetProcAddressW(dll,L"HYTLS_LastError");Close=(TLS_U)GetProcAddressW(dll,L"HYTLS_Close");
  SelfTest=(TLS_U)GetProcAddressW(dll,L"HYTLS_SelfTest");
  tls_write=(TLS_RW)GetProcAddressW(dll,L"HYTLS_Write");tls_read=(TLS_RW)GetProcAddressW(dll,L"HYTLS_Read");tls_feed=Feed;tls_drain=Drain;
+ tls_record=car_cable?(TLS_RECORD)GetProcAddressW(dll,L"HYTLS_Record"):NULL;tls_mended=car_cable?(TLS_MENDED)GetProcAddressW(dll,L"HYTLS_Mended"):NULL;
+ if(car_cable&&(!tls_record||!tls_mended)){add(L"TLS export missing (cable mode)\r\n");checkpoint();return;}
  if(!Open||!Feed||!Drain||!Step||!Done||!PeerFlags||!LastError||!Close||!SelfTest||!tls_write||!tls_read){add(L"TLS export missing\r\n");checkpoint();return;}
  tls_selftest=SelfTest();field(L"TLS self-test: ",tls_selftest);
  /* Head-unit files placed by the user next to the EXE (checked before the
@@ -155,7 +188,7 @@ static void tls_stage(void){
  tls_open=Open(&cfg);field(L"TLS open: ",tls_open);
  if(!tls_open){hf(L"TLS last error: ",(DWORD)LastError());checkpoint();return;}
  rc=Step();tls_first_step=(DWORD)rc;hf(L"First step: ",tls_first_step);
- n=Drain(drainbuf,sizeof(drainbuf));field(L"ClientHello bytes: ",n);
+ n=Drain(drainbuf,sizeof(drainbuf));field(L"ClientHello bytes: ",n);n=tls_even(drainbuf,n,sizeof(drainbuf));
  tls_hello=n&&aa_send(3,drainbuf,n);field(L"ClientHello sent: ",tls_hello);checkpoint();
  t0=GetTickCount();
  while(tls_hello&&(DWORD)(GetTickCount()-t0)<25000){
@@ -165,13 +198,13 @@ static void tls_stage(void){
    if(msg_flags&8){tls_rx_other++;if(tls_auth_sent&&!tls_after_auth_len){tls_after_auth_flags=msg_flags;tls_after_auth_len=msg_len;for(i=0;i<16&&i<msg_len;i++)tls_after_auth[i]=msgbuf[i];}continue;}
    if(tls_auth_sent&&!tls_after_auth_len){tls_after_auth_id=id;tls_after_auth_flags=msg_flags;tls_after_auth_len=msg_len;for(i=0;i<16&&i<msg_len;i++)tls_after_auth[i]=msgbuf[i];}
    if(id!=3||tls_done)continue;
-   tls_rx_tls_msgs++;
+   if(!tls_rx_tls_msgs++)t_hello=GetTickCount();
    for(i=2;i<msg_len&&tls_cap_len<sizeof(tls_cap);i++)tls_cap[tls_cap_len++]=msgbuf[i];
    Feed(msgbuf+2,msg_len-2);
    rc=Step();tls_steps++;tls_last_step=(DWORD)rc;
-   n=Drain(drainbuf,sizeof(drainbuf));
+   n=Drain(drainbuf,sizeof(drainbuf));n=tls_even(drainbuf,n,sizeof(drainbuf));
    if(n&&!aa_send(3,drainbuf,n))tls_send_fail=1;
-   if(Done()){tls_done=1;if(aa_send(4,(const BYTE*)"\x08\x00",2)){tls_auth_sent=1;t_auth=GetTickCount();}break;}
+   if(Done()){tls_done=1;if(aa_send(4,(const BYTE*)"\x08\x00",2)){tls_auth_sent=1;t_auth=GetTickCount();}if(car_cable){tls_time(tls_cap,tls_cap_len,t_hello);hl_clock();}break;}
    else if(rc<0&&rc!=TLS_WANT_READ&&rc!=TLS_WANT_WRITE)tls_fail=1;
   }
   /* AUTH_COMPLETE sent: the session (aa103.c) takes over the stream as is. */

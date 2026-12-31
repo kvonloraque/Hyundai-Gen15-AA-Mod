@@ -14,7 +14,7 @@ if ($gui) { Add-Type -AssemblyName System.Windows.Forms, System.Drawing; [Window
 
 function T([string]$pl, [string]$en) { if ($Language -eq 'pl') { $pl } else { $en } }
 function Say([string]$text, [string]$buttons = 'OK', [string]$icon = 'Information') {
-    if ($gui) { return [string][Windows.Forms.MessageBox]::Show($text, (T 'Android Auto - przygotowanie pendrive' 'Android Auto - prepare the USB stick'), $buttons, $icon) }
+    if ($gui) { return [string][Windows.Forms.MessageBox]::Show($text, (T 'Android Auto i CarPlay - przygotowanie pendrive' 'Android Auto and CarPlay - prepare the USB stick'), $buttons, $icon) }
     Write-Host $text; return 'Yes'
 }
 function Stop-Here([string]$text) { [void](Say $text 'OK' 'Error'); exit 1 }
@@ -128,9 +128,9 @@ try {
     foreach ($f in Get-ChildItem -LiteralPath $files -Recurse -File) {
         $c = $f.FullName.Replace($files, $dst); if ((Get-Sum $f.FullName) -ne (Get-Sum $c)) { Stop-Here (T "Błąd zapisu na pendrive: $c" "Write error on the stick: $c") }
     }
-    [void](Say (T ("Gotowe: $dst`r`n`r`nWysuń bezpiecznie pendrive. Dalej według instrukcji: telefon (plik APK jest w tym folderze), potem auto.`r`n`r`n" +
+    [void](Say (T ("Gotowe: $dst`r`n`r`nTeraz WYSUŃ pendrive w Windows, zanim go wyjmiesz. Dalej według instrukcji: w aucie, w Windows CE, uruchom AndroidAuto\NavInstall.exe. W telefonie nie trzeba nic instalować.`r`n`r`n" +
         'Nie udostępniaj tego folderu: jest w nim certyfikat z kluczem.') `
-        ("Done: $dst`r`n`r`nEject the stick safely. Then follow the guide: first the phone (the APK is in this folder), then the car.`r`n`r`n" +
+        ("Done: $dst`r`n`r`nNow EJECT the stick in Windows before you pull it out. Then follow the guide: in the car, in Windows CE, run AndroidAuto\NavInstall.exe. Nothing has to be installed on the phone.`r`n`r`n" +
         'Do not share this folder: it contains the certificate with its key.')))
 }
 catch { Stop-Here (T "Nie udało się: $($_.Exception.Message)" "Failed: $($_.Exception.Message)") }

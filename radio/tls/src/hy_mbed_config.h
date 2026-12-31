@@ -53,4 +53,8 @@ _Noreturn void hy_tls_panic(int);
 #define MBEDTLS_HAVE_TIME_DATE
 #define MBEDTLS_PLATFORM_TIME_ALT
 #define MBEDTLS_PLATFORM_GMTIME_R_ALT
+#ifdef HY_KABEL
+#define MBEDTLS_CIPHER_MODE_CBC
+#define MBEDTLS_SHA1_C
+#endif
 #endif

@@ -85,6 +85,14 @@ static void live_send_touch(DWORD action,DWORD x,DWORD y,DWORD tick){
   live_last_x=x;live_last_y=y;if(!live_t_first)live_t_first=tick;live_t_last=tick;}
  else live_touch_fail++;
 }
+/* A key of the car, down or up: InputEventIndication field 4 (buttons) { key code, pressed, meta, long press }. */
+static DWORD key_sent,key_failed;
+static void live_send_key(DWORD code,DWORD down){
+ BYTE o[48],c[24],b[16];DWORD nb,nc,p,lo,hi;
+ nb=pf(b,0,1,code);nb=pf(b,nb,2,down);nb=pf(b,nb,3,0);nb=pf(b,nb,4,0);nc=pm(c,0,1,b,nb);
+ mul64(GetTickCount(),1000000UL,&lo,&hi);o[0]=0x08;p=pv64(o,1,lo,hi);p=pm(o,p,4,c,nc);
+ if((open_mask&2)&&sess_send(1,0,0x8001,o,p))key_sent++;else key_failed++;
+}
 /* Every session loop: heartbeat and touches from the player to the phone. */
 static void live_pump(void){
  LIVE_TOUCH t;

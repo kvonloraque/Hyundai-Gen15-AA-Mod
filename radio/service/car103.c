@@ -15,13 +15,14 @@ static void car_open(void){
  if(ctl->magic!=NAVCTL_MAGIC){ctl->want_visible=1;ctl->magic=NAVCTL_MAGIC;}      /* started without the launcher */
  car_end_seen=ctl->cmd_end;car_start_seen=ctl->cmd_start;
 }
-/* One report per session; the previous one is kept next to it. */
+/* One report per session; the previous one is kept next to it. Others may read it meanwhile: the CarPlay service copies it to a stick (until a test version the
+ * report of the running session was missing there). */
 static void car_log_new(void){
  WCHAR prev[MAX_PATH];DWORD n;static const WCHAR bom=0xfeff;
  if(logh!=INVALID_HANDLE_VALUE){checkpoint();CloseHandle(logh);logh=INVALID_HANDLE_VALUE;}
  sibling(outpath,L"HyundaiAA-report.txt");sibling(prev,L"HyundaiAA-report-prev.txt");
  DeleteFileW(prev);MoveFileW(outpath,prev);
- logh=CreateFileW(outpath,GENERIC_WRITE,0,NULL,CREATE_ALWAYS,FILE_ATTRIBUTE_NORMAL,NULL);
+ logh=CreateFileW(outpath,GENERIC_WRITE,FILE_SHARE_READ,NULL,CREATE_ALWAYS,FILE_ATTRIBUTE_NORMAL,NULL);
  logok=logh!=INVALID_HANDLE_VALUE&&WriteFile(logh,&bom,2,&n,NULL);
  add(L"HyundaiAA car mode, folder " HY_FOLDER L"\r\n");checkpoint();
 }
@@ -68,12 +69,18 @@ static void car_prio(void){
  high=!low;
  if(high!=prio_high){SetThreadPriority(GetCurrentThread(),high?THREAD_PRIORITY_HIGHEST:THREAD_PRIORITY_NORMAL);prio_high=high;prio_changes++;}
 }
+static DWORD voice_seen,voice_t;
 static void car_tick(void){
  DWORD now=GetTickCount(),want=ctl->want_visible;
  ctl->beat=now;ctl->player=car_pl;au_tick();
  if(ctl->cmd_end!=car_end_seen){car_end_seen=ctl->cmd_end;car_ending=1;aa_stop_reason=15;return;}
- if((ctl->video_30!=0)!=(sd_30!=0)&&sd_resp){aa_stop_reason=16;return;}        /* 60 / 30 pictures: announced at the start of a session */
+ /* 60 / 30 pictures, music over the cable or over Bluetooth: announced at the start of a session. Without the phone app a new one needs the cable pulled out, so it waits for that. */
+ if(!car_cable&&sd_resp&&((ctl->video_30!=0)!=(sd_30!=0)||(ctl->music_bt!=0)!=(sd_bt!=0))){aa_stop_reason=16;return;}
  car_prio();
+ /* The voice button on the steering wheel: the assistant key, released a moment later as by a finger. */
+ if(ctl->voice!=voice_seen){voice_seen=ctl->voice;if(!voice_t){live_send_key(84,1);voice_t=now|1;}}
+ else if(voice_t&&(LONG)(now-voice_t)>=120){voice_t=0;live_send_key(84,0);}
+ if(night_asked&&(ctl->night!=0)!=(night_now!=0)){night_changes++;sensor_event(10);}
  if((ctl->clock_mode!=0)!=hl_clock_seen)hl_clock();             /* option changed in the menu during the session */
  if(!want)car_pl_fail=car_user=0;
  if(car_user&&!car_pl&&(DWORD)(now-car_pl_t)>3000)car_user=0;
@@ -92,7 +99,7 @@ static void car_tick(void){
   else if((DWORD)(now-car_pl_t)>5000){add(L"Player did not end in 5 s\r\n");TerminateProcess(live_pi.hProcess,22);WaitForSingleObject(live_pi.hProcess,1000);car_player_release();}
  }else if(want&&!car_user&&(setup_mask&8)&&car_pl_fail<3&&(!car_pl_fail||(DWORD)(now-car_pl_t)>1000))car_player_start();
 }
-static void car_session_begin(void){haa_full=1;car_pl=car_pl_fail=car_cfg_len=car_user=0;car_pl_t=GetTickCount();ctl->sessions++;au_begin();car_state(CAR_LIVE,0);}
+static void car_session_begin(void){voice_seen=ctl->voice;voice_t=0;haa_full=1;car_pl=car_pl_fail=car_cfg_len=car_user=0;car_pl_t=GetTickCount();ctl->sessions++;au_begin();car_state(CAR_LIVE,0);}
 static void car_session_end(void){
  if(prio_high){SetThreadPriority(GetCurrentThread(),THREAD_PRIORITY_NORMAL);prio_high=0;}
  au_end();                                           /* sound off first: nothing left looping or requested */
@@ -101,7 +108,7 @@ static void car_session_end(void){
   if(WaitForSingleObject(live_pi.hProcess,5000)!=WAIT_OBJECT_0){TerminateProcess(live_pi.hProcess,22);WaitForSingleObject(live_pi.hProcess,1000);}
   car_player_release();
  }
- ctl->player=0;live_touch_report();checkpoint();
+ ctl->player=0;live_touch_report();field(L"Assistant key (voice button), messages sent: ",key_sent);field(L"Assistant key, not sent: ",key_failed);checkpoint();
 }
 static void car_config(const BYTE*p,DWORD n){if(n<=sizeof(car_cfg)){mcopy(car_cfg,p,n);car_cfg_len=n;}}
 
@@ -164,6 +171,24 @@ static void car_sessions(void){
   session_reset();aa_reply=FALSE;aa_major=aa_minor=aa_status=0;
  }
 }
+/* Cable mode: the phone's Android Auto opens the accessory itself and the driver has already asked for the version. One session per plug-in: after it the
+ * phone lets go of the accessory, only the cable starts it again. */
+static BOOL car_bound(void){return car_fetch(CAP_INFO)&&packet.acc.state==ACC_BOUND;}
+static void car_cable_session(void){
+ DWORD i;const BYTE*r=packet.acc.reply;
+ car_state(CAR_CONNECTING,0);
+ for(i=0;i<100;i++){                                 /* up to 20 s: the first time the phone asks its user */
+  Sleep(200);if(!car_bound())return;
+  if(ctl->cmd_end!=car_end_seen){car_end_seen=ctl->cmd_end;car_ending=1;break;}      /* "End" pressed while connecting: this connection, not the next one */
+  if(packet.acc.in_state!=S98_QUEUED&&packet.acc.in_state!=S98_RUNNING&&packet.acc.in_state!=S98_SUBMITTED)break;
+  if(i==25)car_state(CAR_CONNECTING,3);}
+ aa_reply=!car_ending&&packet.acc.in_state==S98_DONE&&!packet.acc.in_status&&packet.acc.in_actual>=12&&r[0]==0&&r[4]==0&&r[5]==2;
+ if(aa_reply){aa_major=((DWORD)r[6]<<8)|r[7];aa_minor=((DWORD)r[8]<<8)|r[9];aa_status=r[10]|((DWORD)r[11]<<8);}
+ if(aa_reply&&aa_status!=0xffff)tls_stage();
+ attempt_summary();
+ if(car_ending){car_ending=0;car_state(CAR_ENDED,2);}else if(car_bound())car_state(CAR_REPLUG,tls_auth_sent?2:3);
+ while(car_bound())Sleep(300);
+}
 static void car_dead(DWORD why){
  field(L"CAR ERROR: ",why);checkpoint();car_state(CAR_ERROR,why);
  if(!activation_attempted){Sleep(500);ExitProcess(why);return;}
@@ -171,7 +196,11 @@ static void car_dead(DWORD why){
 }
 static void car_main(void){
  DWORD i;
- car_open();car_state(CAR_LOADING,0);car_log_new();hl_mode=1;
+ car_open();car_state(CAR_LOADING,0);car_log_new();
+ /* Since a test version always straight over the cable: the installer puts the library there and its start test asks for it. The phone app "Przekaznik AA" is
+  * left only for a folder without the library (0.7.2; the scenarios of test_service.py). */
+ {WCHAR q[MAX_PATH];sibling(q,L"HyundaiTLSK.dll");car_cable=GetFileAttributesW(q)!=0xffffffffUL;}
+ hl_mode=!car_cable;ctl->cable=car_cable;field(L"Cable mode, without the phone app: ",car_cable);
  if(!load_unit(&capture)){car_dead(prefix_busy?1:2);return;}
  if(!fetch(CAP_INFO,L"PRE ARM ABI",FALSE)||packet.registration||packet.pinned||packet.retained||packet.armed||packet.stopped){car_dead(3);return;}
  attempted=TRUE;
@@ -198,15 +227,15 @@ static void car_main(void){
    stable=accessory=acc_bound=acc_sent=aa_reply=FALSE;node=aoa_version=steps_sent=steps_ok=aa_major=aa_minor=aa_status=0;
   }
   add(L"\r\n######## PHONE ");dec(round_no);add(L" ########\r\n");checkpoint();
-  cache_query(0x15);car_state(CAR_WAIT_PHONE,0);
+  cache_query(hl_mode?0x15:5);car_state(CAR_WAIT_PHONE,0);
   for(;;){
    car_fetch(CAP_INFO);car_usb_note();
    /* v23: nothing was sent to a phone in this round yet, so plugging in and out (or the phone changing its USB mode
     * by itself) only moves the starting point; CAP_ROUND is for rounds with requests. */
    gen0=packet.attaches==packet.detaches?packet.generation:packet.generation-1;
-   if(!bound_sample(reg,pin)||packet.preflight_status!=1){if(ctl->state!=CAR_WAIT_PHONE)car_state(CAR_WAIT_PHONE,0);Sleep(500);continue;}
+   if(!bound_sample(reg,pin)||packet.preflight_status!=1){if(ctl->state!=CAR_WAIT_PHONE)car_state(CAR_WAIT_PHONE,0);car_end_seen=ctl->cmd_end;Sleep(500);continue;}
    car_state(CAR_PREPARE,0);
-   if(car_handshake()){car_sessions();break;}
+   if(car_handshake()){if(car_cable)car_cable_session();else car_sessions();break;}
    quiet=0;
    if(car_step_tried){attempt_summary();break;}
    Sleep(500);
