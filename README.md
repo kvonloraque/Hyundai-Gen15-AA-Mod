@@ -63,7 +63,7 @@ The list comes from comparing the files of update 8.2.7 with the update pages of
 
 **It will not work** on the Hyundai ix20 and other GEN10 (Gen 1.0) radios, nor on newer systems, e.g. an i40 whose version starts with `ST.VF` or `VF`. One official update contains the software of both GEN10 and GEN15, with the same version number, so the number alone does not tell which radio you have. The GEN10 files have another main program and another USB driver, and the installer refuses there.
 
-**Phones** users report it working with: Samsung S24 Ultra, S25 Ultra and S26, POCO F8 Ultra, Xiaomi Mi 10T Pro (Android 12) and Google Pixel 10a (Android 17). The S24 Ultra and S26 stutter at times, and the POCO F8 Ultra sometimes disconnects (possibly the cable). The author uses a POCO F9 Ultra (Android 16).
+**Phones** users report it working with: Samsung S24 Ultra, S25 Ultra, S26 and Fold 7, POCO F8 Ultra, Xiaomi Mi 10T Pro (Android 12) and Google Pixel 10a (Android 17). The S24 Ultra and S26 stutter at times, and the POCO F8 Ultra sometimes disconnects (possibly the cable). The author uses a POCO F9 Ultra (Android 16).
 
 Tried it on a car from the list? Please open an issue, whether it worked or not.
 

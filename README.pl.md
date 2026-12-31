@@ -64,7 +64,7 @@ Lista powstała z porównania plików aktualizacji 8.2.7 ze stronami [Hyundai](h
 
 **Nie zadziała** na Hyundai ix20 i innych radiach GEN10 (Gen 1.0) ani na nowszych systemach, np. w i40 z numerem wersji zaczynającym się od `ST.VF` lub `VF`. Jedna oficjalna aktualizacja zawiera oprogramowanie obu radii, GEN10 i GEN15, z tym samym numerem wersji, więc sam numer nie mówi, które radio masz. Pliki GEN10 mają inny główny program i inny sterownik USB, a instalator na takim radiu odmówi.
 
-**Telefony**, na których użytkownicy zgłosili działanie: Samsung S24 Ultra, S25 Ultra i S26, POCO F8 Ultra, Xiaomi Mi 10T Pro (Android 12) oraz Google Pixel 10a (Android 17). Na S24 Ultra i S26 zdarzają się przycięcia, a na POCO F8 Ultra rozłączenia (możliwe, że przez kabel). Autor używa POCO F9 Ultra (Android 16).
+**Telefony**, na których użytkownicy zgłosili działanie: Samsung S24 Ultra, S25 Ultra, S26 i Fold 7, POCO F8 Ultra, Xiaomi Mi 10T Pro (Android 12) oraz Google Pixel 10a (Android 17). Na S24 Ultra i S26 zdarzają się przycięcia, a na POCO F8 Ultra rozłączenia (możliwe, że przez kabel). Autor używa POCO F9 Ultra (Android 16).
 
 Masz auto z listy i udało się (albo nie)? Napisz w zgłoszeniu.
 
